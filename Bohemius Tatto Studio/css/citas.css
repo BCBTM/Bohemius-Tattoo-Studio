@@ -1,0 +1,81 @@
+.citas {
+    background-color: #fff;
+    /* fondo blanco */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.cuadro-citas h2 {
+  font-size: 40px !important;
+}
+
+.cuadro-citas {
+    background-color: #444;
+    /* cuadro gris */
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 900px;
+    /* más ancho */
+    height: 500px;
+    /* más alto */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cuadro-citas h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.imagenes-citas {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex: 1;
+    /* ocupa todo el espacio disponible */
+    gap: 20px;
+}
+
+.opcion {
+    flex: 1;
+    /* cada opción ocupa la mitad del cuadro */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.opcion img {
+    width: 100%;
+    /* ocupa todo el ancho del cuadro */
+    height: 100%;
+    /* ocupa todo el alto disponible */
+    object-fit: cover;
+    /* recorta la imagen para que no se deforme */
+    border-radius: 8px;
+}
+
+.opcion p {
+    color: #fff;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+
+.opcion img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding: 0;
+    filter: brightness(50%);
+    transition: filter 0.2s ease;
+}
+
+.opcion img:hover {
+    filter: brightness(100%);
+}
