@@ -1,0 +1,42 @@
+body{
+    background-color: #000000;
+    overflow: hidden;
+}
+.inicio-sesion-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.Correo p{
+    font-size: 44px;
+    font-family: Alatsi;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0%
+
+}
+
+@import url('https://fonts.googleapis.com');
+
+h1, h2, .titular {
+    font-family: 'Alatsi', sans-serif;
+}
+
+.Ejemplo-gmail-com a {
+    font-size: 32px;
+    font-family: Albert Sans;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0%;
+}
+
+.contrase-a b{
+    font-size: 44px;
+    font-family: Alatsi;
+    color: #ffffff;
+    font-weight: 400;
+    letter-spacing: 0%;
+}
