@@ -3,7 +3,7 @@ document.getElementById("loginForm").addEventListener("submit", function(e) {
 
     let formData = new FormData(this);
 
-    fetch("login.php", {
+    fetch("../backend/login.php", {
         method: "POST",
         body: formData
     })
