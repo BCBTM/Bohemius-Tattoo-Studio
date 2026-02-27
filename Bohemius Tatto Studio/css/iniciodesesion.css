@@ -1,29 +1,29 @@
 body{
+    width: 1920px;
+    height: 1080px;
     background-color: #000000;
     overflow: hidden;
 }
+
 .inicio-sesion-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
+    width: 712px;
+    height: 410px;
+    border-radius: 20px;
+    background: #6B6B6B;
 }
 
 .Correo p{
-    font-size: 44px;
+    width: 457px;
+    color: #FFF;
     font-family: Alatsi;
-    color: #ffffff;
+    font-size: 44px;
+    font-style: normal;
     font-weight: 400;
-    letter-spacing: 0%
-
+    line-height: normal;
 }
 
 @import url('https://fonts.googleapis.com');
 
-h1, h2, .titular {
-    font-family: 'Alatsi', sans-serif;
-}
 
 .Ejemplo-gmail-com a {
     font-size: 32px;
@@ -34,9 +34,11 @@ h1, h2, .titular {
 }
 
 .contrase-a b{
-    font-size: 44px;
+    width: 457px;
+    color: #FFF;
     font-family: Alatsi;
-    color: #ffffff;
+    font-size: 44px;
+    font-style: normal;
     font-weight: 400;
-    letter-spacing: 0%;
+    line-height: normal;
 }
