@@ -22,7 +22,7 @@ if($resultado->num_rows === 1){
         $_SESSION['nombre'] = $usuario['nombre'];
         $_SESSION['rol_id'] = $usuario['rol_id'];
 
-        echo "Login exitoso 🔥";
+        echo "Login exitoso";
 
     } else {
         echo "Contraseña incorrecta";
