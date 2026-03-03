@@ -46,7 +46,7 @@ section {
 .menu-servicios a {
     color: #fff;
     text-decoration: none;
-    font-size: 30px;
+    font-size: clamp(1rem, 5vw, 30px);
     font-family: "Alatsi", sans-serif;
 }
 
@@ -75,4 +75,57 @@ section {
 
 .opcion img:hover {
     filter: brightness(100%);
+}
+
+
+/* MEDIA QUERIES - RESPONSIVE DESIGN */
+
+/* Tablets (768px y abajo) */
+@media (max-width: 768px) {
+    .servicios {
+        flex-wrap: wrap;
+    }
+
+    .opcion {
+        flex: 0 1 100%;
+    }
+
+    .menu-servicios li {
+        margin: 0 15px;
+    }
+
+    .menu-servicios {
+        padding: 10px 0;
+    }
+}
+
+/* Móviles (480px y abajo) */
+@media (max-width: 480px) {
+    .servicios {
+        flex-direction: column;
+    }
+
+    .opcion {
+        flex: 1;
+        width: 100%;
+    }
+
+    .menu-servicios ul {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .menu-servicios li {
+        margin: 5px;
+        flex: 0 1 auto;
+    }
+
+    .menu-servicios a {
+        font-size: clamp(0.8rem, 4vw, 1.5rem);
+    }
+
+    .menu-servicios {
+        width: 100%;
+        padding: 10px 5px;
+    }
 }

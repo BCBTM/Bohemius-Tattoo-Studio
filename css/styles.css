@@ -39,7 +39,7 @@ nav a {
     text-decoration: none;
     font-family: "Alatsi", sans-serif;
     font-weight: 700;
-    font-size: 40px;
+    font-size: clamp(1rem, 5vw, 40px);
 }
 
 
@@ -72,24 +72,99 @@ nav a:hover {
     display: flex;
     align-items: flex-start;
     justify-content: flex-start;
-    padding: 20px 60px;
+    padding: clamp(15px, 5vw, 60px);
 }
 
 .texto {
     color: #fff;
-    max-width: 600px;
+    max-width: 95%;
     text-align: left;
 }
 
 .texto h2 {
     font-family: "Alatsi", sans-serif;
-    font-size: 40px;
+    font-size: clamp(1.5rem, 6vw, 40px);
     font-weight: 400;
+    margin: 1rem 0 0.5rem 0;
 }
 
 .texto p {
     font-family: "Albert Sans", sans-serif;
-    font-size: 30px;
+    font-size: clamp(0.9rem, 3vw, 30px);
     font-weight: 400;
+    line-height: 1.5;
+}
+
+
+/* MEDIA QUERIES - RESPONSIVE DESIGN */
+
+/* Tablets y pantallas medianas (768px y abajo) */
+@media (max-width: 768px) {
+    header {
+        padding: 0.75rem;
+    }
+
+    .logo img {
+        height: 100px;
+        width: auto;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav li {
+        flex: 0 1 auto;
+    }
+
+    nav a {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .overlay {
+        align-items: center;
+        justify-content: center;
+        padding: clamp(10px, 4vw, 30px);
+    }
+
+    .texto {
+        max-width: 100%;
+    }
+}
+
+/* Móviles (480px y abajo) */
+@media (max-width: 480px) {
+    header {
+        padding: 0.5rem;
+    }
+
+    .logo img {
+        height: 80px;
+        width: auto;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    nav li {
+        width: 100%;
+    }
+
+    nav a {
+        padding: 0.8rem 0.5rem;
+        font-size: clamp(0.9rem, 4vw, 1.5rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .overlay {
+        padding: clamp(10px, 3vw, 20px);
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
 }
 

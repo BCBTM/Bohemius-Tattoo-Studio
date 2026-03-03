@@ -9,11 +9,11 @@
     /* fondo blanco */
     color: #000;
     /* texto negro para contraste */
-    padding: 10px 20px;
-    /* espacio interno alrededor del texto */
+    padding: clamp(8px, 2vw, 20px);
+    /* espacio responsivo alrededor del texto */
     margin: 0;
     /* elimina márgenes extra */
-    font-size: 28px;
-    /* tamaño de letra */
+    font-size: clamp(1.2rem, 4vw, 28px);
+    /* tamaño de letra responsivo */
     font-family: "Alatsi", sans-serif;
 }
