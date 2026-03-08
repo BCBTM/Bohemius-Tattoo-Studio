@@ -60,4 +60,7 @@ include '../../includes/header.php'; // Ajusta la ruta según profundidad
         </section>
     </main>
 
-    <body></body>
+    <body>
+
+    </body>
+    <?php include '../../includes/footer.php'; ?>
