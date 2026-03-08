@@ -1,6 +1,8 @@
 <?php
+require_once __DIR__ . '/../../config.php'; // Ajusta los niveles según necesidad
 session_start();
-include 'http://localhost/Bohemius-Tatto-Studio/includes/header.php'; // Ajusta la ruta según profundidad
+
+include ROOT_PATH . '/includes/header.php';
 ?>
 
 <!-- public/index.html -->
@@ -42,7 +44,4 @@ include 'http://localhost/Bohemius-Tatto-Studio/includes/header.php'; // Ajusta 
     </main>
 
 </body>
-<?php 
-$ruta = 'http://localhost/Bohemius-Tatto-Studio/includes/footer.php';
-echo realpath($ruta) ? "Archivo encontrado" : "No encontrado";
-?>
+<?php include ROOT_PATH . '/includes/footer.php'; ?>
