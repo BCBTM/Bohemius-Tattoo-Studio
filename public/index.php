@@ -1,3 +1,8 @@
+<?php
+session_start();
+include '../../includes/header.php'; // Ajusta la ruta según profundidad
+?>
+
 <!-- public/index.html -->
 <!DOCTYPE html>
 <html lang="es">
