@@ -19,7 +19,7 @@ define('BASE_URL', 'http://localhost/Bohemius-Tatto-Studio');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bohemius Tattoo Studio</title>
     
-    <!-- Enlaces a CSS (rutas absolutas con base_url) -->
+    <!-- Enlaces a CSS -->
     <link rel="stylesheet" href="http://localhost/Bohemius-Tatto-Studio/css/styles.css">
     <link rel="stylesheet" href="http://localhost/Bohemius-Tatto-Studio/css/citas.css">
     <link rel="stylesheet" href="http://localhost/Bohemius-Tatto-Studio/css/servicios.css">
@@ -36,13 +36,13 @@ define('BASE_URL', 'http://localhost/Bohemius-Tatto-Studio');
 <body>
     <!-- Logo (puede ir antes o dentro del navbar) -->
     <div class="logo-container">
-        <a href="<?= BASE_URL ?>/index.php">
-            <img src="<?= BASE_URL ?>/img/logo.png" alt="Bohemius Tattoo Studio Logo" class="logo">
+        <a href="http://localhost/Bohemius-Tatto-Studio/app/cliente/index.php">
+            <img src="http://localhost/Bohemius-Tatto-Studio/img/Logo.png" alt="Bohemius Tattoo Studio Logo" class="logo">
         </a>
     </div>
 
     <!-- Incluimos el navbar -->
-    <?php include __DIR__ . '/navbar.php'; ?>
+    <?php include 'http://localhost/Bohemius-Tatto-Studio/includes/navbar.php'; ?>
 
     <!-- Contenedor principal (opcional, puede ir en cada página) -->
     <main class="container">

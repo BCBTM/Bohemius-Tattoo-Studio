@@ -41,7 +41,8 @@ include 'http://localhost/Bohemius-Tatto-Studio/includes/header.php'; // Ajusta 
         </section>
     </main>
 
-    <body>
-
-    </body>
-    <?php include 'http://localhost/Bohemius-Tatto-Studio/includes/footer.php'; ?>
+</body>
+<?php 
+$ruta = 'http://localhost/Bohemius-Tatto-Studio/includes/footer.php';
+echo realpath($ruta) ? "Archivo encontrado" : "No encontrado";
+?>

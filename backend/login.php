@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/conexion.php';
+require_once 'http://localhost/Bohemius-Tatto-Studio/backend/conexion.php';
 session_start();
 
 $error = '';
@@ -27,10 +27,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Redirigir según rol
                 switch ($rol_id) {
-                    case 1: header("Location: ../app/admin/"); break;
-                    case 2: header("Location: ../app/residente/"); break;
-                    case 3: header("Location: ../app/cliente/"); break;
-                    default: header("Location: ../public/index.php");
+                    case 1: header("Location: http://localhost/Bohemius-Tatto-Studio/app/admin/"); break;
+                    case 2: header("Location: http://localhost/Bohemius-Tatto-Studio/app/residente/"); break;
+                    case 3: header("Location: http://localhost/Bohemius-Tatto-Studio/app/cliente/index.php"); break;
+                    default: header("Location: http://localhost/Bohemius-Tatto-Studio/public/index.php");
                 }
                 exit;
             } else {
