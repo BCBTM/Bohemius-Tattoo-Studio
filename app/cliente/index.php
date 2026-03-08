@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../../includes/header.php'; // Ajusta la ruta según profundidad
+include 'http://localhost/Bohemius-Tatto-Studio/includes/header.php'; // Ajusta la ruta según profundidad
 ?>
 
 <!-- public/index.html -->
@@ -11,7 +11,7 @@ include '../../includes/header.php'; // Ajusta la ruta según profundidad
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bohemius Tattoo Studio</title>
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="http://localhost/Bohemius-Tatto-Studio/css/styles.css"> 
 
     <!--tiopografia-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,25 +21,6 @@ include '../../includes/header.php'; // Ajusta la ruta según profundidad
 </head>
 
 <body>
-    <!-- Header con logo centrado -->
-    <header>
-        <div class="logo">
-            <img src="../img/logo.png" alt="Bohemius Tattoo Studio Logo">
-        </div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="servicios/index.html">Servicios</a></li>
-                <li><a href="residentes.html">Residentes</a></li>
-                <li><a href="galeria.html">Galería</a></li>
-                <li><a href="ubicacion.html">Ubicación</a></li>
-                <li><a href="citas/citas.html">Citas</a></li>
-                <li><a href="cuidados.html">Cuidados</a></li>
-
-            </ul>
-        </nav>
-    </header>
-
     <!-- Sección principal con imagen de fondo -->
     <main>
         <section class="hero">
@@ -63,4 +44,4 @@ include '../../includes/header.php'; // Ajusta la ruta según profundidad
     <body>
 
     </body>
-    <?php include '../../includes/footer.php'; ?>
+    <?php include 'http://localhost/Bohemius-Tatto-Studio/includes/footer.php'; ?>
