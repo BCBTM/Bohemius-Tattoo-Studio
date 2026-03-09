@@ -13,7 +13,7 @@ include ROOT_PATH . '/includes/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bohemius Tattoo Studio</title>
-    <link rel="stylesheet" href="http://localhost/Bohemius-Tatto-Studio/css/styles.css"> 
+    <link rel="stylesheet" href="/css/style.css"> 
 
     <!--tiopografia-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
