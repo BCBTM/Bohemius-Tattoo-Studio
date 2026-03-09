@@ -1,6 +1,18 @@
 <?php
-require_once 'http://localhost/Bohemius-Tatto-Studio/backend/conexion.php';
+// Usar ruta del sistema, no URL
+require_once __DIR__ . '/conexion.php';
 session_start();
+
+// Si ya está logueado, redirigir según rol
+if (isset($_SESSION['usuario_id'])) {
+    switch ($_SESSION['rol_id']) {
+        case 1: header("Location: ../app/admin/"); break;
+        case 2: header("Location: ../app/residente/"); break;
+        case 3: header("Location: ../app/cliente/"); break;
+        default: header("Location: ../public/index.php");
+    }
+    exit;
+}
 
 $error = '';
 
@@ -20,17 +32,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_result($id, $nombre, $hashed, $rol_id);
             $stmt->fetch();
 
-            if ($hashed !== null && password_verify($password, $hashed)) {
+            if (password_verify($password, $hashed)) {
                 $_SESSION['usuario_id'] = $id;
                 $_SESSION['nombre'] = $nombre;
                 $_SESSION['rol_id'] = $rol_id;
 
-                // Redirigir según rol
                 switch ($rol_id) {
-                    case 1: header("Location: http://localhost/Bohemius-Tatto-Studio/app/admin/"); break;
-                    case 2: header("Location: http://localhost/Bohemius-Tatto-Studio/app/residente/"); break;
-                    case 3: header("Location: http://localhost/Bohemius-Tatto-Studio/app/cliente/index.php"); break;
-                    default: header("Location: http://localhost/Bohemius-Tatto-Studio/public/index.php");
+                    case 1: header("Location: ../app/admin/"); break;
+                    case 2: header("Location: ../app/residente/"); break;
+                    case 3: header("Location: ../app/cliente/"); break;
+                    default: header("Location: ../public/index.php");
                 }
                 exit;
             } else {
@@ -44,18 +55,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-    <title>Login</title>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - Bohemius</title>
+    <!-- Ajusta la ruta del CSS según tu estructura; como login.php está en /backend/, subimos un nivel -->
+    <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
-    <?php if ($error): ?>
-        <p style="color:red;"><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
-    <form method="post">
-        <input type="email" name="email" placeholder="Email" required><br>
-        <input type="password" name="password" placeholder="Contraseña" required><br>
-        <button type="submit">Iniciar sesión</button>
-    </form>
+    <!-- Si tienes un header.php en includes, puedes incluirlo, pero asegúrate de usar ruta del sistema -->
+    <!-- Por simplicidad, no incluyo header aquí, pero puedes agregarlo después -->
+    <div class="container">
+        <h2>Iniciar sesión</h2>
+        <?php if ($error): ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+        <?php endif; ?>
+        <?php if (isset($_SESSION['registro_exitoso'])): ?>
+            <div class="alert alert-success"><?= $_SESSION['registro_exitoso']; unset($_SESSION['registro_exitoso']); ?></div>
+        <?php endif; ?>
+        <form method="post">
+            <div>
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+            <div>
+                <label>Contraseña:</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit">Entrar</button>
+        </form>
+        <p>¿No tienes cuenta? <a href="signup.php">Regístrate</a></p>
+    </div>
+    <!-- Si tienes footer.php, puedes incluirlo aquí -->
 </body>
 </html>

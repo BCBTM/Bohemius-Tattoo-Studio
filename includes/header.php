@@ -1,6 +1,6 @@
 <?php
 if (!defined('ROOT_PATH')) {
-    die('Error: configuración no cargada.');
+    require_once __DIR__ . '/../config.php';
 }
 ?>
 <!DOCTYPE html>
@@ -10,9 +10,17 @@ if (!defined('ROOT_PATH')) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bohemius Tattoo Studio</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/styles.css">
-    <!-- más CSS si es necesario -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Incluir navbar -->
+    <!-- Header superior -->
+    <div class="top-header">
+        <h1>Bohemius</h1>
+    </div>
+
+    <!-- Navbar principal (se incluye aquí) -->
     <?php include ROOT_PATH . '/includes/navbar.php'; ?>
-    <main class="container">
+    
+    <main>
