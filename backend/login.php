@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->bind_result($id, $nombre, $hashed, $rol_id);
             $stmt->fetch();
 
-            if (password_verify($password, $hashed)) {
+            if ($hashed && password_verify($password, $hashed)) {
                 $_SESSION['usuario_id'] = $id;
                 $_SESSION['nombre'] = $nombre;
                 $_SESSION['rol_id'] = $rol_id;
