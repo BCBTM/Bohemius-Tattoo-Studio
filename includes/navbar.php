@@ -19,11 +19,11 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo">
-            <a href="<?= BASE_URL ?>/index.php">Bohemius</a>
+            <a href="<?= BASE_URL ?>/app/cliente/index.php">Bohemius</a>
         </div>
         <ul class="nav-menu">
             <!-- Menú público siempre visible -->
-            <li><a href="<?= BASE_URL ?>/index.php">Home</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
             <li class="dropdown">
                 <a href="#">Servicios ▼</a>
                 <ul class="dropdown-menu">
@@ -32,11 +32,11 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                     <li><a href="<?= BASE_URL ?>/public/servicios/promociones.php">Promociones</a></li>
                 </ul>
             </li>
-            <li><a href="<?= BASE_URL ?>/public/residentes.php">Residentes</a></li>
-            <li><a href="<?= BASE_URL ?>/public/galeria.php">Galería</a></li>
-            <li><a href="<?= BASE_URL ?>/public/ubicacion.php">Ubicación</a></li>
-            <li><a href="<?= BASE_URL ?>/public/citas/citas.php">Citas</a></li>
-            <li><a href="<?= BASE_URL ?>/public/cuidados.php">Cuidados</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/citas/citas.php">Citas</a></li>
+            <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
 
             <!-- Opciones según estado de sesión -->
             <?php if ($logueado): ?>

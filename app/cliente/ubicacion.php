@@ -1,27 +1,43 @@
 <?php
+// Incluir configuración y verificar sesión
+require_once __DIR__ . '/../../config.php';
 session_start();
+
+// Verificar que el usuario sea cliente (rol 3), si no, redirigir
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
-    header("Location: " . BASE_URL . "/backend/login.php");
+    header("Location: " . BASE_URL . "/index.php"); // Sin doble slash
     exit;
 }
+
+// Incluir el header (que ya abre <html>, <head>, etc.)
+include ROOT_PATH . '/includes/header.php';
 ?>
-// Resto del código...
 
-<head>
-    <meta charset="UTF-8">
-    <title>Servicios - Bohemius Tattoo Studio</title>
-    <!-- CSS global -->
-    <link rel="stylesheet" href="../../css/styles.css">
-    <link rel="stylesheet" href="../../css/servicios.css">
-    <!--API DE MAPA-->
+<!-- Contenido específico de la página -->
+<div class="container">
+    <div class="row">
+        <div class="col-md-4">
+            <h3>Visítanos</h3>
+            <p><strong>Bohemius Tatto Studio</strong><br>
+            Fraccionamiento Reynosa, Calle 20 de Noviembre #514-C</p>
+            <p><strong>Teléfono:</strong> +52 899 467 4499</p>
+            <p><strong>Horario:</strong> Lunes a Viernes 10:00 - 20:00</p>
+        </div>
+        <div class="col-md-8">
+            <!-- Aquí va el mapa -->
+            <div id="map" style="width: 100%; height: 400px;"></div>
+        </div>
+    </div>
+</div>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <!-- Make sure you put this AFTER Leaflet's CSS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <link rel="stylesheet" href="../css/ubicacion.css">
+<!-- Incluir Leaflet CSS y JS (ya deberían estar en header.php, pero los ponemos aquí por si acaso) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-</head>
+<!-- Tu script del mapa -->
+<script src="<?= BASE_URL ?>/js/init.js"></script>
+
+<?php
+// Incluir footer (cierra <body> y <html>)
+include ROOT_PATH . '/includes/footer.php';
+?>
