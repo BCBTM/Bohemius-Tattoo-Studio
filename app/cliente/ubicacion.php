@@ -1,3 +1,12 @@
+<?php
+session_start();
+if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
+    header("Location: " . BASE_URL . "/backend/login.php");
+    exit;
+}
+?>
+// Resto del código...
+
 <head>
     <meta charset="UTF-8">
     <title>Servicios - Bohemius Tattoo Studio</title>
@@ -16,30 +25,3 @@
     <link rel="stylesheet" href="../css/ubicacion.css">
 
 </head>
-
-<body>
-    <header>
-        <div class="logo">
-            <img src="../../img/logo.png" alt="Bohemius Tattoo Studio Logo">
-        </div>
-        <nav class="menu-principal">
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="servicios/index.html">Servicios</a></li>
-                <li><a href="../residentes.html">Residentes</a></li>
-                <li><a href="../galeria.html">Galería</a></li>
-                <li><a href="ubicacion.html">Ubicación</a></li>
-                <li><a href="citas/citas.html">Citas</a></li>
-                <li><a href="../cuidados.html">Cuidados</a></li>
-            </ul>
-        </nav>
-
-
-        <h2 class="ubicacion-titulo">NOS UBICAMOS EN:  Fraccionamiento Reynosa, Calle 20 de Noviembre #514-C</h2>
-        <div id="map"></div>
-        <script src="../js/init.js"></script>
-    </header>
-
-    <body></body>
-
-    </html>
