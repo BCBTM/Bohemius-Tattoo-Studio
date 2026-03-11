@@ -27,9 +27,9 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
             <li class="dropdown">
                 <a href="#">Servicios ▼</a>
                 <ul class="dropdown-menu">
-                    <li><a href="<?= BASE_URL ?>/public/servicios/tatuajes.php">Tatuajes</a></li>
-                    <li><a href="<?= BASE_URL ?>/public/servicios/perforaciones.php">Perforaciones</a></li>
-                    <li><a href="<?= BASE_URL ?>/public/servicios/promociones.php">Promociones</a></li>
+                    <li><a href="<?= BASE_URL ?>/app/cliente/servicios/tatuajes.php">Tatuajes</a></li>
+                    <li><a href="<?= BASE_URL ?>/app/cliente/servicios/perforaciones.php">Perforaciones</a></li>
+                    <li><a href="<?= BASE_URL ?>/app/cliente/servicios/promociones.php">Promociones</a></li>
                 </ul>
             </li>
             <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>

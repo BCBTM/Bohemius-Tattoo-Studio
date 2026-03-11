@@ -1,3 +1,12 @@
+<?php
+session_start();
+if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
+    header("Location: " . BASE_URL . "/backend/login.php");
+    exit;
+}
+// Resto del código...
+?>
+<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,29 +17,13 @@
 </head>
 
 <body>
-    <header>
-        <div class="logo">
-            <img src="../../img/logo.png" alt="Bohemius Tattoo Studio Logo">
-        </div>
-        <nav class="menu-principal">
-            <ul>
-                <li><a href="../index.html">Home</a></li>
-                <li><a href="../servicios/index.html">Servicios</a></li>
-                <li><a href="../residentes.html">Residentes</a></li>
-                <li><a href="../galeria.html">Galería</a></li>
-                <li><a href="../ubicacion.html">Ubicación</a></li>
-                <li><a href="../citas/citas.html">Citas</a></li>
-                <li><a href="../cuidados.html">Cuidados</a></li>
-            </ul>
-        </nav>
-    </header>
     </head>
     <main>
         <nav class="menu-servicios">
             <ul>
-                <li><a href="tatuajes.html">Tatuajes</a></li>
-                <li><a href="perforaciones.html">Perforaciones</a></li>
-                <li><a href="promociones.html">Promociones</a></li>
+                <li><a href="../../../tatuajes.php">Tatuajes</a></li>
+                <li><a href="../../../perforaciones.php">Perforaciones</a></li>
+                <li><a href="../../../promociones.php">Promociones</a></li>
             </ul>
         </nav>
         <!--imagenes-->
