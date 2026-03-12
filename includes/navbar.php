@@ -7,7 +7,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Si no está definida BASE_URL, la definimos (por si este archivo se incluye sin config.php)
 if (!defined('BASE_URL')) {
     // Intentamos calcularla basándonos en la estructura de carpetas
-    $base = '/Bohemius-Tatto-Studio'; // Cámbialo si tu proyecto tiene otro nombre
+    $base = 'http://localhost/Bohemius-Tatto-Studio'; // Cámbialo si tu proyecto tiene otro nombre
     define('BASE_URL', $base);
 }
 
@@ -52,7 +52,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                             <li><a href="<?= BASE_URL ?>/app/cliente/">Mis Citas</a></li>
                             <li><a href="<?= BASE_URL ?>/app/cliente/solicitar.php">Nueva Cita</a></li>
                         <?php endif; ?>
-                        <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
+                        <li><a href="http://localhost/Bohemius-Tatto-Studio/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
                 </li>
             <?php else: ?>

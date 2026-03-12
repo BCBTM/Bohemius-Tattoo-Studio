@@ -1,131 +1,87 @@
-.servicios {
-    display: flex;
-    justify-content: space-between;
-    margin: 0;
-    padding: 0;
-}
-
-body,
-section {
-    margin: 0;
-    padding: 0;
-}
-
-.opciones {
-    display: flex;
-    justify-content: space-around;
-    flex-wrap: wrap;
-    margin-top: 20px;
-}
-
-.opcion {
-    flex: 1;
-    margin: 0;
+/* servicios.css */
+.page-title {
     text-align: center;
+    margin: 30px 0;
+    font-size: 2.2rem;
+    color: #222;
+    font-weight: 700;
 }
 
-.menu-servicios {
-    background-color: #292929;
-    width: 100vw;
-    padding: 15px 0;
-    margin: 0;
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1300px;
+    margin: 0 auto 50px;
+    padding: 0 20px;
 }
 
-.menu-servicios ul {
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    padding: 25px 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+.card h2 {
+    font-size: 1.8rem;
+    margin: 0 0 15px;
+    color: #000;
+    border-bottom: 3px solid #d4af37; /* un dorado sutil */
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin: 20px 0 8px;
+    color: #444;
+    font-weight: 600;
+}
+
+.card-list {
     list-style: none;
-    display: flex;
-    justify-content: center;
-    margin: 0;
     padding: 0;
-}
-
-.menu-servicios li {
-    margin: 0 30px;
-}
-
-.menu-servicios a {
-    color: #fff;
-    text-decoration: none;
-    font-size: clamp(1rem, 5vw, 30px);
-    font-family: "Alatsi", sans-serif;
-}
-
-.menu-servicios a:hover {
-    color: #fff;
-    background: transparent;
-}
-
-.opcion img {
-    width: 100%;
-    height: auto;
-    display: block;
     margin: 0;
-    padding: 0;
 }
 
-.opcion img {
-    width: 100%;
-    height: auto;
-    display: block;
-    margin: 0;
-    padding: 0;
-    filter: brightness(50%);
-    transition: filter 0.2s ease;
+.card-list li {
+    padding: 8px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #333;
 }
 
-.opcion img:hover {
-    filter: brightness(100%);
+.card-list li:last-child {
+    border-bottom: none;
 }
 
+.card-list li strong {
+    color: #000;
+    font-weight: 600;
+}
 
-/* MEDIA QUERIES - RESPONSIVE DESIGN */
-
-/* Tablets (768px y abajo) */
-@media (max-width: 768px) {
-    .servicios {
-        flex-wrap: wrap;
-    }
-
-    .opcion {
-        flex: 0 1 100%;
-    }
-
-    .menu-servicios li {
-        margin: 0 15px;
-    }
-
-    .menu-servicios {
-        padding: 10px 0;
+/* Responsive */
+@media (max-width: 900px) {
+    .cards-container {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Móviles (480px y abajo) */
-@media (max-width: 480px) {
-    .servicios {
-        flex-direction: column;
+@media (max-width: 600px) {
+    .cards-container {
+        grid-template-columns: 1fr;
     }
-
-    .opcion {
-        flex: 1;
-        width: 100%;
-    }
-
-    .menu-servicios ul {
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .menu-servicios li {
-        margin: 5px;
-        flex: 0 1 auto;
-    }
-
-    .menu-servicios a {
-        font-size: clamp(0.8rem, 4vw, 1.5rem);
-    }
-
-    .menu-servicios {
-        width: 100%;
-        padding: 10px 5px;
+    
+    .card h2 {
+        font-size: 1.5rem;
     }
 }
