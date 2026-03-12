@@ -5,6 +5,9 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
     exit;
 }
 // Resto del código...
+require_once __DIR__ . '/../../../config.php';
+include ROOT_PATH . '/includes/header.php';
+
 ?>
 <!DOCTYPE html>
 <head>
