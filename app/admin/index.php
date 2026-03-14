@@ -9,53 +9,56 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     exit;
 }
 
-// Obtener nombre del admin desde la sesión (ya debería estar)
+// Obtener nombre del admin desde la sesión
 $nombre = $_SESSION['nombre'] ?? 'Administrador';
+
+// Aquí luego conectaremos con la BD para obtener los textos reales
+$mision = "Lorem ipsum dolor sit amet, consectetur adipiscing elit...";
+$vision = "Lorem ipsum dolor sit amet, consectetur adipiscing elit...";
+$imagen_actual = BASE_URL . "/img/home-default.jpg"; // Ruta de la imagen por defecto
 
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-<div class="admin-dashboard">
-    <h1 class="dashboard-title">Bienvenido, <?= htmlspecialchars($nombre) ?></h1>
+<div class="admin-home">
+    <h1 class="admin-title">Bienvenido, <?= htmlspecialchars($nombre) ?></h1>
     
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h3>Residentes</h3>
-            <p class="stat-number">0</p>
-            <a href="<?= BASE_URL ?>/app/admin/residentes.php" class="stat-link">Gestionar</a>
+    <!-- SECCIÓN MISIÓN Y VISIÓN (EDITABLE) -->
+    <section class="editable-section">
+        <div class="section-header">
+            <h2>Misión y Visión</h2>
+            <a href="<?= BASE_URL ?>/app/admin/editar-descripcion.php" class="btn-editar">✎ Actualizar Descripción</a>
         </div>
-        <div class="stat-card">
-            <h3>Clientes</h3>
-            <p class="stat-number">0</p>
-            <a href="<?= BASE_URL ?>/app/admin/clientes.php" class="stat-link">Ver todos</a>
+        <div class="content-preview">
+            <h3>Nuestra misión</h3>
+            <p><?= htmlspecialchars($mision) ?></p>
+            <h3>Nuestra visión</h3>
+            <p><?= htmlspecialchars($vision) ?></p>
         </div>
-        <div class="stat-card">
-            <h3>Citas hoy</h3>
-            <p class="stat-number">0</p>
-            <a href="<?= BASE_URL ?>/app/admin/citas.php" class="stat-link">Ver agenda</a>
-        </div>
-        <div class="stat-card">
-            <h3>Ingresos mes</h3>
-            <p class="stat-number">$0</p>
-            <a href="<?= BASE_URL ?>/app/admin/reportes.php" class="stat-link">Ver reportes</a>
-        </div>
-    </div>
+    </section>
 
-    <div class="quick-actions">
-        <h2>Acciones rápidas</h2>
-        <div class="actions-grid">
-            <a href="<?= BASE_URL ?>/app/admin/residentes.php?accion=nuevo" class="action-btn">Nuevo residente</a>
-            <a href="<?= BASE_URL ?>/app/admin/servicios.php" class="action-btn">Gestionar servicios</a>
-            <a href="<?= BASE_URL ?>/app/admin/promociones.php" class="action-btn">Promociones</a>
-            <a href="<?= BASE_URL ?>/app/admin/citas.php?estado=pendientes" class="action-btn">Citas pendientes</a>
+    <!-- SECCIÓN IMAGEN PRINCIPAL (EDITABLE) -->
+    <section class="editable-section">
+        <div class="section-header">
+            <h2>Imagen Principal</h2>
+            <a href="<?= BASE_URL ?>/app/admin/subir-foto.php" class="btn-editar">✎ Actualizar Imagen</a>
         </div>
-    </div>
+        <div class="image-preview">
+            <img src="<?= $imagen_actual ?>" alt="Imagen del home" style="max-width: 100%; max-height: 300px;">
+        </div>
+    </section>
 
-    <div class="recent-section">
-        <h2>Actividad reciente</h2>
-        <p>Aquí podrás ver las últimas citas, registros, etc. (próximamente)</p>
-        <!-- Esto se puede llenar con consultas a la BD más adelante -->
-    </div>
+    <!-- SECCIÓN REDES SOCIALES (EDITABLE) -->
+    <section class="editable-section">
+        <div class="section-header">
+            <h2>Redes Sociales</h2>
+            <a href="<?= BASE_URL ?>/app/admin/actualizar-redes.php" class="btn-editar">✎ Actualizar Redes</a>
+        </div>
+        <div class="social-preview">
+            <p><strong>Instagram:</strong> @bohemius.tattoostudio</p>
+            <p><strong>Facebook:</strong> Bohemius Tattoo Studio</p>
+        </div>
+    </section>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
