@@ -4,6 +4,18 @@ session_start();
 
 include ROOT_PATH . '/includes/header.php';
 ?>
+<?php 
+    if (!isset($_SESSION['usuario_id'])): ?>
+        <!-- Hero para no logueados -->
+        <section class="hero-registro">
+            <h2>Únete a Bohemius Tattoo Studio</h2>
+            <p>Regístrate y agenda tu cita con los mejores artistas</p>
+            <a href="<?= BASE_URL ?>/backend/signup.php" class="btn-registro">Crear cuenta gratis</a>
+        </section>
+
+<?php 
+endif; 
+?>
 
 <!-- public/index.html -->
 <!DOCTYPE html>

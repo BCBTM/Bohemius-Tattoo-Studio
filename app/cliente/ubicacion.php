@@ -1,14 +1,6 @@
 <?php
 // Incluir configuración y verificar sesión
 require_once __DIR__ . '/../../config.php';
-session_start();
-
-// Verificar que el usuario sea cliente (rol 3), si no, redirigir
-if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
-    header("Location: " . BASE_URL . "/index.php"); // Sin doble slash
-    exit;
-}
-
 // Incluir el header (que ya abre <html>, <head>, etc.)
 include ROOT_PATH . '/includes/header.php';
 ?>

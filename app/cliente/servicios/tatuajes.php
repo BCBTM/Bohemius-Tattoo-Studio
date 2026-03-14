@@ -1,11 +1,5 @@
 <?php
-session_start();
-if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
-    header("Location: " . BASE_URL . "/backend/login.php");
-    exit;
-}
 
-// Resto del código...
 require_once __DIR__ . '/../../../config.php';
 
 // Opcional: verificar que el usuario sea cliente (rol 3) o permitir acceso público
