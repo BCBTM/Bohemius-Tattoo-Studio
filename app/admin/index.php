@@ -1,76 +1,60 @@
 <?php
+// /app/admin/index.php
 require_once __DIR__ . '/../../config.php';
 session_start();
 
-// Verificar que sea admin (rol_id = 1)
+// Verificar que sea administrador
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
 }
 
-include ROOT_PATH . '/includes/header.php';
+// Obtener nombre del admin desde la sesión (ya debería estar)
+$nombre = $_SESSION['nombre'] ?? 'Administrador';
 
-// Obtener la información actual del estudio (solo una fila)
-$stmt = $conn->prepare("SELECT mision, vision, banner_principal FROM info_estudio WHERE id = 1");
-$stmt->execute();
-$stmt->bind_result($mision, $vision, $banner);
-$stmt->fetch();
-$stmt->close();
+include ROOT_PATH . '/includes/header.php';
 ?>
 
-<div class="admin-home">
-    <h1>Bienvenido, <?= htmlspecialchars($_SESSION['nombre']) ?></h1>
-    <p class="admin-subtitle">Panel de administración de Bohemius Tattoo Studio</p>
-
-    <!-- Tarjetas de acceso rápido -->
-    <div class="quick-cards">
-        <a href="servicios.php" class="card">
-            <h3>Servicios</h3>
-            <p>Gestiona tatuajes, perforaciones y promociones</p>
-        </a>
-        <a href="residentes.php" class="card">
+<div class="admin-dashboard">
+    <h1 class="dashboard-title">Bienvenido, <?= htmlspecialchars($nombre) ?></h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
             <h3>Residentes</h3>
-            <p>Administra artistas y sus perfiles</p>
-        </a>
-        <a href="citas.php" class="card">
-            <h3>Citas</h3>
-            <p>Revisa y administra todas las citas</p>
-        </a>
-        <a href="calendario.php" class="card">
-            <h3>Calendario</h3>
-            <p>Vista general de la agenda</p>
-        </a>
-        <a href="cuidados.php" class="card">
-            <h3>Cuidados</h3>
-            <p>Edita instrucciones post-tatuaje/perforación</p>
-        </a>
+            <p class="stat-number">0</p>
+            <a href="<?= BASE_URL ?>/app/admin/residentes.php" class="stat-link">Gestionar</a>
+        </div>
+        <div class="stat-card">
+            <h3>Clientes</h3>
+            <p class="stat-number">0</p>
+            <a href="<?= BASE_URL ?>/app/admin/clientes.php" class="stat-link">Ver todos</a>
+        </div>
+        <div class="stat-card">
+            <h3>Citas hoy</h3>
+            <p class="stat-number">0</p>
+            <a href="<?= BASE_URL ?>/app/admin/citas.php" class="stat-link">Ver agenda</a>
+        </div>
+        <div class="stat-card">
+            <h3>Ingresos mes</h3>
+            <p class="stat-number">$0</p>
+            <a href="<?= BASE_URL ?>/app/admin/reportes.php" class="stat-link">Ver reportes</a>
+        </div>
     </div>
 
-    <!-- Sección de edición de Misión y Visión -->
-    <div class="info-editor">
-        <h2>Información del estudio</h2>
-        
-        <form action="editar_info.php" method="POST" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="mision">Misión:</label>
-                <textarea name="mision" id="mision" rows="4"><?= htmlspecialchars($mision) ?></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="vision">Visión:</label>
-                <textarea name="vision" id="vision" rows="4"><?= htmlspecialchars($vision ?? '') ?></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="imagen">Imagen principal (banner):</label>
-                <input type="file" name="imagen" id="imagen" accept="image/*">
-                <?php if ($banner): ?>
-                    <p>Imagen actual: <img src="<?= BASE_URL . '/' . $banner ?>" width="200"></p>
-                <?php endif; ?>
-            </div>
-            
-            <button type="submit" class="btn-guardar">Actualizar información</button>
-        </form>
+    <div class="quick-actions">
+        <h2>Acciones rápidas</h2>
+        <div class="actions-grid">
+            <a href="<?= BASE_URL ?>/app/admin/residentes.php?accion=nuevo" class="action-btn">Nuevo residente</a>
+            <a href="<?= BASE_URL ?>/app/admin/servicios.php" class="action-btn">Gestionar servicios</a>
+            <a href="<?= BASE_URL ?>/app/admin/promociones.php" class="action-btn">Promociones</a>
+            <a href="<?= BASE_URL ?>/app/admin/citas.php?estado=pendientes" class="action-btn">Citas pendientes</a>
+        </div>
+    </div>
+
+    <div class="recent-section">
+        <h2>Actividad reciente</h2>
+        <p>Aquí podrás ver las últimas citas, registros, etc. (próximamente)</p>
+        <!-- Esto se puede llenar con consultas a la BD más adelante -->
     </div>
 </div>
 
