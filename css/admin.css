@@ -101,3 +101,149 @@
     background: #b8960c;
     color: #fff;
 }
+
+/* admin.css */
+.admin-home {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.admin-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #222;
+}
+
+.editable-section {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: #333;
+}
+
+.btn-editar {
+    background: #d4af37;
+    color: #000;
+    padding: 8px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-editar:hover {
+    background: #b8960c;
+    color: #fff;
+}
+
+.content-preview {
+    line-height: 1.6;
+    color: #555;
+}
+
+.content-preview h3 {
+    margin: 15px 0 5px;
+    color: #222;
+}
+
+.image-preview {
+    text-align: center;
+}
+
+.image-preview img {
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.social-preview p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+/* Formularios admin */
+.admin-form {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.admin-form h1 {
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"],
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+.form-group input[type="file"] {
+    padding: 10px 0;
+}
+
+.btn-guardar, .btn-volver {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    margin-right: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-guardar {
+    background: #28a745;
+    color: #fff;
+}
+
+.btn-guardar:hover {
+    background: #218838;
+}
+
+.btn-volver {
+    background: #6c757d;
+    color: #fff;
+}
+
+.btn-volver:hover {
+    background: #5a6268;
+}
