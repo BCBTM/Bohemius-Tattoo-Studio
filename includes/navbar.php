@@ -26,7 +26,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                         <li><a href="<?= BASE_URL ?>/app/admin/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
-                <li><a href="<?= BASE_URL ?>/app/admin/residentes.php">Residentes</a></li>
+                <li><a href="<?= BASE_URL ?>/app/admin/residentes/index.php">Residentes</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/cuidados.php">Cuidados</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/citas.php">Citas</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/calendario.php">Calendario</a></li>
