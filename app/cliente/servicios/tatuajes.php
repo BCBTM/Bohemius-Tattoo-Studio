@@ -3,11 +3,11 @@ require_once __DIR__ . '/../../../config.php';
 session_start();
 require_once ROOT_PATH . '/backend/conexion.php';
 
-// Obtener imagen del servicio tatuajes (id=1)
+// Obtener imagen del servicio (id=1)
 $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 1");
 $stmt->execute();
 $result = $stmt->get_result();
-$servicio = $result->fetch_assoc();
+$img = $result->fetch_assoc()['imagen'];
 $stmt->close();
 
 // Obtener medidas
@@ -27,6 +27,13 @@ $dificultades = $conn->query("SELECT nivel, nombre, descripcion FROM dificultade
 
 include ROOT_PATH . '/includes/header.php';
 ?>
+<?php if ($img): ?>
+    <p>Ruta en BD: <?= $img ?></p>
+    <p>URL generada: <?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?></p>
+    <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Tatuajes" style="max-width: 200px; border:1px solid red;">
+<?php else: ?>
+    <p>No hay imagen en BD.</p>
+<?php endif; ?>
 
 <div class="servicio-container">
     <h1 class="page-title">Tatuajes</h1>
