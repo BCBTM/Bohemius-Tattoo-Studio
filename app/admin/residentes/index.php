@@ -26,13 +26,13 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Residentes</h1>
-        <a href="agregar.php" class="btn">➕ Agregar nuevo</a>
+        <a href="agregar.php" class="btn">Agregar nuevo</a>
     </div>
 
     <!-- Campo de búsqueda (opcional) -->
     <div class="search-box">
         <input type="text" id="buscar" placeholder="Buscar residente...">
-        <button class="btn-search">🔍</button>
+        <button class="btn-search">Buscar</button>
     </div>
 
     <!-- Tabla de residentes -->
