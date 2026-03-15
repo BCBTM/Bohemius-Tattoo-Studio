@@ -21,6 +21,12 @@ $stmt->close();
 include ROOT_PATH . '/includes/header.php';
 ?>
 
+<?php if (isset($_GET['success']) && $_GET['success'] == 'descripcion'): ?>
+    <div class="alert alert-success">Misión y visión actualizadas correctamente.</div>
+<?php elseif (isset($_GET['error']) && $_GET['error'] == 'descripcion'): ?>
+    <div class="alert alert-danger">Error al actualizar.</div>
+<?php endif; ?>
+
 <div class="admin-dashboard">
     <h1>Bienvenido, <?= htmlspecialchars($_SESSION['nombre']) ?></h1>
 
