@@ -1,9 +1,10 @@
 <?php
-// navbar.php
+// includes/navbar.php
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-if (!isset($base_url)) {
+
+if (!defined('BASE_URL')) {
     require_once __DIR__ . '/../config.php';
 }
 
@@ -14,29 +15,32 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
 <nav class="navbar">
     <div class="nav-container">
         <ul class="nav-menu">
-            <!-- Elementos comunes a todos (públicos) -->
-            <li><a href="<?= BASE_URL ?>/index.php">Home</a></li>
-
-            <?php if ($rol_id == 1): ?>
-                <!-- ADMIN: elementos específicos -->
-                <li><a href="<?= BASE_URL ?>/app/admin/servicios.php">Servicios</a></li>
+            <?php if ($rol_id == 1): // ADMIN ?>
+                <!-- Menú para ADMIN -->
+                <li><a href="<?= BASE_URL ?>/app/admin/index.php">Home</a></li>
+                <li class="dropdown">
+                    <a href="#">Servicios ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="<?= BASE_URL ?>/app/admin/servicios/tatuajes.php">Tatuajes</a></li>
+                        <li><a href="<?= BASE_URL ?>/app/admin/servicios/perforaciones.php">Perforaciones</a></li>
+                        <li><a href="<?= BASE_URL ?>/app/admin/servicios/promociones.php">Promociones</a></li>
+                    </ul>
+                </li>
                 <li><a href="<?= BASE_URL ?>/app/admin/residentes.php">Residentes</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/cuidados.php">Cuidados</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/citas.php">Citas</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/calendario.php">Calendario</a></li>
-            <?php elseif ($rol_id == 2): ?>
-                <!-- RESIDENTE: elementos específicos -->
-                <li><a href="<?= BASE_URL ?>/app/residente/perfil.php">Perfil</a></li>
+                
+            <?php elseif ($rol_id == 2): // RESIDENTE ?>
+                <!-- Menú para RESIDENTE -->
+                <li><a href="<?= BASE_URL ?>/app/residente/index.php">Perfil</a></li>
                 <li><a href="<?= BASE_URL ?>/app/residente/galeria.php">Galería</a></li>
                 <li><a href="<?= BASE_URL ?>/app/residente/citas.php">Citas</a></li>
                 <li><a href="<?= BASE_URL ?>/app/residente/calendario.php">Calendario</a></li>
-            <?php elseif ($rol_id == 3): ?>
-                <!-- CLIENTE: elementos específicos (además de los públicos) -->
-                <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
-                <!-- Dropdown de Servicios (tatuajes, perforaciones, promociones) -->
+                
+            <?php elseif ($rol_id == 3): // CLIENTE ?>
+                <!-- Menú para CLIENTE (público + privado) -->
+                <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
                 <li class="dropdown">
                     <a href="#">Servicios ▼</a>
                     <ul class="dropdown-menu">
@@ -45,14 +49,16 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/citas/citas.php">Citas</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/citas.php">Citas</a></li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php">Mis Citas</a></li>
-            <?php else: ?>
-                <!-- VISITANTE (no logueado): solo elementos públicos -->
-                <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
+                
+            <?php else: // VISITANTE (no logueado) ?>
+                <!-- Menú PÚBLICO (visitantes) -->
+                <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
                 <li class="dropdown">
                     <a href="#">Servicios ▼</a>
                     <ul class="dropdown-menu">
@@ -61,21 +67,24 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/citas/citas.php">Citas</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
             <?php endif; ?>
 
-            <!-- Menú de usuario (derecha) -->
+            <!-- Menú de usuario (siempre al final) -->
             <?php if ($logueado): ?>
                 <li class="dropdown">
                     <a href="#"><?= htmlspecialchars($nombre) ?> ▼</a>
                     <ul class="dropdown-menu">
                         <?php if ($rol_id == 1): ?>
-                            <!-- Admin no tiene opciones extra aquí, ya tiene todo arriba -->
+                            <li><a href="<?= BASE_URL ?>/app/admin/perfil.php">Mi Perfil</a></li>
                         <?php elseif ($rol_id == 2): ?>
-                            <!-- Residente ya tiene sus opciones arriba -->
+                            <li><a href="<?= BASE_URL ?>/app/residente/perfil.php">Mi Perfil</a></li>
                         <?php elseif ($rol_id == 3): ?>
                             <li><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php">Mis Citas</a></li>
-                            <li><a href="<?= BASE_URL ?>/app/cliente/citas/citas.php">Nueva Cita</a></li>
+                            <li><a href="<?= BASE_URL ?>/app/cliente/nueva_cita.php">Nueva Cita</a></li>
                         <?php endif; ?>
                         <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
