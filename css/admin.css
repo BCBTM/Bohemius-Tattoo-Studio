@@ -586,3 +586,21 @@
 .btn-volver:hover {
     background-color: #ddd;
 }
+
+-------------------TATUAJES SUBIR FOTO ADMIN-------------------------
+
+.form-upload {
+    margin-top: 20px;
+}
+
+.current-image {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.current-image img {
+    max-width: 100%;
+    border-radius: 4px;
+}
