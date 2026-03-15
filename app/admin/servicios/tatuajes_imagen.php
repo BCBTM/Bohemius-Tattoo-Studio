@@ -36,11 +36,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['imagen'])) {
     $max_size = 5 * 1024 * 1024; // 5MB
 
     if ($error !== UPLOAD_ERR_OK) {
-        $mensaje = "❌ Error al subir el archivo. Código: $error";
+        $mensaje = "Error al subir el archivo. Código: $error";
     } elseif (!in_array($tipo, $permitidos)) {
-        $mensaje = "❌ Tipo de archivo no permitido. Solo JPG, PNG, GIF o WEBP.";
+        $mensaje = "Tipo de archivo no permitido. Solo JPG, PNG, GIF o WEBP.";
     } elseif ($size > $max_size) {
-        $mensaje = "❌ El archivo excede el tamaño máximo de 5MB.";
+        $mensaje = "El archivo excede el tamaño máximo de 5MB.";
     } else {
         // Generar nombre único
         $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
@@ -54,15 +54,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['imagen'])) {
             $stmt = $conn->prepare("UPDATE servicios SET imagen = ? WHERE id = ?");
             $stmt->bind_param("si", $ruta_bd, $servicio_id);
             if ($stmt->execute()) {
-                $mensaje = "✅ Imagen actualizada correctamente.";
+                $mensaje = "Imagen actualizada correctamente.";
                 // Actualizar variable para mostrar la nueva imagen
                 $imagen_actual = $ruta_bd;
             } else {
-                $mensaje = "❌ Error al actualizar la base de datos: " . $conn->error;
+                $mensaje = "Error al actualizar la base de datos: " . $conn->error;
             }
             $stmt->close();
         } else {
-            $mensaje = "❌ Error al mover el archivo subido.";
+            $mensaje = "Error al mover el archivo subido.";
         }
     }
 }
@@ -77,7 +77,7 @@ include ROOT_PATH . '/includes/header.php';
     </div>
 
     <?php if ($mensaje): ?>
-        <div class="alert <?= strpos($mensaje, '✅') !== false ? 'alert-success' : 'alert-error' ?>">
+        <div class="alert <?= strpos($mensaje, 'Exito') !== false ? 'alert-success' : 'alert-error' ?>">
             <?= $mensaje ?>
         </div>
     <?php endif; ?>
