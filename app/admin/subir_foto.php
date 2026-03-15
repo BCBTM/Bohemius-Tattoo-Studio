@@ -8,62 +8,92 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     exit;
 }
 
-$error = '';
-$success = '';
+require_once ROOT_PATH . '/backend/conexion.php';
 
+// Procesar subida
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['banner'])) {
-    $target_dir = ROOT_PATH . '/uploads/banners/';
-    if (!file_exists($target_dir)) {
-        mkdir($target_dir, 0777, true);
+    $archivo = $_FILES['banner'];
+    $error = $archivo['error'];
+
+    if ($error !== UPLOAD_ERR_OK) {
+        die("Error al subir el archivo. Código: $error");
     }
-    
-    $file_name = time() . '_' . basename($_FILES['banner']['name']);
-    $target_file = $target_dir . $file_name;
-    $imageFileType = strtolower(pathinfo($target_file, PATHINFO_EXTENSION));
-    
-    // Validar que sea imagen
-    $check = getimagesize($_FILES['banner']['tmp_name']);
-    if ($check === false) {
-        $error = "El archivo no es una imagen.";
-    } elseif ($_FILES['banner']['size'] > 5000000) {
-        $error = "El archivo es demasiado grande (máx 5MB).";
-    } elseif (!in_array($imageFileType, ['jpg', 'jpeg', 'png', 'gif'])) {
-        $error = "Solo se permiten JPG, JPEG, PNG y GIF.";
-    } elseif (move_uploaded_file($_FILES['banner']['tmp_name'], $target_file)) {
-        // Guardar ruta relativa en BD
-        $ruta_relativa = 'uploads/banners/' . $file_name;
+
+    // Validar tipo
+    $tipos_permitidos = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $tipo_real = finfo_file($finfo, $archivo['tmp_name']);
+    finfo_close($finfo);
+
+    if (!in_array($tipo_real, $tipos_permitidos)) {
+        die("Tipo de archivo no permitido.");
+    }
+
+    // Validar tamaño (máx 5MB)
+    if ($archivo['size'] > 5 * 1024 * 1024) {
+        die("El archivo excede 5MB.");
+    }
+
+    // Generar nombre único
+    $extension = pathinfo($archivo['name'], PATHINFO_EXTENSION);
+    $nombre_unico = 'banner_' . time() . '.' . $extension;
+    $ruta_destino = UPLOAD_PATH . 'banners/' . $nombre_unico;
+
+    // Crear carpeta si no existe
+    if (!is_dir(UPLOAD_PATH . 'banners/')) {
+        mkdir(UPLOAD_PATH . 'banners/', 0777, true);
+    }
+
+    if (move_uploaded_file($archivo['tmp_name'], $ruta_destino)) {
+        // Guardar solo el nombre en la BD
         $stmt = $conn->prepare("UPDATE info_estudio SET banner_principal = ? WHERE id = 1");
-        $stmt->bind_param("s", $ruta_relativa);
+        $stmt->bind_param("s", $nombre_unico);
         if ($stmt->execute()) {
-            $success = "Banner actualizado correctamente.";
+            header("Location: index.php?success=banner");
+            exit;
         } else {
-            $error = "Error al guardar en la base de datos.";
+            die("Error al actualizar la BD: " . $stmt->error);
         }
         $stmt->close();
     } else {
-        $error = "Hubo un error al subir el archivo.";
+        die("Error al mover el archivo.");
     }
 }
 
-include ROOT_PATH . '/includes/header.php';
+// Mostrar formulario
+$banner_actual = null;
+$stmt = $conn->prepare("SELECT banner_principal FROM info_estudio WHERE id = 1");
+$stmt->execute();
+$result = $stmt->get_result();
+$banner_actual = $result->fetch_assoc()['banner_principal'] ?? null;
+$stmt->close();
 ?>
-
-<div class="container">
-    <h1>Actualizar Banner Principal</h1>
-    <?php if ($error): ?>
-        <div class="alert alert-danger"><?= $error ?></div>
-    <?php endif; ?>
-    <?php if ($success): ?>
-        <div class="alert alert-success"><?= $success ?></div>
-    <?php endif; ?>
-    <form method="post" enctype="multipart/form-data">
-        <div class="form-group">
-            <label for="banner">Selecciona una nueva imagen:</label>
-            <input type="file" name="banner" id="banner" accept="image/*" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Subir</button>
-        <a href="index.php" class="btn btn-secondary">Volver</a>
-    </form>
-</div>
-
-<?php include ROOT_PATH . '/includes/footer.php'; ?>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Subir banner</title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/admin.css">
+</head>
+<body>
+    <?php include ROOT_PATH . '/includes/header.php'; ?>
+    <div class="admin-container">
+        <h1>Actualizar imagen principal</h1>
+        <?php if ($banner_actual): ?>
+            <div class="current-image">
+                <p>Imagen actual:</p>
+                <img src="<?= UPLOAD_URL . urlencode($banner_actual) ?>" style="max-width:300px;">
+            </div>
+        <?php endif; ?>
+        <form action="subir_foto.php" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label>Selecciona nueva imagen:</label>
+                <input type="file" name="banner" accept="image/*" required>
+            </div>
+            <button type="submit" class="btn">Subir imagen</button>
+        </form>
+        <p><a href="index.php">← Volver</a></p>
+    </div>
+    <?php include ROOT_PATH . '/includes/footer.php'; ?>
+</body>
+</html>

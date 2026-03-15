@@ -1,5 +1,16 @@
 <?php
 // config.php
-define('ROOT_PATH', __DIR__);
 define('BASE_URL', 'http://localhost/Bohemius-Tatto-Studio');
+
+// Detectar entorno
+if ($_SERVER['SERVER_NAME'] == 'localhost' || $_SERVER['SERVER_ADDR'] == '127.0.0.1') {
+    define('ROOT_PATH', 'C:/xampp/htdocs/Bohemius-Tatto-Studio');
+    define('UPLOAD_PATH', ROOT_PATH . '/private/uploads/');
+} else {
+    // Producción (Linux)
+    define('ROOT_PATH', '/home/usuario/Bohemius-Tatto-Studio'); // Ajusta
+    define('UPLOAD_PATH', '/home/usuario/private/uploads/');
+}
+
+define('UPLOAD_URL', BASE_URL . '/ver_imagen.php?file=');
 ?>

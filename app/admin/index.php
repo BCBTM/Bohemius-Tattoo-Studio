@@ -1,7 +1,6 @@
 <?php
 // /app/admin/index.php
-require_once __DIR__ . '/../../config.php';      // Constantes BASE_URL, ROOT_PATH
-require_once ROOT_PATH . '/backend/conexion.php'; // Conexión a la BD (define $conn)
+require_once __DIR__ . '/../../config.php';
 session_start();
 
 // Verificar rol de admin
@@ -10,59 +9,59 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     exit;
 }
 
-// Ahora sí, $conn está disponible
+require_once ROOT_PATH . '/backend/conexion.php';
+
+// Obtener datos actuales
 $stmt = $conn->prepare("SELECT mision, vision, instagram, facebook, banner_principal FROM info_estudio WHERE id = 1");
 $stmt->execute();
 $result = $stmt->get_result();
 $info = $result->fetch_assoc();
 $stmt->close();
 
-// Incluir el header después de la lógica PHP
 include ROOT_PATH . '/includes/header.php';
 ?>
-
-<?php if (isset($_GET['success']) && $_GET['success'] == 'descripcion'): ?>
-    <div class="alert alert-success">Misión y visión actualizadas correctamente.</div>
-<?php elseif (isset($_GET['error']) && $_GET['error'] == 'descripcion'): ?>
-    <div class="alert alert-danger">Error al actualizar.</div>
-<?php endif; ?>
 
 <div class="admin-dashboard">
     <h1>Bienvenido, <?= htmlspecialchars($_SESSION['nombre']) ?></h1>
 
-    <!-- Sección de Misión y Visión -->
-    <section class="info-section">
-        <h2>Misión y Visión</h2>
-        <div class="current-info">
-            <h3>Misión actual</h3>
-            <p><?= nl2br(htmlspecialchars($info['mision'])) ?></p>
-            <h3>Visión actual</h3>
-            <p><?= nl2br(htmlspecialchars($info['vision'])) ?></p>
+    <!-- Mensajes de éxito -->
+    <?php if (isset($_GET['success'])): ?>
+        <div class="alert alert-success">
+            <?php if ($_GET['success'] == 'descripcion') echo "✅ Misión y visión actualizadas."; ?>
+            <?php if ($_GET['success'] == 'redes') echo "✅ Redes sociales actualizadas."; ?>
+            <?php if ($_GET['success'] == 'banner') echo "✅ Banner actualizado."; ?>
         </div>
-        <a href="editar_descripcion.php" class="btn">Actualizar descripción</a>
+    <?php endif; ?>
+
+    <!-- SECCIÓN MISIÓN Y VISIÓN (con botón a editar_descripcion.php) -->
+    <section class="info-section">
+        <h2>📝 Misión y Visión</h2>
+        <div class="current-info">
+            <p><strong>Misión actual:</strong> <?= nl2br(htmlspecialchars($info['mision'] ?? 'No definida')) ?></p>
+            <p><strong>Visión actual:</strong> <?= nl2br(htmlspecialchars($info['vision'] ?? 'No definida')) ?></p>
+        </div>
+        <a href="editar_descripcion.php" class="btn">Actualizar Descripción</a>
     </section>
 
-    <!-- Sección de Redes Sociales -->
+    <!-- SECCIÓN REDES SOCIALES -->
     <section class="info-section">
-        <h2>Redes Sociales</h2>
-        <ul>
-            <li>Instagram: <?= htmlspecialchars($info['instagram']) ?></li>
-            <li>Facebook: <?= htmlspecialchars($info['facebook']) ?></li>
-        </ul>
-        <a href="actualizar_redes.php" class="btn">Actualizar redes</a>
+        <h2>🌐 Redes Sociales</h2>
+        <p><strong>Instagram:</strong> <?= htmlspecialchars($info['instagram'] ?? 'No configurado') ?></p>
+        <p><strong>Facebook:</strong> <?= htmlspecialchars($info['facebook'] ?? 'No configurado') ?></p>
+        <a href="actualizar_redes.php" class="btn">Actualizar Redes</a>
     </section>
 
-    <!-- Sección del Banner Principal -->
+    <!-- SECCIÓN BANNER PRINCIPAL -->
     <section class="info-section">
-        <h2>Banner Principal (Home del cliente)</h2>
+        <h2>🖼️ Banner Principal</h2>
         <?php if (!empty($info['banner_principal'])): ?>
             <div class="current-banner">
-                <img src="<?= BASE_URL . '/' . $info['banner_principal'] ?>" alt="Banner actual" style="max-width: 300px; max-height: 200px;">
+                <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($info['banner_principal']) ?>" alt="Banner" style="max-width: 300px; border:1px solid #ddd;">
             </div>
         <?php else: ?>
             <p>No hay banner actualmente.</p>
         <?php endif; ?>
-        <a href="subir_foto.php" class="btn">Actualizar imagen</a>
+        <a href="subir_foto.php" class="btn">Subir / Cambiar Banner</a>
     </section>
 </div>
 
