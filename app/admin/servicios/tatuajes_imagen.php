@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['imagen'])) {
         // Generar nombre único
         $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
         $nombre_unico = 'tatuaje_' . time() . '.' . $extension;
-        $ruta_destino = ROOT_PATH . '/uploads/servicios/' . $nombre_unico;
+        $ruta_destino = UPLOAD_PATH . 'servicios/' . $nombre_unico;
         $ruta_bd = 'uploads/servicios/' . $nombre_unico;
 
         // Mover archivo

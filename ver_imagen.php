@@ -40,4 +40,17 @@ header('Content-Type: ' . $mime);
 header('Content-Length: ' . filesize($ruta_completa));
 readfile($ruta_completa);
 exit;
+
+// Generar nombre único
+$extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
+$nombre_unico = 'tatuaje_' . time() . '.' . $extension;
+$ruta_destino = UPLOAD_PATH . 'servicios/' . $nombre_unico; // Ruta física
+
+// Mover archivo
+if (move_uploaded_file($tmp_name, $ruta_destino)) {
+    // Guardar solo el nombre en la BD (sin carpeta)
+    $stmt = $conn->prepare("UPDATE servicios SET imagen = ? WHERE id = ?");
+    $stmt->bind_param("si", $nombre_unico, $servicio_id);
+    // ...
+}
 ?>
