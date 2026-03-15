@@ -1,25 +1,26 @@
 <?php
+// /app/cliente/servicios/tatuajes.php
 require_once __DIR__ . '/../../../config.php';
 session_start();
+
 require_once ROOT_PATH . '/backend/conexion.php';
 
-// Obtener imagen del servicio (id=1)
+// Obtener la imagen del servicio "Tatuaje personalizado" (id = 1)
 $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 1");
 $stmt->execute();
 $result = $stmt->get_result();
-$img = $result->fetch_assoc()['imagen'];
+$servicio = $result->fetch_assoc();
+$imagen = $servicio['imagen'] ?? null;
 $stmt->close();
 
 // Obtener medidas
 $medidas = $conn->query("SELECT nombre, descripcion FROM medidas_tatuaje ORDER BY id");
 
-// Obtener zonas agrupadas por tipo
+// Obtener zonas (agrupadas por tipo)
 $zonas = $conn->query("SELECT nombre, tipo_zona FROM zonas_tatuaje ORDER BY FIELD(tipo_zona, 'A','B','C'), id");
-$zonasA = []; $zonasB = []; $zonasC = [];
+$zonas_agrupadas = [];
 while ($z = $zonas->fetch_assoc()) {
-    if ($z['tipo_zona'] == 'A') $zonasA[] = $z['nombre'];
-    elseif ($z['tipo_zona'] == 'B') $zonasB[] = $z['nombre'];
-    else $zonasC[] = $z['nombre'];
+    $zonas_agrupadas[$z['tipo_zona']][] = $z['nombre'];
 }
 
 // Obtener dificultades
@@ -27,72 +28,66 @@ $dificultades = $conn->query("SELECT nivel, nombre, descripcion FROM dificultade
 
 include ROOT_PATH . '/includes/header.php';
 ?>
-<?php if ($img): ?>
-    <p>Ruta en BD: <?= $img ?></p>
-    <p>URL generada: <?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?></p>
-    <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Tatuajes">
-<?php else: ?>
-    <p>No hay imagen en BD.</p>
-<?php endif; ?>
+
+<!-- Estilos específicos para esta página (si no están en servicios.css) -->
+<link rel="stylesheet" href="<?= BASE_URL ?>/css/servicios.css">
 
 <div class="servicio-container">
     <h1 class="page-title">Tatuajes</h1>
-    
+
     <div class="servicio-content">
-        <!-- Imagen a la izquierda -->
+        <!-- Columna izquierda: imagen -->
         <div class="servicio-imagen">
-            <?php if (!empty($servicio['imagen'])): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Tatuajes">
+            <?php if ($imagen): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Tatuajes" class="imagen-servicio">
             <?php else: ?>
-                <img src="<?= BASE_URL ?>/img/default-tatuaje.jpg" alt="Tatuajes">
+                <p>No hay imagen disponible.</p>
             <?php endif; ?>
         </div>
 
-        <!-- Tablas a la derecha -->
+        <!-- Columna derecha: tablas de información -->
         <div class="servicio-info">
-            <!-- Medidas -->
-            <div class="info-card">
+            <!-- MEDIDAS -->
+            <div class="info-block">
                 <h2>Medida</h2>
-                <div class="medidas-grid">
+                <div class="medidas-list">
                     <?php while ($m = $medidas->fetch_assoc()): ?>
                         <div class="medida-item">
                             <strong><?= htmlspecialchars($m['nombre']) ?></strong>
-                            <p><?= nl2br(htmlspecialchars($m['descripcion'])) ?></p>
+                            <?php if (!empty($m['descripcion'])): ?>
+                                <p><?= nl2br(htmlspecialchars($m['descripcion'])) ?></p>
+                            <?php endif; ?>
                         </div>
                     <?php endwhile; ?>
                 </div>
             </div>
 
-            <!-- Zonas del cuerpo -->
-            <div class="info-card">
+            <!-- ZONAS DEL CUERPO -->
+            <div class="info-block">
                 <h2>Zona del Cuerpo</h2>
-                <div class="zonas-grid">
-                    <div class="zona-tipo">
-                        <h3>Zona Tipo A – Zona Fácil</h3>
-                        <ul><?php foreach ($zonasA as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
-                    </div>
-                    <div class="zona-tipo">
-                        <h3>Zona Tipo B – Zona Intermedia</h3>
-                        <ul><?php foreach ($zonasB as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
-                    </div>
-                    <div class="zona-tipo">
-                        <h3>Zona Tipo C – Zona Compleja</h3>
-                        <ul><?php foreach ($zonasC as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
-                    </div>
-                </div>
+                <?php foreach (['A', 'B', 'C'] as $tipo): ?>
+                    <?php if (isset($zonas_agrupadas[$tipo])): ?>
+                        <h3>Zona Tipo <?= $tipo ?> – <?= $tipo == 'A' ? 'Zona Fácil' : ($tipo == 'B' ? 'Zona Intermedia' : 'Zona Compleja') ?></h3>
+                        <ul class="zonas-list">
+                            <?php foreach ($zonas_agrupadas[$tipo] as $zona): ?>
+                                <li><?= htmlspecialchars($zona) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
 
-            <!-- Grados de dificultad -->
-            <div class="info-card">
+            <!-- GRADOS DE DIFICULTAD -->
+            <div class="info-block">
                 <h2>Grado de Dificultad</h2>
-                <div class="dificultades-grid">
-                    <?php while ($d = $dificultades->fetch_assoc()): ?>
-                        <div class="dificultad-item">
-                            <h3>Nivel <?= $d['nivel'] ?> – <?= htmlspecialchars($d['nombre']) ?></h3>
+                <?php while ($d = $dificultades->fetch_assoc()): ?>
+                    <div class="dificultad-item">
+                        <h3>Nivel <?= $d['nivel'] ?> – <?= htmlspecialchars($d['nombre']) ?></h3>
+                        <?php if (!empty($d['descripcion'])): ?>
                             <p><?= nl2br(htmlspecialchars($d['descripcion'])) ?></p>
-                        </div>
-                    <?php endwhile; ?>
-                </div>
+                        <?php endif; ?>
+                    </div>
+                <?php endwhile; ?>
             </div>
         </div>
     </div>
