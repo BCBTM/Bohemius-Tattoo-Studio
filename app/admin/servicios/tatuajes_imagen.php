@@ -88,7 +88,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php if ($imagen_actual): ?>
             <div class="current-image">
                 <p>Imagen actual:</p>
-                <img src="<?= BASE_URL . '/' . $imagen_actual ?>" alt="Imagen de tatuajes" style="max-width: 300px; border: 1px solid #ddd; padding: 5px;">
+            <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($nombre_unico) ?>&tipo=servicios" alt="Tatuajes">
             </div>
         <?php else: ?>
             <p>No hay imagen actualmente.</p>

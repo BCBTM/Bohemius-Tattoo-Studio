@@ -1,84 +1,92 @@
 <?php
-
 require_once __DIR__ . '/../../../config.php';
+session_start();
+require_once ROOT_PATH . '/backend/conexion.php';
 
-// Opcional: verificar que el usuario sea cliente (rol 3) o permitir acceso público
-// if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
-//     header("Location: " . BASE_URL . "/index.php");
-//     exit;
-// }
+// Obtener imagen del servicio tatuajes (id=1)
+$stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 1");
+$stmt->execute();
+$result = $stmt->get_result();
+$servicio = $result->fetch_assoc();
+$stmt->close();
+
+// Obtener medidas
+$medidas = $conn->query("SELECT nombre, descripcion FROM medidas_tatuaje ORDER BY id");
+
+// Obtener zonas agrupadas por tipo
+$zonas = $conn->query("SELECT nombre, tipo_zona FROM zonas_tatuaje ORDER BY FIELD(tipo_zona, 'A','B','C'), id");
+$zonasA = []; $zonasB = []; $zonasC = [];
+while ($z = $zonas->fetch_assoc()) {
+    if ($z['tipo_zona'] == 'A') $zonasA[] = $z['nombre'];
+    elseif ($z['tipo_zona'] == 'B') $zonasB[] = $z['nombre'];
+    else $zonasC[] = $z['nombre'];
+}
+
+// Obtener dificultades
+$dificultades = $conn->query("SELECT nivel, nombre, descripcion FROM dificultades_tatuaje ORDER BY nivel, id");
 
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-<div class="container">
-    <h1 class="page-title">Tatuajes - Cotización Estimada</h1>
+<div class="servicio-container">
+    <h1 class="page-title">Tatuajes</h1>
     
-    <div class="cards-container">
-        <!-- RECUADRO 1: MEDIDA -->
-        <div class="card">
-            <h2>Medida</h2>
-            <ul class="card-list">
-                <li><strong>Mini</strong> – Hasta 5 cm, ideal para símbolos pequeños, iniciales, microtatuajes</li>
-                <li><strong>Pequeño</strong> – 6 a 10 cm, diseños simples con pocos detalles</li>
-                <li><strong>Mediano</strong> – 11 a 20 cm, diseños con más detalle y sombra básica</li>
-                <li><strong>Grande</strong> – 21 a 30 cm, diseños con alto nivel de detalle o varias figuras</li>
-                <li><strong>Extra Grande</strong> – 31 a 40 cm</li>
-                <li><strong>Proyecto Especial</strong> – Más de 40 cm (media manga, manga completa, espalda, pierna completa, etc.)</li>
-            </ul>
+    <div class="servicio-content">
+        <!-- Imagen a la izquierda -->
+        <div class="servicio-imagen">
+            <?php if (!empty($servicio['imagen'])): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Tatuajes">
+            <?php else: ?>
+                <img src="<?= BASE_URL ?>/img/default-tatuaje.jpg" alt="Tatuajes">
+            <?php endif; ?>
         </div>
 
-        <!-- RECUADRO 2: ZONA DEL CUERPO -->
-        <div class="card">
-            <h2>Zona del Cuerpo</h2>
-            <h3>Zona Tipo A – Zona Fácil</h3>
-            <ul class="card-list">
-                <li>Antebrazo externo</li>
-                <li>Pantorrilla</li>
-                <li>Muslo</li>
-                <li>Hombro</li>
-                <li>Espalda alta</li>
-            </ul>
-            <h3>Zona Tipo B – Zona Intermedia</h3>
-            <ul class="card-list">
-                <li>Bíceps</li>
-                <li>Antebrazo interno</li>
-                <li>Pecho</li>
-                <li>Omóplato</li>
-                <li>Costado alto</li>
-            </ul>
-            <h3>Zona Tipo C – Zona Compleja</h3>
-            <ul class="card-list">
-                <li>Costillas</li>
-                <li>Manos</li>
-                <li>Dedos</li>
-                <li>Cuello</li>
-                <li>Rodillas</li>
-                <li>Tobillo</li>
-                <li>Pie</li>
-                <li>Cara</li>
-            </ul>
-        </div>
+        <!-- Tablas a la derecha -->
+        <div class="servicio-info">
+            <!-- Medidas -->
+            <div class="info-card">
+                <h2>Medida</h2>
+                <div class="medidas-grid">
+                    <?php while ($m = $medidas->fetch_assoc()): ?>
+                        <div class="medida-item">
+                            <strong><?= htmlspecialchars($m['nombre']) ?></strong>
+                            <p><?= nl2br(htmlspecialchars($m['descripcion'])) ?></p>
+                        </div>
+                    <?php endwhile; ?>
+                </div>
+            </div>
 
-        <!-- RECUADRO 3: GRADO DE DIFICULTAD -->
-        <div class="card">
-            <h2>Grado de Dificultad</h2>
-            <h3>Nivel 1 – Básico</h3>
-            <ul class="card-list">
-                <li>Líneas simples, símbolos, letras pequeñas, sin sombra o sombra mínima</li>
-            </ul>
-            <h3>Nivel 2 – Intermedio</h3>
-            <ul class="card-list">
-                <li>Sombras, algunos detalles, varias líneas, figuras combinadas</li>
-            </ul>
-            <h3>Nivel 3 – Avanzado</h3>
-            <ul class="card-list">
-                <li>Realismo, retratos, alto nivel de detalle, microrealismo, precisión extrema</li>
-            </ul>
-            <h3>Nivel 4 – Complejo / Artístico</h3>
-            <ul class="card-list">
-                <li>Realismo a color, cover up, diseños personalizados grandes, composiciones completas (media manga, manga completa)</li>
-            </ul>
+            <!-- Zonas del cuerpo -->
+            <div class="info-card">
+                <h2>Zona del Cuerpo</h2>
+                <div class="zonas-grid">
+                    <div class="zona-tipo">
+                        <h3>Zona Tipo A – Zona Fácil</h3>
+                        <ul><?php foreach ($zonasA as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
+                    </div>
+                    <div class="zona-tipo">
+                        <h3>Zona Tipo B – Zona Intermedia</h3>
+                        <ul><?php foreach ($zonasB as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
+                    </div>
+                    <div class="zona-tipo">
+                        <h3>Zona Tipo C – Zona Compleja</h3>
+                        <ul><?php foreach ($zonasC as $z): ?><li><?= $z ?></li><?php endforeach; ?></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grados de dificultad -->
+            <div class="info-card">
+                <h2>Grado de Dificultad</h2>
+                <div class="dificultades-grid">
+                    <?php while ($d = $dificultades->fetch_assoc()): ?>
+                        <div class="dificultad-item">
+                            <h3>Nivel <?= $d['nivel'] ?> – <?= htmlspecialchars($d['nombre']) ?></h3>
+                            <p><?= nl2br(htmlspecialchars($d['descripcion'])) ?></p>
+                        </div>
+                    <?php endwhile; ?>
+                </div>
+            </div>
         </div>
     </div>
 </div>

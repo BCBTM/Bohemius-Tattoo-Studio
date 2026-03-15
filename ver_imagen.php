@@ -53,4 +53,5 @@ if (move_uploaded_file($tmp_name, $ruta_destino)) {
     $stmt->bind_param("si", $nombre_unico, $servicio_id);
     // ...
 }
+
 ?>

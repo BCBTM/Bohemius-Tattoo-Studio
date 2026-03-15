@@ -11,7 +11,7 @@ include ROOT_PATH . '/includes/header.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Servicios - Bohemius Tattoo Studio</title>
     <!-- CSS global -->
-    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/servicios.css">
 </head>
 

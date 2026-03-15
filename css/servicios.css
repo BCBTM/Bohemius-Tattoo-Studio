@@ -85,3 +85,207 @@
         font-size: 1.5rem;
     }
 }
+
+---------- SERVICIOS DE CLIENTES -----------
+
+.servicio-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #222;
+}
+
+.servicio-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+.servicio-imagen {
+    flex: 1;
+    max-width: 400px;
+}
+
+.servicio-imagen img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.servicio-info {
+    flex: 2;
+}
+
+.info-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #f0f0f0;
+}
+
+.info-card h2 {
+    font-size: 1.8rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #000;
+    border-bottom: 3px solid #d4af37;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Medidas */
+.medidas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.medida-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.medida-item strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.medida-item p {
+    margin: 0;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Zonas */
+.zonas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.zona-tipo h3 {
+    font-size: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.zona-tipo ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.zona-tipo li {
+    padding: 4px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Dificultades */
+.dificultades-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.dificultad-item {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.dificultad-item h3 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.dificultad-item p {
+    margin: 0;
+    color: #666;
+}
+
+/* Perforaciones */
+.tabla-precios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+}
+
+.tabla-precios th {
+    background: #333;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+}
+
+.tabla-precios td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.tabla-precios tr:last-child td {
+    border-bottom: none;
+}
+
+.nota {
+    font-size: 0.85rem;
+    color: #777;
+    font-style: italic;
+}
+
+/* Promociones */
+.promo-item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.promo-item h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    color: #d4af37;
+}
+
+.promo-fecha {
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.promo-desc {
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.promo-condiciones {
+    padding-left: 20px;
+    border-left: 3px solid #d4af37;
+    color: #444;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .servicio-content {
+        flex-direction: column;
+    }
+    .servicio-imagen {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+    .zonas-grid {
+        grid-template-columns: 1fr;
+    }
+}

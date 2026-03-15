@@ -1,59 +1,80 @@
 <?php
 require_once __DIR__ . '/../../../config.php';
+session_start();
+require_once ROOT_PATH . '/backend/conexion.php';
+
+// Obtener imagen del servicio promociones (id=3)
+$stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
+$stmt->execute();
+$result = $stmt->get_result();
+$servicio = $result->fetch_assoc();
+$stmt->close();
+
+// Obtener promociones
+$temporada = $conn->query("SELECT * FROM promociones WHERE tipo = 'temporada' AND activo = 1 ORDER BY fecha_inicio DESC");
+$especiales = $conn->query("SELECT * FROM promociones WHERE tipo = 'especial' AND activo = 1");
+
 include ROOT_PATH . '/includes/header.php';
 ?>
-<!-- Resto del código-->
-<div class="container">
+
+<div class="servicio-container">
     <h1 class="page-title">Promociones</h1>
-    
-    <div class="promo-container">
-        <!-- SECCIÓN: DE TEMPORADA -->
-        <div class="promo-section">
-            <h2 class="section-title">De Temporada</h2>
-            <div class="promo-card">
-                <h3>Temporada Navideña</h3>
-                <p class="promo-dates">1 - 31 Diciembre</p>
-                <div class="promo-item">
-                    <h4>Tattoos 2x1 - Individual</h4>
-                    <ul>
-                        <li>2 tatuajes sencillos</li>
-                        <li>Diseño en línea tradicional o línea fina</li>
-                        <li>Comisión extra por ser sombreado o relleno</li>
-                        <li>Medida máxima de 6 cm</li>
-                        <li>2 tintas a elegir por tatuaje</li>
-                    </ul>
-                </div>
-                <div class="promo-item">
-                    <h4>Tattoos Dúo</h4>
-                    <ul>
-                        <li>1 tatuaje por persona</li>
-                        <li>Diseño en línea tradicional o línea fina</li>
-                        <li>Comisión extra por ser sombreado o relleno</li>
-                        <li>Medida máxima de 6 cm</li>
-                        <li>2 tintas a elegir por tatuaje</li>
-                    </ul>
-                </div>
-            </div>
+
+    <div class="servicio-content">
+        <!-- Imagen a la izquierda -->
+        <div class="servicio-imagen">
+            <?php if (!empty($servicio['imagen'])): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Promociones">
+            <?php else: ?>
+                <img src="<?= BASE_URL ?>/img/default-promocion.jpg" alt="Promociones">
+            <?php endif; ?>
         </div>
 
-        <!-- SECCIÓN: ESPECIALES -->
-        <div class="promo-section">
-            <h2 class="section-title">Especiales</h2>
-            <div class="promo-card">
-                <h3>Tarjeta de Cliente Frecuente</h3>
-                <ul>
-                    <li>Acumula 1 sello por visita</li>
-                    <li>Cada sello equivale a 10% de descuento acumulable</li>
-                    <li>Máximo 5 sellos (50%)</li>
-                    <li>Al usar la tarjeta, se reinicia</li>
-                </ul>
+        <!-- Tablas a la derecha -->
+        <div class="servicio-info">
+            <!-- De Temporada -->
+            <div class="info-card">
+                <h2>De Temporada</h2>
+                <?php if ($temporada->num_rows > 0): ?>
+                    <?php while ($p = $temporada->fetch_assoc()): ?>
+                        <div class="promo-item">
+                            <h3><?= htmlspecialchars($p['nombre']) ?></h3>
+                            <?php if (!empty($p['fecha_inicio']) && !empty($p['fecha_fin'])): ?>
+                                <p class="promo-fecha"><?= date('d/m', strtotime($p['fecha_inicio'])) ?> – <?= date('d/m', strtotime($p['fecha_fin'])) ?></p>
+                            <?php endif; ?>
+                            <?php if (!empty($p['descripcion_corta'])): ?>
+                                <p class="promo-desc"><?= nl2br(htmlspecialchars($p['descripcion_corta'])) ?></p>
+                            <?php endif; ?>
+                            <div class="promo-condiciones">
+                                <?= nl2br(htmlspecialchars($p['condiciones'] ?? '')) ?>
+                            </div>
+                        </div>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <p>No hay promociones de temporada activas.</p>
+                <?php endif; ?>
+            </div>
+
+            <!-- Especiales -->
+            <div class="info-card">
+                <h2>Especiales</h2>
+                <?php if ($especiales->num_rows > 0): ?>
+                    <?php while ($p = $especiales->fetch_assoc()): ?>
+                        <div class="promo-item">
+                            <h3><?= htmlspecialchars($p['nombre']) ?></h3>
+                            <?php if (!empty($p['descripcion_corta'])): ?>
+                                <p class="promo-desc"><?= nl2br(htmlspecialchars($p['descripcion_corta'])) ?></p>
+                            <?php endif; ?>
+                            <div class="promo-condiciones">
+                                <?= nl2br(htmlspecialchars($p['condiciones'] ?? '')) ?>
+                            </div>
+                        </div>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <p>No hay promociones especiales activas.</p>
+                <?php endif; ?>
             </div>
         </div>
-    </div>
-
-    <!-- Botón para solicitar cita (opcional) -->
-    <div class="text-center">
-        <a href="<?= BASE_URL ?>/app/cliente/nueva_cita.php" class="btn-solicitar">Solicitar Cita</a>
     </div>
 </div>
 
