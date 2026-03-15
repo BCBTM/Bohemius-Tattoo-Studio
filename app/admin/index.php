@@ -1,63 +1,62 @@
 <?php
 // /app/admin/index.php
-require_once __DIR__ . '/../../config.php';
+require_once __DIR__ . '/../../config.php';      // Constantes BASE_URL, ROOT_PATH
+require_once ROOT_PATH . '/backend/conexion.php'; // Conexión a la BD (define $conn)
 session_start();
 
-// Verificar que sea administrador
+// Verificar rol de admin
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
 }
 
-// Obtener nombre del admin desde la sesión
-$nombre = $_SESSION['nombre'] ?? 'Administrador';
+// Ahora sí, $conn está disponible
+$stmt = $conn->prepare("SELECT mision, vision, instagram, facebook, banner_principal FROM info_estudio WHERE id = 1");
+$stmt->execute();
+$result = $stmt->get_result();
+$info = $result->fetch_assoc();
+$stmt->close();
 
-// Aquí luego conectaremos con la BD para obtener los textos reales
-$mision = "Lorem ipsum dolor sit amet, consectetur adipiscing elit...";
-$vision = "Lorem ipsum dolor sit amet, consectetur adipiscing elit...";
-$imagen_actual = BASE_URL . "/img/home-default.jpg"; // Ruta de la imagen por defecto
-
+// Incluir el header después de la lógica PHP
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-<div class="admin-home">
-    <h1 class="admin-title">Bienvenido, <?= htmlspecialchars($nombre) ?></h1>
-    
-    <!-- SECCIÓN MISIÓN Y VISIÓN (EDITABLE) -->
-    <section class="editable-section">
-        <div class="section-header">
-            <h2>Misión y Visión</h2>
-            <a href="<?= BASE_URL ?>/app/admin/editar-descripcion.php" class="btn-editar">✎ Actualizar Descripción</a>
+<div class="admin-dashboard">
+    <h1>Bienvenido, <?= htmlspecialchars($_SESSION['nombre']) ?></h1>
+
+    <!-- Sección de Misión y Visión -->
+    <section class="info-section">
+        <h2>Misión y Visión</h2>
+        <div class="current-info">
+            <h3>Misión actual</h3>
+            <p><?= nl2br(htmlspecialchars($info['mision'])) ?></p>
+            <h3>Visión actual</h3>
+            <p><?= nl2br(htmlspecialchars($info['vision'])) ?></p>
         </div>
-        <div class="content-preview">
-            <h3>Nuestra misión</h3>
-            <p><?= htmlspecialchars($mision) ?></p>
-            <h3>Nuestra visión</h3>
-            <p><?= htmlspecialchars($vision) ?></p>
-        </div>
+        <a href="editar_descripcion.php" class="btn">Actualizar descripción</a>
     </section>
 
-    <!-- SECCIÓN IMAGEN PRINCIPAL (EDITABLE) -->
-    <section class="editable-section">
-        <div class="section-header">
-            <h2>Imagen Principal</h2>
-            <a href="<?= BASE_URL ?>/app/admin/subir-foto.php" class="btn-editar">✎ Actualizar Imagen</a>
-        </div>
-        <div class="image-preview">
-            <img src="<?= $imagen_actual ?>" alt="Imagen del home" style="max-width: 100%; max-height: 300px;">
-        </div>
+    <!-- Sección de Redes Sociales -->
+    <section class="info-section">
+        <h2>Redes Sociales</h2>
+        <ul>
+            <li>Instagram: <?= htmlspecialchars($info['instagram']) ?></li>
+            <li>Facebook: <?= htmlspecialchars($info['facebook']) ?></li>
+        </ul>
+        <a href="actualizar_redes.php" class="btn">Actualizar redes</a>
     </section>
 
-    <!-- SECCIÓN REDES SOCIALES (EDITABLE) -->
-    <section class="editable-section">
-        <div class="section-header">
-            <h2>Redes Sociales</h2>
-            <a href="<?= BASE_URL ?>/app/admin/actualizar-redes.php" class="btn-editar">✎ Actualizar Redes</a>
-        </div>
-        <div class="social-preview">
-            <p><strong>Instagram:</strong> @bohemius.tattoostudio</p>
-            <p><strong>Facebook:</strong> Bohemius Tattoo Studio</p>
-        </div>
+    <!-- Sección del Banner Principal -->
+    <section class="info-section">
+        <h2>Banner Principal (Home del cliente)</h2>
+        <?php if (!empty($info['banner_principal'])): ?>
+            <div class="current-banner">
+                <img src="<?= BASE_URL . '/' . $info['banner_principal'] ?>" alt="Banner actual" style="max-width: 300px; max-height: 200px;">
+            </div>
+        <?php else: ?>
+            <p>No hay banner actualmente.</p>
+        <?php endif; ?>
+        <a href="subir_foto.php" class="btn">Actualizar imagen</a>
     </section>
 </div>
 

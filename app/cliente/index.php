@@ -16,6 +16,23 @@ include ROOT_PATH . '/includes/header.php';
 <?php 
 endif; 
 ?>
+<?php
+// Al principio del archivo, después de verificar sesión
+$conn = new mysqli("localhost", "root", "", "bohemius_db"); // o incluye tu conexion.php
+
+$sql = "SELECT mision, vision FROM info_estudio WHERE id = 1 LIMIT 1";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+
+$mision = $row['mision'] ?? 'Misión no disponible';
+$vision = $row['vision'] ?? 'Visión no disponible';
+
+// Obtener datos de info_estudio (asumiendo que solo hay una fila)
+$query = "SELECT banner_principal FROM info_estudio LIMIT 1";
+$resultado = $conn->query($query);
+$row = $resultado->fetch_assoc();
+$banner = $row['banner_principal'] ?? 'img/default-banner.jpg';
+?>
 
 <!-- public/index.html -->
 <!DOCTYPE html>
@@ -40,17 +57,14 @@ endif;
         <section class="hero">
             <div class="overlay">
                 <div class="texto">
-                    <h2>Nuestra misión</h2>
-                    <p>Para muchos expertos y melómanos son el mayor grupo de pop-rock de todos los tiempos, tanto por
-                        la calidad de sus composiciones como por su carácter innovador y revolucionario. En su época se
-                        desató la llamada "beatlemania", pero, muchas décadas después, continúan siendo unánimente
-                        admirados y se les ve como la mejor representación de los ideales de su época. Muchos de sus
-                        hits están en los principales listados de las mejores canciones de la historia.</p>
-                    <h2>Nuestra visión</h2>
-                    <p>Los orígenes del grupo se remontan al año 1956 en que John Lennon, que estaba fascinado por los
-                        ritmos de rock and roll que llegaban de Estados Unidos a través de las emisoras de radio, creó
-                        la formación The Quarry Men junto a su amigo Peter Shotton, que la abandonó al poco tiempo.</p>
-                </div>
+                    <h3>Nuestra misión</h3>
+                    <p><?= htmlspecialchars($mision) ?></p>
+
+                    <h3>Nuestra visión</h3>
+                    <p><?= htmlspecialchars($vision) ?></p>                </div>
+            </div>
+            <div class="banner">
+                <img src="<?= BASE_URL ?>/<?= $banner ?>" alt="Banner Bohemius">
             </div>
         </section>
     </main>

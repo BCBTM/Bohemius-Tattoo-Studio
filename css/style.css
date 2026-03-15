@@ -185,3 +185,16 @@ footer {
         display: block;
     }
 }
+
+/* ============================= ICONOS =========================== */
+.footer-social a {
+    color: #fff; /* Color blanco */
+    font-size: 24px; /* Tamaño del icono */
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.footer-social a:hover {
+    color: #d4af37; /* Dorado al pasar el mouse */
+}
+

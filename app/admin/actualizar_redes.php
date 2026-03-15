@@ -11,7 +11,7 @@ include ROOT_PATH . '/includes/header.php';
 
 <div class="admin-form">
     <h1>Actualizar Redes Sociales</h1>
-    <form method="post" action="guardar-redes.php">
+    <form method="post" action="guardar_redes.php">
         <div class="form-group">
             <label>Instagram URL</label>
             <input type="url" name="instagram" value="https://www.instagram.com/bohemius.tattoostudio/" required>
