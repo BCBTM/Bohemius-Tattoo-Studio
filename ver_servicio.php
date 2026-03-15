@@ -7,12 +7,13 @@ if (empty($file)) {
     exit;
 }
 
-// Seguridad: evitar path traversal
-$file = basename($file);
-// Nota: $file debería ser algo como "servicios/tatuaje_123.png"
-// Pero basename() eliminaría la carpeta, así que mejor usamos una ruta completa
-// Vamos a permitir solo la subcarpeta "servicios/"
-$ruta_completa = UPLOAD_PATH . $file; // UPLOAD_PATH ya incluye 'private/uploads/'
+// Seguridad: permitir solo rutas que empiecen con "servicios/" y no contengan ".."
+if (strpos($file, '..') !== false || !preg_match('#^servicios/[a-zA-Z0-9_\.-]+$#', $file)) {
+    header('HTTP/1.0 403 Forbidden');
+    exit;
+}
+
+$ruta_completa = UPLOAD_PATH . $file; // UPLOAD_PATH ya termina en slash, ej: "C:/.../private/uploads/"
 
 if (!file_exists($ruta_completa)) {
     header('HTTP/1.0 404 Not Found');

@@ -46,7 +46,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['imagen'])) {
         $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
         $nombre_unico = 'tatuaje_' . time() . '.' . $extension;
         $ruta_destino = UPLOAD_PATH . 'servicios/' . $nombre_unico;
-        $ruta_bd = 'servicios/' . $nombre_unico;
+        $ruta_bd = 'servicios/' . $nombre_unico; // <-- así, con carpeta
+        $stmt = $conn->prepare("UPDATE servicios SET imagen = ? WHERE id = ?");
+        $stmt->bind_param("si", $ruta_bd, $servicio_id);
 
         // Mover archivo
         if (move_uploaded_file($tmp_name, $ruta_destino)) {

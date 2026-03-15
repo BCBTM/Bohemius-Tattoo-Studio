@@ -289,3 +289,11 @@
         grid-template-columns: 1fr;
     }
 }
+
+----------------- IMAGEN DE TATUAJES ------------------
+.servicio-imagen {
+    max-width: 300px;   /* Ancho máximo */
+    height: auto;       /* Mantiene proporción */
+    border-radius: 8px; /* Opcional, esquinas redondeadas */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}

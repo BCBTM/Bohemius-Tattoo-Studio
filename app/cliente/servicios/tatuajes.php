@@ -30,7 +30,7 @@ include ROOT_PATH . '/includes/header.php';
 <?php if ($img): ?>
     <p>Ruta en BD: <?= $img ?></p>
     <p>URL generada: <?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?></p>
-    <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Tatuajes" style="max-width: 200px; border:1px solid red;">
+    <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Tatuajes">
 <?php else: ?>
     <p>No hay imagen en BD.</p>
 <?php endif; ?>
