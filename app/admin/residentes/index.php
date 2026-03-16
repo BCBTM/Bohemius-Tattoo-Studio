@@ -10,6 +10,30 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
 
 require_once ROOT_PATH . '/backend/conexion.php';
 
+$buscar = $_GET['buscar'] ?? '';
+$buscar = trim($buscar);
+
+// Construir la consulta base
+$sql = "SELECT u.id, u.nombre, u.email, r.especialidad, r.foto_perfil, r.instagram, r.fecha_inicio 
+        FROM usuarios u 
+        INNER JOIN residentes r ON u.id = r.usuario_id 
+        WHERE u.rol_id = 2";
+
+// Si hay término de búsqueda, agregar filtro por nombre
+if (!empty($buscar)) {
+    $sql .= " AND u.nombre LIKE ?";
+    $stmt = $conn->prepare($sql . " ORDER BY u.nombre");
+    $like = "%$buscar%";
+    $stmt->bind_param("s", $like);
+} else {
+    $stmt = $conn->prepare($sql . " ORDER BY u.nombre");
+}
+
+$stmt->execute();
+$result = $stmt->get_result();
+$residentes = $result->fetch_all(MYSQLI_ASSOC);
+$stmt->close();
+
 // Obtener lista de residentes (solo activos, o todos)
 $sql = "SELECT u.id, u.nombre, u.email, u.telefono, u.fecha_registro,
                r.especialidad, r.descripcion, r.instagram, r.facebook, r.twitter, r.activo
@@ -29,31 +53,37 @@ include ROOT_PATH . '/includes/header.php';
         <a href="agregar.php" class="btn">Agregar nuevo</a>
     </div>
 
-    <!-- Campo de búsqueda (opcional) -->
-    <div class="search-box">
-        <input type="text" id="buscar" placeholder="Buscar residente...">
-        <button class="btn-search">Buscar</button>
-    </div>
+    <!-- Campo de búsqueda -->
+    <form method="GET" action="" class="search-box">
+        <input type="text" name="buscar" id="buscar" placeholder="Buscar residente..." 
+            value="<?= isset($_GET['buscar']) ? htmlspecialchars($_GET['buscar']) : '' ?>">
+        <button type="submit" class="btn-search">Buscar</button>
+        <?php if (isset($_GET['buscar']) && $_GET['buscar'] !== ''): ?>
+            <a href="index.php" class="btn-limpiar">Mostrar todos</a>
+        <?php endif; ?>
+    </form>
 
     <!-- Tabla de residentes -->
-    <table class="table">
+    <table>
         <thead>
             <tr>
                 <th>Nombre</th>
                 <th>Rol</th>
-                <th>Fecha de inicio</th>
+                <th>Fecha de Inicio</th>
                 <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($residentes as $res): ?>
+            <?php foreach ($residentes as $r): ?>
             <tr>
-                <td><?= htmlspecialchars($res['nombre']) ?></td>
-                <td><?= htmlspecialchars($res['especialidad']) ?></td>
-                <td><?= date('d/m/Y', strtotime($res['fecha_registro'])) ?></td>
+                <td><?= htmlspecialchars($r['nombre']) ?></td>
+                <td><?= htmlspecialchars($r['especialidad']) ?></td>
                 <td>
-                    <a href="editar.php?id=<?= $res['id'] ?>" class="btn-small">✏️ Modificar</a>
-                    <a href="eliminar.php?id=<?= $res['id'] ?>" class="btn-small" onclick="return confirm('¿Seguro que deseas eliminar este residente?')">🗑️ Eliminar</a>
+                    <?= !empty($r['fecha_inicio']) ? date('d/m/Y', strtotime($r['fecha_inicio'])) : 'No registrada' ?>
+                </td>
+                <td>
+                    <a href="editar.php?id=<?= $r['id'] ?>">Editar</a>
+                    <a href="eliminar.php?id=<?= $r['id'] ?>" onclick="return confirm('¿Eliminar?')">Eliminar</a>
                 </td>
             </tr>
             <?php endforeach; ?>
