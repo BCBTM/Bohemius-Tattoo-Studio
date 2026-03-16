@@ -27,15 +27,15 @@ include ROOT_PATH . '/includes/header.php';
     <!-- Mensajes de éxito -->
     <?php if (isset($_GET['success'])): ?>
         <div class="alert alert-success">
-            <?php if ($_GET['success'] == 'descripcion') echo "✅ Misión y visión actualizadas."; ?>
-            <?php if ($_GET['success'] == 'redes') echo "✅ Redes sociales actualizadas."; ?>
-            <?php if ($_GET['success'] == 'banner') echo "✅ Banner actualizado."; ?>
+            <?php if ($_GET['success'] == 'descripcion') echo "Misión y visión actualizadas."; ?>
+            <?php if ($_GET['success'] == 'redes') echo "Redes sociales actualizadas."; ?>
+            <?php if ($_GET['success'] == 'banner') echo "Banner actualizado."; ?>
         </div>
     <?php endif; ?>
 
     <!-- SECCIÓN MISIÓN Y VISIÓN (con botón a editar_descripcion.php) -->
     <section class="info-section">
-        <h2>📝 Misión y Visión</h2>
+        <h2>Misión y Visión</h2>
         <div class="current-info">
             <p><strong>Misión actual:</strong> <?= nl2br(htmlspecialchars($info['mision'] ?? 'No definida')) ?></p>
             <p><strong>Visión actual:</strong> <?= nl2br(htmlspecialchars($info['vision'] ?? 'No definida')) ?></p>
@@ -45,7 +45,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <!-- SECCIÓN REDES SOCIALES -->
     <section class="info-section">
-        <h2>🌐 Redes Sociales</h2>
+        <h2>Redes Sociales</h2>
         <p><strong>Instagram:</strong> <?= htmlspecialchars($info['instagram'] ?? 'No configurado') ?></p>
         <p><strong>Facebook:</strong> <?= htmlspecialchars($info['facebook'] ?? 'No configurado') ?></p>
         <a href="actualizar_redes.php" class="btn">Actualizar Redes</a>
@@ -53,7 +53,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <!-- SECCIÓN BANNER PRINCIPAL -->
     <section class="info-section">
-        <h2>🖼️ Banner Principal</h2>
+        <h2>Banner Principal</h2>
         <?php if (!empty($info['banner_principal'])): ?>
             <div class="current-banner">
                 <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($info['banner_principal']) ?>" alt="Banner" style="max-width: 300px; border:1px solid #ddd;">
