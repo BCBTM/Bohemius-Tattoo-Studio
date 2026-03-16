@@ -39,7 +39,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                 <li><a href="<?= BASE_URL ?>/app/residente/calendario.php">Calendario</a></li>
                 
             <?php elseif ($rol_id == 3): // CLIENTE ?>
-                <!-- Menú para CLIENTE (público + privado) -->
+                <!-- Menú para CLIENTE (logueado) -->
                 <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
                 <li class="dropdown">
                     <a href="#">Servicios ▼</a>
@@ -58,7 +58,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                 
             <?php else: // VISITANTE (no logueado) ?>
                 <!-- Menú PÚBLICO (visitantes) -->
-                <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
+                <li><a href="<?= BASE_URL ?>/index.php">Home</a></li>
                 <li class="dropdown">
                     <a href="#">Servicios ▼</a>
                     <ul class="dropdown-menu">
