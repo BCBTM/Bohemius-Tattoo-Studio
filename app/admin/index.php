@@ -2,7 +2,6 @@
 // /app/admin/index.php
 require_once __DIR__ . '/../../config.php';
 session_start();
-
 // Verificar rol de admin
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     header("Location: " . BASE_URL . "/index.php");
