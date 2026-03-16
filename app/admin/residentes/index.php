@@ -13,13 +13,15 @@ require_once ROOT_PATH . '/backend/conexion.php';
 $buscar = $_GET['buscar'] ?? '';
 $buscar = trim($buscar);
 
-// Construir la consulta base
-$sql = "SELECT u.id, u.nombre, u.email, r.especialidad, r.foto_perfil, r.instagram, r.fecha_inicio 
-        FROM usuarios u 
-        INNER JOIN residentes r ON u.id = r.usuario_id 
+// Consulta única con todos los campos necesarios
+$sql = "SELECT u.id, u.nombre, u.email, u.telefono, u.fecha_registro,
+               r.especialidad, r.descripcion, r.instagram, r.facebook, r.twitter, 
+               r.activo, r.fecha_inicio
+        FROM usuarios u
+        INNER JOIN residentes r ON u.id = r.usuario_id
         WHERE u.rol_id = 2";
 
-// Si hay término de búsqueda, agregar filtro por nombre
+// Aplicar filtro de búsqueda si existe
 if (!empty($buscar)) {
     $sql .= " AND u.nombre LIKE ?";
     $stmt = $conn->prepare($sql . " ORDER BY u.nombre");
@@ -34,16 +36,6 @@ $result = $stmt->get_result();
 $residentes = $result->fetch_all(MYSQLI_ASSOC);
 $stmt->close();
 
-// Obtener lista de residentes (solo activos, o todos)
-$sql = "SELECT u.id, u.nombre, u.email, u.telefono, u.fecha_registro,
-               r.especialidad, r.descripcion, r.instagram, r.facebook, r.twitter, r.activo
-        FROM usuarios u
-        INNER JOIN residentes r ON u.id = r.usuario_id
-        WHERE u.rol_id = 2
-        ORDER BY u.fecha_registro DESC";
-$result = $conn->query($sql);
-$residentes = $result->fetch_all(MYSQLI_ASSOC);
-
 include ROOT_PATH . '/includes/header.php';
 ?>
 
@@ -56,9 +48,9 @@ include ROOT_PATH . '/includes/header.php';
     <!-- Campo de búsqueda -->
     <form method="GET" action="" class="search-box">
         <input type="text" name="buscar" id="buscar" placeholder="Buscar residente..." 
-            value="<?= isset($_GET['buscar']) ? htmlspecialchars($_GET['buscar']) : '' ?>">
+               value="<?= htmlspecialchars($buscar) ?>">
         <button type="submit" class="btn-search">Buscar</button>
-        <?php if (isset($_GET['buscar']) && $_GET['buscar'] !== ''): ?>
+        <?php if (!empty($buscar)): ?>
             <a href="index.php" class="btn-limpiar">Mostrar todos</a>
         <?php endif; ?>
     </form>
@@ -82,8 +74,9 @@ include ROOT_PATH . '/includes/header.php';
                     <?= !empty($r['fecha_inicio']) ? date('d/m/Y', strtotime($r['fecha_inicio'])) : 'No registrada' ?>
                 </td>
                 <td>
-                    <a href="editar.php?id=<?= $r['id'] ?>">Editar</a>
-                    <a href="eliminar.php?id=<?= $r['id'] ?>" onclick="return confirm('¿Eliminar?')">Eliminar</a>
+                    <a href="editar.php?id=<?= $r['id'] ?>" class="btn-edit">Editar</a>
+                    <a href="eliminar.php?id=<?= $r['id'] ?>" class="btn-delete" 
+                       onclick="return confirm('¿Eliminar este residente?')">Eliminar</a>
                 </td>
             </tr>
             <?php endforeach; ?>
