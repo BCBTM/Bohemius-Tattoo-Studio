@@ -53,7 +53,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                 <li><a href="<?= BASE_URL ?>/app/cliente/galeria.php">Galería</a></li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/ubicacion.php">Ubicación</a></li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/cuidados.php">Cuidados</a></li>
-                <li><a href="<?= BASE_URL ?>/app/cliente/citas.php">Citas</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/nueva_cita.php">Solicitar Cita</a></li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php">Mis Citas</a></li>
                 
             <?php else: // VISITANTE (no logueado) ?>
