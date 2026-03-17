@@ -139,4 +139,22 @@ function redirectWithError($servicio, $error, $postData) {
     header("Location: " . $url);
     exit;
 }
+
+// Notificar al residente
+$mensaje_residente = "Nueva solicitud de cita #$cita_id de parte de " . $_SESSION['nombre'] . ". Revisa los detalles.";
+$enlace_residente = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+$stmt_notif_res = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
+// El usuario_id del residente (el que se seleccionó en el formulario)
+$stmt_notif_res->bind_param("iss", $residente_id, $mensaje_residente, $enlace_residente);
+$stmt_notif_res->execute();
+$stmt_notif_res->close();
+
+// Obtener usuario_id del residente seleccionado
+$stmt_usr = $conn->prepare("SELECT usuario_id FROM residentes WHERE id = ?");
+$stmt_usr->bind_param("i", $residente_id);
+$stmt_usr->execute();
+$usr_res = $stmt_usr->get_result()->fetch_assoc();
+$usuario_id_residente = $usr_res['usuario_id'];
+$stmt_usr->close();
+
 ?>

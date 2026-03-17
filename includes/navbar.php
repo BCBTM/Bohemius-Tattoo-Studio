@@ -97,14 +97,23 @@ if ($logueado) {
                         <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
                 </li>
+                <!-- Notificaciones -->
                 <li class="dropdown notificaciones">
-                    <a href="#"><i class="fas fa-bell"></i> <?= $notificaciones_no_leidas > 0 ? "<span class='badge'>$notificaciones_no_leidas</span>" : '' ?></a>
+                    <a href="#">
+                        🔔 <?php if ($notificaciones_no_leidas > 0): ?>
+                            <span class="badge"><?= $notificaciones_no_leidas ?></span>
+                        <?php endif; ?>
+                    </a>
                     <ul class="dropdown-menu">
                         <?php if (empty($notificaciones)): ?>
                             <li>No hay notificaciones</li>
                         <?php else: ?>
                             <?php foreach ($notificaciones as $n): ?>
-                                <li><a href="<?= $n['enlace'] ?>" onclick="marcarLeida(<?= $n['id'] ?>)"><?= htmlspecialchars($n['mensaje']) ?></a></li>
+                                <li>
+                                    <a href="<?= htmlspecialchars($n['enlace']) ?>" onclick="marcarLeida(<?= $n['id'] ?>)">
+                                        <?= htmlspecialchars($n['mensaje']) ?>
+                                    </a>
+                                </li>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </ul>
@@ -115,4 +124,13 @@ if ($logueado) {
             <?php endif; ?>
         </ul>
     </div>
+    <script>
+    function marcarLeida(id) {
+        fetch('<?= BASE_URL ?>/backend/marcar_notificacion.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'id=' + id
+        });
+    }
+    </script>
 </nav>

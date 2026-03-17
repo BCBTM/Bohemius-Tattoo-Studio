@@ -33,6 +33,30 @@ $stmt_check->store_result();
 $ya_subio = $stmt_check->num_rows > 0;
 $stmt_check->close();
 
+// Obtener residente_id de la cita
+$stmt_res = $conn->prepare("SELECT residente_id FROM citas WHERE id = ?");
+$stmt_res->bind_param("i", $cita_id);
+$stmt_res->execute();
+$res_cita = $stmt_res->get_result()->fetch_assoc();
+$residente_id_cita = $res_cita['residente_id'];
+$stmt_res->close();
+
+// Obtener usuario_id del residente
+$stmt_usr = $conn->prepare("SELECT usuario_id FROM residentes WHERE id = ?");
+$stmt_usr->bind_param("i", $residente_id_cita);
+$stmt_usr->execute();
+$usr_res = $stmt_usr->get_result()->fetch_assoc();
+$usuario_id_residente = $usr_res['usuario_id'];
+$stmt_usr->close();
+
+// Notificar al residente
+$mensaje_residente = "El cliente ha subido un comprobante para la cita #$cita_id. Revísalo para confirmar.";
+$enlace_residente = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+$stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
+$stmt_notif->bind_param("iss", $usuario_id_residente, $mensaje_residente, $enlace_residente);
+$stmt_notif->execute();
+$stmt_notif->close();
+
 if ($ya_subio) {
     header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=ya_subido");
     exit;

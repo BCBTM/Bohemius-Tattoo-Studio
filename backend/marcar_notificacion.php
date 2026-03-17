@@ -1,6 +1,10 @@
 <?php
+// /backend/marcar_notificacion.php
 session_start();
-if (!isset($_SESSION['usuario_id'])) exit;
+if (!isset($_SESSION['usuario_id'])) {
+    http_response_code(403);
+    exit;
+}
 require_once __DIR__ . '/conexion.php';
 $id = intval($_POST['id'] ?? 0);
 if ($id) {
