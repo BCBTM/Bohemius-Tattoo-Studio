@@ -47,7 +47,7 @@ include ROOT_PATH . '/includes/header.php';
                     <?php endif; ?>
                 </div>
                 <p class="residente-telefono">Número Telefonico: <?= htmlspecialchars($r['telefono'] ?? '') ?></p>
-                <a href="portafolio.php?id=<?= $residente['id'] ?>" class="btn-ver-portafolio">Ver portafolio</a>
+                <a href="portafolio.php?id=<?= $r['id'] ?>" class="btn-ver-portafolio">Ver portafolio</a>
             </div>
         </div>
         <?php endforeach; ?>
