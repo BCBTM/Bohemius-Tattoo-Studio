@@ -38,7 +38,13 @@ if ($accion == 'aceptar') {
     $stmt = $conn->prepare("UPDATE citas SET estado = 'pendiente_anticipo', precio_estimado = ? WHERE id = ?");
     $stmt->bind_param("di", $precio, $cita_id);
     $stmt->execute();
-    $mensaje = "Cita aceptada. Se ha notificado al cliente.";
+    // Después de actualizar el estado a 'pendiente_anticipo'
+    $mensaje = "Tu cita #$cita_id ha sido aceptada. Por favor, sube el comprobante de anticipo.";
+    $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
+    $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
+    $stmt_notif->bind_param("iss", $cliente_id, $mensaje, $enlace);
+    $stmt_notif->execute();
+    $stmt_notif->close();
 } elseif ($accion == 'rechazar') {
     $stmt = $conn->prepare("UPDATE citas SET estado = 'rechazada' WHERE id = ?");
     $stmt->bind_param("i", $cita_id);
