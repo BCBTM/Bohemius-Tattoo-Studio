@@ -92,18 +92,21 @@ $dificultades = $conn->query("SELECT id, nombre, nivel FROM dificultades_tatuaje
         <div class="form-group">
             <label>Fecha deseada:</label>
             <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" required>
+                value="<?= htmlspecialchars($datos_previos['fecha_deseada'] ?? '') ?>" required>
         </div>
 
         <!-- Hora deseada (opcional) -->
         <div class="form-group">
             <label>Hora deseada (opcional):</label>
             <input type="time" name="hora_deseada">
+                value="<?= htmlspecialchars($datos_previos['hora_deseada'] ?? '') ?>" required>
         </div>
 
         <!-- Descripción / idea -->
         <div class="form-group">
             <label>Descripción de la idea:</label>
             <textarea name="descripcion" rows="4" placeholder="Cuéntanos tu idea, referencias, etc."></textarea>
+                value="<?= htmlspecialchars($datos_previos['descripcion'] ?? '') ?>" required>
         </div>
 
         <!-- Archivos adjuntos -->

@@ -36,11 +36,21 @@ if ($diseno_id) {
     $stmt->close();
 }
 
+// Recuperar datos de sesión si hay error
+$datos_previos = $_SESSION['datos_cita'] ?? [];
+$error_cita = $_SESSION['error_cita'] ?? '';
+unset($_SESSION['datos_cita'], $_SESSION['error_cita']);
+
 include ROOT_PATH . '/includes/header.php';
 ?>
 
 <div class="container">
     <h1>Solicita tu cita</h1>
+    <?php if ($error_cita): ?>
+    <div class="alert alert-error">
+        <?= htmlspecialchars($error_cita) ?>
+    </div>
+    <?php endif; ?>
 
     <?php if (!$diseno_id): ?>
     <!-- Selector de servicio (solo si no viene de un diseño) -->
@@ -74,5 +84,7 @@ include ROOT_PATH . '/includes/header.php';
     }
     ?>
 </div>
+
+
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
