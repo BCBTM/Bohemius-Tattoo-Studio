@@ -20,13 +20,12 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
         <?php if ($residente_pre): ?>
         <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
         <?php endif; ?>
-
         <!-- Residente -->
         <div class="form-group">
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
                 <?php
-                // Obtener nombre del residente a partir de residente_pre (que es residente.id)
+                // Obtener nombre del residente a partir de su id (residente.id)
                 $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
                 $stmt->bind_param("i", $residente_pre);
                 $stmt->execute();
@@ -36,20 +35,18 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
                 <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
                 <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
+                <?php
+                // La consulta ya la tienes arriba, pero asegúrate de que esté definida antes de este bloque
+                // $residentes_perf = $conn->query("...");
+                ?>
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
-                    <?php
-                    // Usar la consulta de arriba ($residentes)
-                    // Pero como ya la ejecutamos antes, debemos reiniciar el puntero o volver a ejecutarlo
-                    $residentes->data_seek(0); // Reinicia el puntero para recorrer de nuevo
-                    while ($r = $residentes->fetch_assoc()):
-                    ?>
+                    <?php while ($r = $residentes_perf->fetch_assoc()): ?>
                         <option value="<?= $r['residente_id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
                     <?php endwhile; ?>
                 </select>
             <?php endif; ?>
         </div>
-
 
         <!-- Zona de perforación -->
         <div class="form-group">
