@@ -99,7 +99,7 @@ include ROOT_PATH . '/includes/header.php';
     <div class="acciones">
         <h2>Acciones</h2>
         <?php if ($cita['estado'] == 'pendiente_residente'): ?>
-            <form method="POST" action="procesar_estado_cita.php">
+            <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <div class="form-group">
                     <label for="precio">Precio estimado (si aceptas):</label>
@@ -110,13 +110,13 @@ include ROOT_PATH . '/includes/header.php';
             </form>
         <?php elseif ($cita['estado'] == 'pendiente_anticipo'): ?>
             <p>El cliente debe realizar el anticipo. Una vez recibido, marca como confirmada.</p>
-            <form method="POST" action="procesar_estado_cita.php">
+            <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <button type="submit" name="accion" value="confirmar" class="btn-confirmar">Marcar como confirmada (anticipo recibido)</button>
             </form>
         <?php elseif ($cita['estado'] == 'confirmada'): ?>
             <p>La cita está confirmada. Después de realizada, puedes marcarla como completada.</p>
-            <form method="POST" action="procesar_estado_cita.php">
+            <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <button type="submit" name="accion" value="completar" class="btn-completar">Marcar como completada</button>
             </form>
