@@ -31,7 +31,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="residente-panel">
     <h1>Editar Perfil</h1>
     <form action="procesar_perfil.php" method="POST" enctype="multipart/form-data">
-        <div class="form-group">
+            <div class="form-group">
             <label>Nombre completo:</label>
             <input type="text" name="nombre" value="<?= htmlspecialchars($residente['nombre']) ?>" required>
         </div>
@@ -61,7 +61,7 @@ include ROOT_PATH . '/includes/header.php';
             <?php else: ?>
                 <img src="<?= BASE_URL ?>/img/default-avatar.png" alt="Avatar por defecto" width="150">
             <?php endif; ?>
-            <input type="file" name="foto_perfil" accept="image/*">
+            <input type="file" name="foto" accept="image/*">
             <small>Dejar vacío para mantener la actual.</small>
         </div>
         <div class="form-group">
