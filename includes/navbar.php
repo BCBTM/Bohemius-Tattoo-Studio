@@ -15,11 +15,12 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
 $notificaciones = [];
 $notificaciones_no_leidas = 0;
 if ($logueado) {
-    $stmt = $conn->prepare("SELECT * FROM notificaciones WHERE usuario_id = ? AND leido = 0 ORDER BY fecha DESC LIMIT 10");
+    $stmt = $conn->prepare("SELECT * FROM notificaciones WHERE usuario_id = ? AND leido = 0 ORDER BY fecha DESC LIMIT 5");
     $stmt->bind_param("i", $_SESSION['usuario_id']);
     $stmt->execute();
     $notificaciones = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
     $notificaciones_no_leidas = count($notificaciones);
+    $stmt->close();
 }
 ?>
 <nav class="navbar">
