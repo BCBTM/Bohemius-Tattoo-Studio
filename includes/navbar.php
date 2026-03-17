@@ -34,7 +34,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
             <?php elseif ($rol_id == 2): // RESIDENTE ?>
                 <!-- Menú para RESIDENTE -->
                 <li><a href="<?= BASE_URL ?>/app/residente/index.php">Perfil</a></li>
-                <li><a href="<?= BASE_URL ?>/app/residente/galeria.php">Galería</a></li>
+                <li><a href="<?= BASE_URL ?>/app/residente/trabajos.php">Galería</a></li>
                 <li><a href="<?= BASE_URL ?>/app/residente/citas.php">Citas</a></li>
                 <li><a href="<?= BASE_URL ?>/app/residente/calendario.php">Calendario</a></li>
                 
