@@ -96,6 +96,18 @@ if ($logueado) {
                         <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
                 </li>
+                <li class="dropdown notificaciones">
+                    <a href="#"><i class="fas fa-bell"></i> <?= $notificaciones_no_leidas > 0 ? "<span class='badge'>$notificaciones_no_leidas</span>" : '' ?></a>
+                    <ul class="dropdown-menu">
+                        <?php if (empty($notificaciones)): ?>
+                            <li>No hay notificaciones</li>
+                        <?php else: ?>
+                            <?php foreach ($notificaciones as $n): ?>
+                                <li><a href="<?= $n['enlace'] ?>" onclick="marcarLeida(<?= $n['id'] ?>)"><?= htmlspecialchars($n['mensaje']) ?></a></li>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </ul>
+                </li>
             <?php else: ?>
                 <li><a href="<?= BASE_URL ?>/backend/login.php">Iniciar sesión</a></li>
                 <li><a href="<?= BASE_URL ?>/backend/signup.php">Registrarse</a></li>
