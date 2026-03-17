@@ -1,51 +1,53 @@
 <?php
 // /app/cliente/cita_perforacion.php
-if (!isset($conn)) {
-    require_once __DIR__ . '/../../config.php';
-    require_once ROOT_PATH . '/backend/conexion.php';
-    session_start();
-}
 
-$datos_previos = $_SESSION['cita_datos'] ?? [];
-$error = $_SESSION['cita_error'] ?? '';
-unset($_SESSION['cita_datos']);
-unset($_SESSION['cita_error']);
-
-$residentes_perf = $conn->query("
-    SELECT r.id as residente_id, u.nombre, r.especialidad
-    FROM usuarios u
-    INNER JOIN residentes r ON u.id = r.usuario_id
-    WHERE u.rol_id = 2 AND u.activo = 1 AND r.especialidad IN ('Perforador', 'Ambos')
-    ORDER BY u.nombre
-");
+$residentes_perf = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialidad 
+                                  FROM usuarios u 
+                                  INNER JOIN residentes r ON u.id = r.usuario_id 
+                                  WHERE u.rol_id = 2 AND u.activo = 1 AND r.especialidad IN ('Perforador', 'Ambos')
+                                  ORDER BY u.nombre");
 
 $zonas_perf = $conn->query("SELECT id, nombre FROM zonas_perforacion ORDER BY orden");
 $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER BY orden");
+
+// Valores desde GET
+$selected_residente = isset($_GET['residente_id']) ? intval($_GET['residente_id']) : ($residente_pre ?? 0);
+$selected_zona_perf = isset($_GET['zona_perforacion_id']) ? intval($_GET['zona_perforacion_id']) : 0;
+$selected_material = isset($_GET['material_id']) ? intval($_GET['material_id']) : 0;
+$fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
+$hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
+$descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
 ?>
 
 <div class="formulario-cita">
     <h2>Solicitar cita para Perforación</h2>
-
-    <?php if ($error): ?>
-        <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
-    <?php endif; ?>
-
     <form method="POST" action="<?= BASE_URL ?>/backend/procesar_cita.php" enctype="multipart/form-data">
         <input type="hidden" name="servicio" value="perforacion">
-        <input type="hidden" name="diseno_id" value="<?= htmlspecialchars($datos_previos['diseno_id'] ?? '') ?>">
+        <input type="hidden" name="diseno_id" value="<?= $diseno_id ?? '' ?>">
 
         <!-- Residente -->
         <div class="form-group">
             <label>Residente:</label>
-            <select name="residente_id" required>
-                <option value="">-- Selecciona un residente --</option>
-                <?php while ($r = $residentes_perf->fetch_assoc()): ?>
-                    <option value="<?= $r['residente_id'] ?>" 
-                        <?= (isset($datos_previos['residente_id']) && $datos_previos['residente_id'] == $r['residente_id']) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)
-                    </option>
-                <?php endwhile; ?>
-            </select>
+            <?php if ($residente_pre): ?>
+                <?php
+                $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
+                $stmt->bind_param("i", $residente_pre);
+                $stmt->execute();
+                $res = $stmt->get_result()->fetch_assoc();
+                $stmt->close();
+                ?>
+                <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
+                <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
+            <?php else: ?>
+                <select name="residente_id" required>
+                    <option value="">-- Selecciona un residente --</option>
+                    <?php while ($r = $residentes_perf->fetch_assoc()): ?>
+                        <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            <?php endif; ?>
         </div>
 
         <!-- Zona de perforación -->
@@ -54,8 +56,7 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
             <select name="zona_perforacion_id" required>
                 <option value="">-- Selecciona --</option>
                 <?php while ($zp = $zonas_perf->fetch_assoc()): ?>
-                    <option value="<?= $zp['id'] ?>" 
-                        <?= (isset($datos_previos['zona_perforacion_id']) && $datos_previos['zona_perforacion_id'] == $zp['id']) ? 'selected' : '' ?>>
+                    <option value="<?= $zp['id'] ?>" <?= ($selected_zona_perf == $zp['id']) ? 'selected' : '' ?>>
                         <?= htmlspecialchars($zp['nombre']) ?>
                     </option>
                 <?php endwhile; ?>
@@ -68,8 +69,7 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
             <select name="material_id" required>
                 <option value="">-- Selecciona --</option>
                 <?php while ($mat = $materiales->fetch_assoc()): ?>
-                    <option value="<?= $mat['id'] ?>" 
-                        <?= (isset($datos_previos['material_id']) && $datos_previos['material_id'] == $mat['id']) ? 'selected' : '' ?>>
+                    <option value="<?= $mat['id'] ?>" <?= ($selected_material == $mat['id']) ? 'selected' : '' ?>>
                         <?= htmlspecialchars($mat['nombre']) ?>
                     </option>
                 <?php endwhile; ?>
@@ -79,23 +79,19 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
-            <input type="date" name="fecha_deseada" 
-                   min="<?= date('Y-m-d') ?>" 
-                   value="<?= htmlspecialchars($datos_previos['fecha_deseada'] ?? '') ?>" 
-                   required>
+            <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
-        <!-- Hora deseada (opcional) -->
+        <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (opcional):</label>
-            <input type="time" name="hora_deseada" 
-                   value="<?= htmlspecialchars($datos_previos['hora_deseada'] ?? '') ?>">
+            <input type="time" name="hora_deseada" value="<?= $hora_value ?>">
         </div>
 
         <!-- Descripción -->
         <div class="form-group">
             <label>Descripción (opcional):</label>
-            <textarea name="descripcion" rows="4"><?= htmlspecialchars($datos_previos['descripcion'] ?? '') ?></textarea>
+            <textarea name="descripcion" rows="4" placeholder="Detalles adicionales..."><?= htmlspecialchars($descripcion_value) ?></textarea>
         </div>
 
         <!-- Archivos adjuntos -->
