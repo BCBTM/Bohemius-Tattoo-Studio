@@ -7,7 +7,6 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
 
 // /app/cliente/nueva_cita.php
 require_once __DIR__ . '/../../config.php';
-session_start();
 
 // Solo clientes logueados pueden acceder
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
