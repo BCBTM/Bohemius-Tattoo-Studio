@@ -26,7 +26,7 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
                 <?php
-                // Obtener nombre del residente a partir de su id (residente.id)
+                // Obtener nombre del residente a partir de residente_pre (que es residente.id)
                 $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
                 $stmt->bind_param("i", $residente_pre);
                 $stmt->execute();
@@ -36,19 +36,14 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
                 <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
                 <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
-                <?php
-                // Seleccionamos r.id como residente_id
-                $residentes_perf = $conn->query("
-                    SELECT r.id as residente_id, u.nombre, r.especialidad
-                    FROM usuarios u
-                    INNER JOIN residentes r ON u.id = r.usuario_id
-                    WHERE u.rol_id = 2 AND u.activo = 1 AND r.especialidad IN ('Perforador', 'Ambos')
-                    ORDER BY u.nombre
-                ");
-                ?>
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
-                    <?php while ($r = $residentes_perf->fetch_assoc()): ?>
+                    <?php
+                    // Usar la consulta de arriba ($residentes)
+                    // Pero como ya la ejecutamos antes, debemos reiniciar el puntero o volver a ejecutarlo
+                    $residentes->data_seek(0); // Reinicia el puntero para recorrer de nuevo
+                    while ($r = $residentes->fetch_assoc()):
+                    ?>
                         <option value="<?= $r['residente_id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
                     <?php endwhile; ?>
                 </select>

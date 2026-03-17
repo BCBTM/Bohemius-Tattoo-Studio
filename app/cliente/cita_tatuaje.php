@@ -43,8 +43,8 @@ $dificultades = $conn->query("SELECT id, nombre, nivel FROM dificultades_tatuaje
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
                     <?php
-                    // Usar la consulta que ya tienes arriba ($residentes)
-                    // Pero como ya la ejecutaste antes, debes reiniciar el puntero o volver a ejecutarla
+                    // Usar la consulta de arriba ($residentes)
+                    // Pero como ya la ejecutamos antes, debemos reiniciar el puntero o volver a ejecutarlo
                     $residentes->data_seek(0); // Reinicia el puntero para recorrer de nuevo
                     while ($r = $residentes->fetch_assoc()):
                     ?>
