@@ -37,16 +37,16 @@ include ROOT_PATH . '/includes/header.php';
                 <p class="residente-descripcion"><?= nl2br(htmlspecialchars($r['descripcion'] ?? '')) ?></p>
                 <div class="residente-redes">
                     <?php if (!empty($r['instagram'])): ?>
-                        <a href="<?= htmlspecialchars($r['instagram']) ?>" target="_blank">📷 @<?= basename(parse_url($r['instagram'], PHP_URL_PATH)) ?></a>
+                        <a href="<?= htmlspecialchars($r['instagram']) ?>" target="_blank">Instagram: @<?= basename(parse_url($r['instagram'], PHP_URL_PATH)) ?></a>
                     <?php endif; ?>
                     <?php if (!empty($r['facebook'])): ?>
-                        <a href="<?= htmlspecialchars($r['facebook']) ?>" target="_blank">📘</a>
+                        <a href="<?= htmlspecialchars($r['facebook']) ?>" target="_blank">Facebook: @<?= basename(parse_url($r['facebook'], PHP_URL_PATH)) ?></a>
                     <?php endif; ?>
                     <?php if (!empty($r['twitter'])): ?>
-                        <a href="<?= htmlspecialchars($r['twitter']) ?>" target="_blank">🐦</a>
+                        <a href="<?= htmlspecialchars($r['twitter']) ?>" target="_blank">Twitter: @<?= basename(parse_url($r['twitter'], PHP_URL_PATH)) ?></a>
                     <?php endif; ?>
                 </div>
-                <p class="residente-telefono">📞 <?= htmlspecialchars($r['telefono'] ?? '') ?></p>
+                <p class="residente-telefono">Número Telefonico: <?= htmlspecialchars($r['telefono'] ?? '') ?></p>
                 <a href="residente.php?id=<?= $r['id'] ?>" class="btn-ver-portafolio">Ver portafolio</a>
             </div>
         </div>
