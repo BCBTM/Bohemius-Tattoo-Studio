@@ -2,7 +2,7 @@
 // /app/cliente/cita_promocion.php
 
 $promociones = $conn->query("SELECT id, nombre, descripcion_corta, precio FROM promociones WHERE activo = 1 ORDER BY tipo, nombre");
-$residentes = $conn->query("SELECT u.id, u.nombre, r.especialidad 
+$residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialidad 
                             FROM usuarios u 
                             INNER JOIN residentes r ON u.id = r.usuario_id 
                             WHERE u.rol_id = 2 AND u.activo = 1
