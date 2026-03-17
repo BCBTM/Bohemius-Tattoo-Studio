@@ -48,7 +48,6 @@ $archivos = $conn->query("SELECT * FROM archivos_cita WHERE cita_id = $cita_id")
 
 // Obtener comprobante de pago si existe
 $comprobante = $conn->query("SELECT * FROM comprobantes_pago WHERE cita_id = $cita_id ORDER BY fecha_subida DESC LIMIT 1")->fetch_assoc();
-
 include ROOT_PATH . '/includes/header.php';
 ?>
 
