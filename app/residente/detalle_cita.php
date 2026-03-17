@@ -115,6 +115,31 @@ include ROOT_PATH . '/includes/header.php';
     </div>
     <?php endif; ?>
 
+    <?php
+    // Verificar si hay comprobante para esta cita
+    $stmt_comp = $conn->prepare("SELECT nombre_archivo FROM comprobantes_pago WHERE cita_id = ?");
+    $stmt_comp->bind_param("i", $cita_id);
+    $stmt_comp->execute();
+    $result_comp = $stmt_comp->get_result();
+    $comprobante = $result_comp->fetch_assoc();
+    $stmt_comp->close();
+    ?>
+
+    <?php if ($comprobante): ?>
+        <div class="comprobante">
+            <h3>Comprobante de pago</h3>
+            <p>El cliente ha subido un comprobante:</p>
+            <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank" class="btn-ver-comprobante">
+                Ver comprobante
+            </a>
+            <!-- Opcional: botón para marcar como verificado -->
+            <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST" style="display:inline;">
+                <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
+                <button type="submit" name="accion" value="confirmar" class="btn-confirmar">Marcar como confirmada (anticipo recibido)</button>
+            </form>
+        </div>
+    <?php endif; ?>
+
     <div class="acciones">
         <h2>Acciones</h2>
         <?php if ($cita['estado'] == 'pendiente_residente'): ?>
