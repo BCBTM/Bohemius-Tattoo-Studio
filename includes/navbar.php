@@ -81,10 +81,7 @@ $nombre = $_SESSION['nombre'] ?? 'Usuario';
                         <?php if ($rol_id == 1): ?>
                             <li><a href="<?= BASE_URL ?>/app/admin/perfil.php">Mi Perfil</a></li>
                         <?php elseif ($rol_id == 2): ?>
-                            <li><a href="<?= BASE_URL ?>/app/residente/perfil.php">Mi Perfil</a></li>
                         <?php elseif ($rol_id == 3): ?>
-                            <li><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php">Mis Citas</a></li>
-                            <li><a href="<?= BASE_URL ?>/app/cliente/nueva_cita.php">Nueva Cita</a></li>
                         <?php endif; ?>
                         <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
