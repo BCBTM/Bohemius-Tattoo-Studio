@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
     $stmt = $conn->prepare("INSERT INTO zonas_tatuaje (nombre, tipo_zona) VALUES (?, ?)");
     $stmt->bind_param("ss", $nombre, $tipo_zona);
     if ($stmt->execute()) {
-        $mensaje = "✅ Zona agregada.";
+        $mensaje = "Zona agregada.";
     } else {
-        $mensaje = "❌ Error: " . $conn->error;
+        $mensaje = "Error: " . $conn->error;
     }
     $stmt->close();
     header("Location: tatuajes_zonas.php?mensaje=" . urlencode($mensaje));
@@ -35,9 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
     $stmt = $conn->prepare("UPDATE zonas_tatuaje SET nombre = ?, tipo_zona = ? WHERE id = ?");
     $stmt->bind_param("ssi", $nombre, $tipo_zona, $id);
     if ($stmt->execute()) {
-        $mensaje = "✅ Zona actualizada.";
+        $mensaje = "Zona actualizada.";
     } else {
-        $mensaje = "❌ Error: " . $conn->error;
+        $mensaje = "Error: " . $conn->error;
     }
     $stmt->close();
     header("Location: tatuajes_zonas.php?mensaje=" . urlencode($mensaje));
@@ -50,9 +50,9 @@ if (isset($_GET['eliminar'])) {
     $stmt = $conn->prepare("DELETE FROM zonas_tatuaje WHERE id = ?");
     $stmt->bind_param("i", $id);
     if ($stmt->execute()) {
-        $mensaje = "✅ Zona eliminada.";
+        $mensaje = "Zona eliminada.";
     } else {
-        $mensaje = "❌ Error: " . $conn->error;
+        $mensaje = "Error: " . $conn->error;
     }
     $stmt->close();
     header("Location: tatuajes_zonas.php?mensaje=" . urlencode($mensaje));
@@ -116,8 +116,8 @@ include ROOT_PATH . '/includes/header.php';
                         <tr>
                             <td><?= htmlspecialchars($z['nombre']) ?></td>
                             <td>
-                                <a href="?editar=<?= $z['id'] ?>" class="btn-small">✏️ Editar</a>
-                                <a href="?eliminar=<?= $z['id'] ?>" class="btn-small" onclick="return confirm('¿Eliminar?')">🗑️ Eliminar</a>
+                                <a href="?editar=<?= $z['id'] ?>" class="btn-small">Editar</a>
+                                <a href="?eliminar=<?= $z['id'] ?>" class="btn-small" onclick="return confirm('¿Eliminar?')">Eliminar</a>
                             </td>
                         </tr>
                         <?php endforeach; ?>
