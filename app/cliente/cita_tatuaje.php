@@ -30,21 +30,30 @@ $dificultades = $conn->query("SELECT id, nombre, nivel FROM dificultades_tatuaje
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
                 <?php
-                $stmt = $conn->prepare("SELECT nombre FROM usuarios WHERE id = ?");
+                // Obtener nombre del residente a partir de residente_pre (que es residente.id)
+                $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
                 $stmt->bind_param("i", $residente_pre);
                 $stmt->execute();
                 $res = $stmt->get_result()->fetch_assoc();
+                $stmt->close();
                 ?>
-                <p><strong><?= htmlspecialchars($res['nombre']) ?></strong> (preseleccionado)</p>
+                <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
+                <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
-                    <?php while ($r = $residentes->fetch_assoc()): ?>
-                        <option value="<?= $r['id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
+                    <?php
+                    // Usar la consulta que ya tienes arriba ($residentes)
+                    // Pero como ya la ejecutaste antes, debes reiniciar el puntero o volver a ejecutarla
+                    $residentes->data_seek(0); // Reinicia el puntero para recorrer de nuevo
+                    while ($r = $residentes->fetch_assoc()):
+                    ?>
+                        <option value="<?= $r['residente_id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
                     <?php endwhile; ?>
                 </select>
             <?php endif; ?>
         </div>
+
 
         <!-- Medida -->
         <div class="form-group">
