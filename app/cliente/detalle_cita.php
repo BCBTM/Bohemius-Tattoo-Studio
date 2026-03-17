@@ -141,9 +141,9 @@ include ROOT_PATH . '/includes/header.php';
             </form>
         <?php elseif ($cita['estado'] == 'confirmada'): ?>
             <p>¡Tu cita está confirmada! Esperamos verte pronto.</p>
-            <?php if ($comprobante): ?>
-                <p>Comprobante subido: <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['archivo']) ?>" target="_blank">Ver comprobante</a></p>
-            <?php endif; ?>
+           <?php if ($comprobante): ?>
+            <p>Comprobante subido: <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank">Ver comprobante</a></p>
+        <?php endif; ?>
         <?php elseif ($cita['estado'] == 'rechazada'): ?>
             <p>Lo sentimos, tu cita fue rechazada. Puedes contactar al residente para más detalles.</p>
         <?php elseif ($cita['estado'] == 'completada'): ?>
