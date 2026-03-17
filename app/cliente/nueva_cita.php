@@ -28,7 +28,7 @@ if ($diseno_id) {
     $result = $stmt->get_result();
     $diseno = $result->fetch_assoc();
     if ($diseno) {
-        $residente_pre = $diseno['residente_id'];
+        $residente_pre = $diseno['residente_id']; // Esto ya es residente.id
         // El tipo de servicio será el mismo que el diseño (tatuaje o perforación)
         // Asumimos que los diseños disponibles son de tatuajes, pero podría haber de perforación? Según tu diseño, los disponibles son tatuajes, pero igual.
         $tipo_pre = 'tatuaje'; // O podríamos determinarlo por la presencia de campos
