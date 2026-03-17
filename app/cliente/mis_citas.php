@@ -57,20 +57,22 @@ include ROOT_PATH . '/includes/header.php';
                     <td><?= date('d/m/Y', strtotime($c['fecha_deseada'])) ?></td>
                     <td><?= $c['hora_deseada'] ? substr($c['hora_deseada'], 0, 5) : '--' ?></td>
                     <td>
-                        <?php
-                        $estados = [
-                            'pendiente_residente' => 'Pendiente de confirmación',
-                            'pendiente_anticipo' => 'Esperando anticipo',
-                            'confirmada' => 'Confirmada',
-                            'rechazada' => 'Rechazada',
-                            'cancelada_cliente' => 'Cancelada',
-                            'completada' => 'Completada'
-                        ];
-                        echo $estados[$c['estado']] ?? $c['estado'];
-                        ?>
-                    </td>
-                    <td><?= date('d/m/Y H:i', strtotime($c['fecha_solicitud'])) ?></td>
-                    <td>
+                        <?php if ($c['estado'] == 'pendiente_anticipo'): ?>
+                            <?php
+                            // Verificar si ya subió comprobante
+                            $stmt_comp = $conn->prepare("SELECT id FROM comprobantes_pago WHERE cita_id = ?");
+                            $stmt_comp->bind_param("i", $c['id']);
+                            $stmt_comp->execute();
+                            $stmt_comp->store_result();
+                            $ya_subio = $stmt_comp->num_rows > 0;
+                            $stmt_comp->close();
+                            ?>
+                            <?php if ($ya_subio): ?>
+                                <span style="color: green;">Comprobante subido</span>
+                            <?php else: ?>
+                                <a href="subir_comprobante.php?cita_id=<?= $c['id'] ?>" class="btn-small">Subir comprobante</a>
+                            <?php endif; ?>
+                        <?php endif; ?>
                         <a href="detalle_cita.php?id=<?= $c['id'] ?>">Ver detalles</a>
                     </td>
                 </tr>
