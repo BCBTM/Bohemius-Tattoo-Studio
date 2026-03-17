@@ -56,11 +56,10 @@ include ROOT_PATH . '/includes/header.php';
             <textarea name="descripcion" rows="5"><?= htmlspecialchars($residente['descripcion'] ?? '') ?></textarea>
         </div>
         <div class="form-group">
-            <label>Foto de perfil (actual):</label>
             <?php if (!empty($residente['foto_perfil'])): ?>
-                <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil">
+                <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil" width="150">
             <?php else: ?>
-                <img src="<?= BASE_URL ?>/img/default-avatar.png" alt="Avatar por defecto">
+                <img src="<?= BASE_URL ?>/img/default-avatar.png" alt="Avatar por defecto" width="150">
             <?php endif; ?>
             <input type="file" name="foto_perfil" accept="image/*">
             <small>Dejar vacío para mantener la actual.</small>
