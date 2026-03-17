@@ -7,6 +7,13 @@ $residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialida
                             INNER JOIN residentes r ON u.id = r.usuario_id 
                             WHERE u.rol_id = 2 AND u.activo = 1
                             ORDER BY u.nombre");
+
+// Valores desde GET
+$selected_promocion = isset($_GET['promocion_id']) ? intval($_GET['promocion_id']) : 0;
+$selected_residente = isset($_GET['residente_id']) ? intval($_GET['residente_id']) : 0;
+$fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
+$hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
+$descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
 ?>
 
 <div class="formulario-cita">
@@ -14,24 +21,28 @@ $residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialida
     <form method="POST" action="<?= BASE_URL ?>/backend/procesar_cita.php">
         <input type="hidden" name="servicio" value="promocion">
 
-        <!-- Selección de promoción -->
+        <!-- Promoción -->
         <div class="form-group">
             <label>Promoción:</label>
             <select name="promocion_id" required>
                 <option value="">-- Selecciona una promoción --</option>
                 <?php while ($p = $promociones->fetch_assoc()): ?>
-                    <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['nombre']) ?> - $<?= $p['precio'] ?></option>
+                    <option value="<?= $p['id'] ?>" <?= ($selected_promocion == $p['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($p['nombre']) ?> - $<?= $p['precio'] ?>
+                    </option>
                 <?php endwhile; ?>
             </select>
         </div>
 
-        <!-- Residente (opcional según la promoción) -->
+        <!-- Residente (opcional) -->
         <div class="form-group">
             <label>Residente (opcional):</label>
             <select name="residente_id">
                 <option value="">-- Cualquier residente disponible --</option>
                 <?php while ($r = $residentes->fetch_assoc()): ?>
-                    <option value="<?= $r['id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
+                    <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)
+                    </option>
                 <?php endwhile; ?>
             </select>
         </div>
@@ -39,19 +50,19 @@ $residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialida
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
-            <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" required>
+            <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
         <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (opcional):</label>
-            <input type="time" name="hora_deseada">
+            <input type="time" name="hora_deseada" value="<?= $hora_value ?>">
         </div>
 
         <!-- Descripción -->
         <div class="form-group">
             <label>Comentarios adicionales:</label>
-            <textarea name="descripcion" rows="4"></textarea>
+            <textarea name="descripcion" rows="4"><?= htmlspecialchars($descripcion_value) ?></textarea>
         </div>
 
         <button type="submit" class="btn">Solicitar cita</button>
