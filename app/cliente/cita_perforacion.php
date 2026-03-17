@@ -37,7 +37,7 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
                 <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
                 <?php
-                // Consulta corregida: seleccionamos r.id como residente_id
+                // Seleccionamos r.id como residente_id
                 $residentes_perf = $conn->query("
                     SELECT r.id as residente_id, u.nombre, r.especialidad
                     FROM usuarios u
