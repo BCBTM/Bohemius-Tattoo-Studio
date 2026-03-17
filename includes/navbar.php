@@ -8,6 +8,10 @@ if (!defined('BASE_URL')) {
     require_once __DIR__ . '/../config.php';
 }
 
+if (!isset($conn)) {
+    require_once __DIR__ . '/../backend/conexion.php';
+}
+
 $logueado = isset($_SESSION['usuario_id']);
 $rol_id = $_SESSION['rol_id'] ?? null;
 $nombre = $_SESSION['nombre'] ?? 'Usuario';
