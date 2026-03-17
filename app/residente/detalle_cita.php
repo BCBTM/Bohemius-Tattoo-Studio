@@ -132,4 +132,37 @@ include ROOT_PATH . '/includes/header.php';
     <p><a href="citas.php">← Volver a mis citas</a></p>
 </div>
 
+<div class="detalle-cita">
+    <h1>Detalle de la cita #<?= $cita['id'] ?></h1>
+    <!-- ... otros datos de la cita ... -->
+
+    <!-- Archivos adjuntos -->
+    <div class="archivos-adjuntos">
+        <h3>Archivos de referencia subidos por el cliente</h3>
+        <?php
+        // Obtener archivos de esta cita
+        $stmt = $conn->prepare("SELECT nombre_archivo FROM archivos_cita WHERE cita_id = ?");
+        $stmt->bind_param("i", $cita_id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $archivos = $result->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+        ?>
+
+        <?php if (count($archivos) > 0): ?>
+            <ul class="lista-archivos">
+                <?php foreach ($archivos as $a): ?>
+                    <li>
+                        <a href="<?= BASE_URL ?>/ver_archivo_cita.php?file=<?= urlencode($a['nombre_archivo']) ?>" target="_blank">
+                            📁 <?= basename($a['nombre_archivo']) ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        <?php else: ?>
+            <p>No se adjuntaron archivos.</p>
+        <?php endif; ?>
+    </div>
+</div>
+
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
