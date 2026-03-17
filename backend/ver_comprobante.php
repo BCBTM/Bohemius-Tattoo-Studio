@@ -1,6 +1,7 @@
 <?php
 // /backend/ver_comprobante.php
 require_once __DIR__ . '/../config.php';
+require_once ROOT_PATH . '/backend/conexion.php';
 session_start();
 
 if (!isset($_SESSION['usuario_id'])) {
