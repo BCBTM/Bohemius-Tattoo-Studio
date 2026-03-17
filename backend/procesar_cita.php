@@ -88,6 +88,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cita_id = $stmt->insert_id;
         $stmt->close();
 
+        // Notificar al residente (si tiene residente asignado)
+        if ($residente_id) {
+            // Obtener usuario_id del residente (para la notificación)
+            $stmt_res = $conn->prepare("SELECT usuario_id FROM residentes WHERE id = ?");
+            $stmt_res->bind_param("i", $residente_id);
+            $stmt_res->execute();
+            $res_user = $stmt_res->get_result()->fetch_assoc();
+            $stmt_res->close();
+            if ($res_user) {
+                $usuario_residente = $res_user['usuario_id'];
+                $mensaje_notif = "Tienes una nueva solicitud de cita #$cita_id. Revísala para aceptar o rechazar.";
+                $enlace = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+                $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
+                $stmt_notif->bind_param("iss", $usuario_residente, $mensaje_notif, $enlace);
+                $stmt_notif->execute();
+                $stmt_notif->close();
+            }
+        }
+
         // Procesar archivos adjuntos
         if (!empty($_FILES['archivos']['name'][0])) {
             $archivos = $_FILES['archivos'];
@@ -154,21 +173,5 @@ function redirectWithError($servicio, $error, $postData) {
     exit;
 }
 
-// Notificar al residente
-$mensaje_residente = "Nueva solicitud de cita #$cita_id de parte de " . $_SESSION['nombre'] . ". Revisa los detalles.";
-$enlace_residente = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
-$stmt_notif_res = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
-// El usuario_id del residente (el que se seleccionó en el formulario)
-$stmt_notif_res->bind_param("iss", $residente_id, $mensaje_residente, $enlace_residente);
-$stmt_notif_res->execute();
-$stmt_notif_res->close();
-
-// Obtener usuario_id del residente seleccionado
-$stmt_usr = $conn->prepare("SELECT usuario_id FROM residentes WHERE id = ?");
-$stmt_usr->bind_param("i", $residente_id);
-$stmt_usr->execute();
-$usr_res = $stmt_usr->get_result()->fetch_assoc();
-$usuario_id_residente = $usr_res['usuario_id'];
-$stmt_usr->close();
 
 ?>
