@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Notificar al residente (si tiene residente asignado)
         if ($residente_id) {
-            // Obtener usuario_id del residente (para la notificación)
+            // Obtener usuario_id del residente
             $stmt_res = $conn->prepare("SELECT usuario_id FROM residentes WHERE id = ?");
             $stmt_res->bind_param("i", $residente_id);
             $stmt_res->execute();
@@ -102,8 +102,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $enlace = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
                 $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
                 $stmt_notif->bind_param("iss", $usuario_residente, $mensaje_notif, $enlace);
-                $stmt_notif->execute();
+                if (!$stmt_notif->execute()) {
+                    // Si falla, lo registramos en un log (puedes usar error_log)
+                    error_log("Error al insertar notificación para residente: " . $stmt_notif->error);
+                }
                 $stmt_notif->close();
+            } else {
+                error_log("No se encontró usuario_id para residente_id: $residente_id");
             }
         }
 
