@@ -26,21 +26,35 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
                 <?php
-                $stmt = $conn->prepare("SELECT nombre FROM usuarios WHERE id = ?");
+                // Obtener nombre del residente a partir de su id (residente.id)
+                $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
                 $stmt->bind_param("i", $residente_pre);
                 $stmt->execute();
                 $res = $stmt->get_result()->fetch_assoc();
+                $stmt->close();
                 ?>
-                <p><strong><?= htmlspecialchars($res['nombre']) ?></strong> (preseleccionado)</p>
+                <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
+                <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
+                <?php
+                // Consulta corregida: seleccionamos r.id como residente_id
+                $residentes_perf = $conn->query("
+                    SELECT r.id as residente_id, u.nombre, r.especialidad
+                    FROM usuarios u
+                    INNER JOIN residentes r ON u.id = r.usuario_id
+                    WHERE u.rol_id = 2 AND u.activo = 1 AND r.especialidad IN ('Perforador', 'Ambos')
+                    ORDER BY u.nombre
+                ");
+                ?>
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
                     <?php while ($r = $residentes_perf->fetch_assoc()): ?>
-                        <option value="<?= $r['id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
+                        <option value="<?= $r['residente_id'] ?>"><?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)</option>
                     <?php endwhile; ?>
                 </select>
             <?php endif; ?>
         </div>
+
 
         <!-- Zona de perforación -->
         <div class="form-group">
