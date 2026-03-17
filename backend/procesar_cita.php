@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  zona_perforacion_id, material_perforacion_id)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente_residente', ?, ?)");
             $servicio_id = 2; // Perforaciones
-            $stmt->bind_param("iiiissssii", $cliente_id, $residente_id, $servicio_id, $diseno_id, $fecha_deseada, $hora_deseada, $descripcion, $zona_perf_id, $material_id);
+            $stmt->bind_param("iiiisssii", $cliente_id, $residente_id, $servicio_id, $diseno_id, $fecha_deseada, $hora_deseada, $descripcion, $zona_perf_id, $material_id);
         }
         elseif ($servicio == 'promocion') {
             $promocion_id = intval($_POST['promocion_id']);

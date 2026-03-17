@@ -3,7 +3,7 @@
 // Este archivo se incluye desde nueva_cita.php, ya tenemos la sesión y conexión.
 
 // Obtener residentes que son tatuadores o ambos
-$residentes = $conn->query("SELECT u.id, u.nombre, r.especialidad 
+$residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialidad 
                             FROM usuarios u 
                             INNER JOIN residentes r ON u.id = r.usuario_id 
                             WHERE u.rol_id = 2 AND u.activo = 1 AND r.especialidad IN ('Tatuador', 'Ambos')
