@@ -25,6 +25,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         die("La fecha no puede ser en el pasado.");
     }
 
+     // Verificar disponibilidad (solo si hay residente y hora)
+    if ($residente_id && $hora_deseada) {
+        $stmt_check = $conn->prepare("SELECT id FROM citas WHERE residente_id = ? AND fecha_deseada = ? AND hora_deseada = ? AND estado IN ('pendiente_anticipo', 'confirmada')");
+        $stmt_check->bind_param("iss", $residente_id, $fecha_deseada, $hora_deseada);
+        $stmt_check->execute();
+        $stmt_check->store_result();
+        if ($stmt_check->num_rows > 0) {
+            // Ya hay una cita en ese horario
+            $conn->close();
+            header("Location: " . BASE_URL . "/app/cliente/nueva_cita.php?error=horario_ocupado");
+            exit;
+        }
+        $stmt_check->close();
+    }
+
     // Iniciar transacción
     $conn->begin_transaction();
 
