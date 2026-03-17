@@ -58,7 +58,9 @@ include ROOT_PATH . '/includes/header.php';
         <div class="form-group">
             <label>Foto de perfil (actual):</label>
             <?php if (!empty($residente['foto_perfil'])): ?>
-                <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto actual" style="max-width: 150px;">
+                <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil">
+            <?php else: ?>
+                <img src="<?= BASE_URL ?>/img/default-avatar.png" alt="Avatar por defecto">
             <?php endif; ?>
             <input type="file" name="foto_perfil" accept="image/*">
             <small>Dejar vacío para mantener la actual.</small>
