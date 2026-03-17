@@ -113,6 +113,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        // Notificar al residente que tiene una nueva solicitud de cita
+        if ($residente_id) {
+            $mensaje_residente = "Nueva solicitud de cita #$cita_id de parte de un cliente.";
+            $enlace_residente = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+            $stmt_notif_res = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) 
+                                            SELECT u.id, ?, ? 
+                                            FROM usuarios u 
+                                            INNER JOIN residentes r ON u.id = r.usuario_id 
+                                            WHERE r.id = ?");
+            $stmt_notif_res->bind_param("ssi", $mensaje_residente, $enlace_residente, $residente_id);
+            $stmt_notif_res->execute();
+            $stmt_notif_res->close();
+        }
+
         $conn->commit();
         header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=ok");
         exit;

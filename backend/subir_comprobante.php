@@ -94,9 +94,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt_insert = $conn->prepare("INSERT INTO comprobantes_pago (cita_id, nombre_archivo) VALUES (?, ?)");
                 $stmt_insert->bind_param("is", $cita_id, $ruta_bd);
                 if ($stmt_insert->execute()) {
-                    // Opcional: notificar al residente (podrías crear otra notificación)
-                    header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=comprobante_subido");
-                    exit;
+
+                    // Notificar al residente que se subió un comprobante
+                    $stmt_res = $conn->prepare("SELECT residente_id FROM citas WHERE id = ?");
+                    $stmt_res->bind_param("i", $cita_id);
+                    $stmt_res->execute();
+                    $res = $stmt_res->get_result()->fetch_assoc();
+                    $residente_id = $res['residente_id'];
+                    $stmt_res->close();
+
+                    if ($residente_id) {
+                        $mensaje_residente = "El cliente ha subido el comprobante de pago para la cita #$cita_id.";
+                        $enlace_residente = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+                        $stmt_notif_res = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) 
+                                                        SELECT u.id, ?, ? 
+                                                        FROM usuarios u 
+                                                        INNER JOIN residentes r ON u.id = r.usuario_id 
+                                                        WHERE r.id = ?");
+                        $stmt_notif_res->bind_param("ssi", $mensaje_residente, $enlace_residente, $residente_id);
+                        $stmt_notif_res->execute();
+                        $stmt_notif_res->close();
+                    }
                 } else {
                     $error = "Error al guardar en la base de datos.";
                 }
