@@ -103,7 +103,7 @@ include ROOT_PATH . '/includes/header.php';
             <ul class="lista-archivos">
                 <?php foreach ($archivos as $a): ?>
                     <li>
-                        <a href="<?= BASE_URL ?>/ver_archivo_cita.php?file=<?= urlencode($a['nombre_archivo']) ?>" target="_blank">
+                        <a href="<?= BASE_URL ?>/backend/ver_archivo_cita.php?file=<?= urlencode($archivo) ?>">Ver adjunto</a>
                             📁 <?= basename($a['nombre_archivo']) ?>
                         </a>
                     </li>
