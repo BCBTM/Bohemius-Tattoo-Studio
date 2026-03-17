@@ -125,7 +125,7 @@ include ROOT_PATH . '/includes/header.php';
                 <h3>Subir comprobante de pago</h3>
                 <p>El residente te ha confirmado la cita. Por favor, realiza el anticipo y sube el comprobante aquí.</p>
                 <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
-                    <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
+                        <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                     <div class="form-group">
                         <label>Selecciona el comprobante (imagen o PDF):</label>
                         <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
