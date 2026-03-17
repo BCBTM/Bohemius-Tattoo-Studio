@@ -172,6 +172,4 @@ function redirectWithError($servicio, $error, $postData) {
     header("Location: " . $url);
     exit;
 }
-
-
 ?>
