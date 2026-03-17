@@ -36,8 +36,6 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
                 <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
                 <?php
-                // La consulta ya la tienes arriba, pero asegúrate de que esté definida antes de este bloque
-                // $residentes_perf = $conn->query("...");
                 ?>
                 <select name="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
