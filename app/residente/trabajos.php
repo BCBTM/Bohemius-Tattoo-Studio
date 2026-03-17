@@ -29,6 +29,9 @@ include ROOT_PATH . '/includes/header.php';
 
 <div class="residente-panel">
     <h1>Mis Trabajos</h1>
+    <?php if (isset($_GET['mensaje']) && $_GET['mensaje'] == 'ok'): ?>
+        <div class="alert alert-success">Trabajo guardado correctamente.</div>
+    <?php endif; ?>
     <a href="trabajo_nuevo.php" class="btn">Agregar nuevo trabajo</a>
 
     <table>

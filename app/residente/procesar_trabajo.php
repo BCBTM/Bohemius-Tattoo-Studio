@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['accion'] == 'agregar') {
     $titulo = trim($_POST['titulo']);
     $descripcion = trim($_POST['descripcion'] ?? '');
 
-    // Campos comunes opcionales
+    // Campos comunes opcionales (se validarán después según tipo)
     $precio = !empty($_POST['precio']) ? floatval($_POST['precio']) : null;
     $duracion = !empty($_POST['duracion']) ? intval($_POST['duracion']) : null;
     $fecha_realizacion = !empty($_POST['fecha_realizacion']) ? $_POST['fecha_realizacion'] : null;
@@ -41,6 +41,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['accion'] == 'agregar') {
     // Campos específicos (perforación)
     $zona_perforacion_id = !empty($_POST['zona_perforacion_id']) ? intval($_POST['zona_perforacion_id']) : null;
     $material_perforacion_id = !empty($_POST['material_perforacion_id']) ? intval($_POST['material_perforacion_id']) : null;
+
+    // Validaciones básicas según tipo (puedes ampliarlas)
+    if ($tipo == 'propio' || $tipo == 'pedido') {
+        if (!$medida_id || !$zona_tatuaje_id || !$dificultad_id) {
+            die("Error: Para trabajos realizados, medida, zona y dificultad son obligatorios.");
+        }
+    }
+    if ($tipo == 'disponible' && !$dificultad_id) {
+        die("Error: Para diseños disponibles, la dificultad es obligatoria.");
+    }
+    if ($tipo == 'perforacion' && (!$zona_perforacion_id || !$material_perforacion_id)) {
+        die("Error: Para perforaciones, zona y material son obligatorios.");
+    }
 
     // Insertar en tabla trabajos
     $stmt = $conn->prepare("INSERT INTO trabajos 
@@ -59,19 +72,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['accion'] == 'agregar') {
             $imagenes = $_FILES['imagenes'];
             $total = count($imagenes['name']);
             for ($i = 0; $i < $total; $i++) {
-                $nombre_original = $imagenes['name'][$i];
-                $tipo_img = $imagenes['type'][$i];
-                $tmp_name = $imagenes['tmp_name'][$i];
-                $error = $imagenes['error'][$i];
-
-                if ($error === UPLOAD_ERR_OK) {
-                    $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
+                if ($imagenes['error'][$i] === UPLOAD_ERR_OK) {
+                    $extension = pathinfo($imagenes['name'][$i], PATHINFO_EXTENSION);
                     $nombre_unico = 'trabajo_' . $trabajo_id . '_' . time() . '_' . $i . '.' . $extension;
                     $ruta_destino = UPLOAD_PATH . 'trabajos/' . $nombre_unico;
                     $ruta_bd = 'trabajos/' . $nombre_unico;
 
-                    if (move_uploaded_file($tmp_name, $ruta_destino)) {
-                        // Insertar en trabajos_imagenes
+                    if (move_uploaded_file($imagenes['tmp_name'][$i], $ruta_destino)) {
                         $stmt_img = $conn->prepare("INSERT INTO trabajos_imagenes (trabajo_id, imagen) VALUES (?, ?)");
                         $stmt_img->bind_param("is", $trabajo_id, $ruta_bd);
                         $stmt_img->execute();
@@ -85,5 +92,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['accion'] == 'agregar') {
     } else {
         die("Error al guardar: " . $conn->error);
     }
+} else {
+    header("Location: trabajo_nuevo.php");
+    exit;
 }
 ?>
