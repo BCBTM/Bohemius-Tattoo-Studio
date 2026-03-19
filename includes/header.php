@@ -10,6 +10,14 @@ if (!defined('ROOT_PATH')) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bohemius Tattoo Studio</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/cuidados.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/residentes.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/galeria.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/admin.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/citas.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/cliente.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/servicios.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/ubicacion.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
