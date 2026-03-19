@@ -12,17 +12,18 @@ require_once ROOT_PATH . '/backend/conexion.php';
 
 $mensaje = '';
 
+// Procesar formulario de agregar/editar
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['accion'])) {
         if ($_POST['accion'] === 'agregar') {
             $nombre = trim($_POST['nombre']);
             $precio = floatval($_POST['precio']);
-            $descripcion = trim($_POST['descripcion'] ?? '');
             $orden = intval($_POST['orden']);
-            $stmt = $conn->prepare("INSERT INTO materiales_perforacion (nombre, precio, descripcion, orden) VALUES (?, ?, ?, ?)");
-            $stmt->bind_param("sdsi", $nombre, $precio, $descripcion, $orden);
+            $stmt = $conn->prepare("INSERT INTO materiales_perforacion (nombre, precio, orden) VALUES (?, ?, ?)");
+            if (!$stmt) die("Error en prepare: " . $conn->error);
+            $stmt->bind_param("sdi", $nombre, $precio, $orden);
             if ($stmt->execute()) {
-                $mensaje = "Material agregado.";
+                $mensaje = "Material agregado correctamente.";
             } else {
                 $mensaje = "Error: " . $stmt->error;
             }
@@ -31,12 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = intval($_POST['id']);
             $nombre = trim($_POST['nombre']);
             $precio = floatval($_POST['precio']);
-            $descripcion = trim($_POST['descripcion'] ?? '');
             $orden = intval($_POST['orden']);
-            $stmt = $conn->prepare("UPDATE materiales_perforacion SET nombre = ?, precio = ?, descripcion = ?, orden = ? WHERE id = ?");
-            $stmt->bind_param("sdsii", $nombre, $precio, $descripcion, $orden, $id);
+            $stmt = $conn->prepare("UPDATE materiales_perforacion SET nombre = ?, precio = ?, orden = ? WHERE id = ?");
+            if (!$stmt) die("Error en prepare: " . $conn->error);
+            $stmt->bind_param("sdii", $nombre, $precio, $orden, $id);
             if ($stmt->execute()) {
-                $mensaje = "Material actualizado.";
+                $mensaje = "Material actualizado correctamente.";
             } else {
                 $mensaje = "Error: " . $stmt->error;
             }
@@ -47,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Procesar eliminación
 if (isset($_GET['eliminar'])) {
     $id = intval($_GET['eliminar']);
     $stmt = $conn->prepare("DELETE FROM materiales_perforacion WHERE id = ?");
@@ -61,7 +63,8 @@ if (isset($_GET['eliminar'])) {
     exit;
 }
 
-$result = $conn->query("SELECT * FROM materiales_perforacion ORDER BY orden");
+// Obtener todos los materiales
+$result = $conn->query("SELECT id, nombre, precio, orden FROM materiales_perforacion ORDER BY orden");
 $materiales = $result->fetch_all(MYSQLI_ASSOC);
 
 include ROOT_PATH . '/includes/header.php';
@@ -91,10 +94,6 @@ include ROOT_PATH . '/includes/header.php';
                 <input type="number" step="0.01" name="precio" value="0.00" required>
             </div>
             <div class="form-group">
-                <label>Descripción (opcional):</label>
-                <textarea name="descripcion" rows="2"></textarea>
-            </div>
-            <div class="form-group">
                 <label>Orden:</label>
                 <input type="number" name="orden" value="0" required>
             </div>
@@ -110,7 +109,6 @@ include ROOT_PATH . '/includes/header.php';
                 <tr>
                     <th>Nombre</th>
                     <th>Precio adicional</th>
-                    <th>Descripción</th>
                     <th>Orden</th>
                     <th>Acciones</th>
                 </tr>
@@ -120,7 +118,6 @@ include ROOT_PATH . '/includes/header.php';
                 <tr>
                     <td><?= htmlspecialchars($m['nombre']) ?></td>
                     <td>$<?= number_format($m['precio'], 2) ?></td>
-                    <td><?= htmlspecialchars($m['descripcion'] ?? '') ?></td>
                     <td><?= $m['orden'] ?></td>
                     <td>
                         <a href="?editar=<?= $m['id'] ?>" class="btn-small">Editar</a>
@@ -134,7 +131,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if (isset($_GET['editar'])): 
         $id = intval($_GET['editar']);
-        $stmt = $conn->prepare("SELECT * FROM materiales_perforacion WHERE id = ?");
+        $stmt = $conn->prepare("SELECT id, nombre, precio, orden FROM materiales_perforacion WHERE id = ?");
         $stmt->bind_param("i", $id);
         $stmt->execute();
         $m = $stmt->get_result()->fetch_assoc();
@@ -153,10 +150,6 @@ include ROOT_PATH . '/includes/header.php';
             <div class="form-group">
                 <label>Precio adicional ($):</label>
                 <input type="number" step="0.01" name="precio" value="<?= $m['precio'] ?>" required>
-            </div>
-            <div class="form-group">
-                <label>Descripción:</label>
-                <textarea name="descripcion" rows="2"><?= htmlspecialchars($m['descripcion'] ?? '') ?></textarea>
             </div>
             <div class="form-group">
                 <label>Orden:</label>

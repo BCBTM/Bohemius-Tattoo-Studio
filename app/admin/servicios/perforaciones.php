@@ -18,14 +18,14 @@ include ROOT_PATH . '/includes/header.php';
         <!-- Zonas de perforación -->
         <div class="card">
             <h2>Zonas de perforación</h2>
-            <p>Administra las zonas disponibles (lóbulo, hélix, industrial, etc.) y sus precios base.</p>
+            <p>Administra las zonas disponibles y sus precios base.</p>
             <a href="perforaciones_zonas.php" class="btn">Gestionar zonas</a>
         </div>
         
         <!-- Materiales de pieza -->
         <div class="card">
             <h2>Materiales de pieza</h2>
-            <p>Administra los materiales (acero quirúrgico, titanio, oro, etc.) y sus precios adicionales.</p>
+            <p>Administra los materiales y sus precios adicionales.</p>
             <a href="perforaciones_materiales.php" class="btn">Gestionar materiales</a>
         </div>
         
