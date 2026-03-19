@@ -18,6 +18,9 @@ $residentes = $result->fetch_all(MYSQLI_ASSOC);
 include ROOT_PATH . '/includes/header.php';
 ?>
 
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/residentes.css">
+
+
 <div class="residentes-container">
     <h1 class="page-title">Conoce a nuestro equipo</h1>
     <div class="residentes-grid">
