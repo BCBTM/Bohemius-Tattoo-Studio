@@ -48,7 +48,7 @@ foreach ($citas as $cita) {
         'title' => $cita['cliente_nombre'] . ' - ' . ($cita['servicio_nombre'] ?? 'Cita'),
         'start' => $fecha_hora,
         'url' => BASE_URL . '/app/residente/detalle_cita.php?id=' . $cita['id'],
-        'color' => '#3788d8', // color fijo o podrías variar por estado
+        'color' => '#3788d8', // color fijo 
         'extendedProps' => [
             'estado' => $cita['estado']
         ]
