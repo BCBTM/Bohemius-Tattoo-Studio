@@ -34,7 +34,7 @@ include ROOT_PATH . '/includes/header.php';
     <div class="perfil-resumen">
         <h2>Mi Perfil</h2>
         <?php if (!empty($residente['foto_perfil'])): ?>
-            <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil" class="foto-perfil">
+            <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil" class="foto-perfil">
         <?php endif; ?>
         <p><strong>Nombre:</strong> <?= htmlspecialchars($residente['nombre']) ?></p>
         <p><strong>Email:</strong> <?= htmlspecialchars($residente['email']) ?></p>
