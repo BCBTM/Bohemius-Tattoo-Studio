@@ -32,6 +32,9 @@ $stmt->close();
 include ROOT_PATH . '/includes/header.php';
 ?>
 
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/galeria.css">
+
+
 <div class="galeria-container">
     <h1 class="page-title">Galería de trabajos</h1>
 
