@@ -25,7 +25,7 @@ if ($stmt) {
 
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; <?= date('Y') ?> Bohemius Tattoo Studio. Todos los derechos reservados.</p>
+            <p>&copy; <?= date('Y') ?> Bohemius Tattoo Studio.</p>
             <div class="footer-social">
                 <?php if (!empty($redes['instagram'])): ?>
                     <a href="<?= htmlspecialchars($redes['instagram']) ?>" target="_blank" rel="noopener">
