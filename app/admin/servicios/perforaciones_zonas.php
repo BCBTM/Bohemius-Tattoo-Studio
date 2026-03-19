@@ -18,11 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($_POST['accion'] === 'agregar') {
             $nombre = trim($_POST['nombre']);
             $precio = floatval($_POST['precio']);
-            $descripcion = trim($_POST['descripcion'] ?? '');
             $orden = intval($_POST['orden']);
-            $stmt = $conn->prepare("INSERT INTO zonas_perforacion (nombre, precio, descripcion, orden) VALUES (?, ?, ?, ?)");
-            if (!$stmt) die("Error en prepare: " . $conn->error);
-            $stmt->bind_param("sdsi", $nombre, $precio, $descripcion, $orden);
+            $stmt = $conn->prepare("INSERT INTO zonas_perforacion (nombre, precio, orden) VALUES (?, ?, ?)");
+            if (!$stmt) {
+                die("Error en prepare (agregar): " . $conn->error);
+            }
+            $stmt->bind_param("sdi", $nombre, $precio, $orden);
             if ($stmt->execute()) {
                 $mensaje = "Zona agregada correctamente.";
             } else {
@@ -33,11 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = intval($_POST['id']);
             $nombre = trim($_POST['nombre']);
             $precio = floatval($_POST['precio']);
-            $descripcion = trim($_POST['descripcion'] ?? '');
             $orden = intval($_POST['orden']);
-            $stmt = $conn->prepare("UPDATE zonas_perforacion SET nombre = ?, precio = ?, descripcion = ?, orden = ? WHERE id = ?");
-            if (!$stmt) die("Error en prepare: " . $conn->error);
-            $stmt->bind_param("sdsii", $nombre, $precio, $descripcion, $orden, $id);
+            $stmt = $conn->prepare("UPDATE zonas_perforacion SET nombre = ?, precio = ?, orden = ? WHERE id = ?");
+            if (!$stmt) {
+                die("Error en prepare (editar): " . $conn->error);
+            }
+            $stmt->bind_param("sdii", $nombre, $precio, $orden, $id);
             if ($stmt->execute()) {
                 $mensaje = "Zona actualizada.";
             } else {
@@ -82,7 +84,7 @@ include ROOT_PATH . '/includes/header.php';
         <div class="alert alert-success"><?= htmlspecialchars(urldecode($_GET['mensaje'])) ?></div>
     <?php endif; ?>
 
-    <!-- Formulario para agregar -->
+    <!-- Formulario para agregar nueva zona -->
     <section class="form-section">
         <h2>Agregar nueva zona</h2>
         <form method="POST" class="form-inline">
@@ -96,10 +98,6 @@ include ROOT_PATH . '/includes/header.php';
                 <input type="number" step="0.01" name="precio" required>
             </div>
             <div class="form-group">
-                <label>Descripción (opcional):</label>
-                <textarea name="descripcion" rows="2"></textarea>
-            </div>
-            <div class="form-group">
                 <label>Orden:</label>
                 <input type="number" name="orden" value="0" required>
             </div>
@@ -107,7 +105,7 @@ include ROOT_PATH . '/includes/header.php';
         </form>
     </section>
 
-    <!-- Listado -->
+    <!-- Listado de zonas -->
     <section class="list-section">
         <h2>Zonas actuales</h2>
         <table class="table">
@@ -115,7 +113,6 @@ include ROOT_PATH . '/includes/header.php';
                 <tr>
                     <th>Nombre</th>
                     <th>Precio</th>
-                    <th>Descripción</th>
                     <th>Orden</th>
                     <th>Acciones</th>
                 </tr>
@@ -125,7 +122,6 @@ include ROOT_PATH . '/includes/header.php';
                 <tr>
                     <td><?= htmlspecialchars($z['nombre']) ?></td>
                     <td>$<?= number_format($z['precio'], 2) ?></td>
-                    <td><?= htmlspecialchars($z['descripcion'] ?? '') ?></td>
                     <td><?= $z['orden'] ?></td>
                     <td>
                         <a href="?editar=<?= $z['id'] ?>" class="btn-small">Editar</a>
@@ -158,10 +154,6 @@ include ROOT_PATH . '/includes/header.php';
             <div class="form-group">
                 <label>Precio base ($):</label>
                 <input type="number" step="0.01" name="precio" value="<?= $z['precio'] ?>" required>
-            </div>
-            <div class="form-group">
-                <label>Descripción:</label>
-                <textarea name="descripcion" rows="2"><?= htmlspecialchars($z['descripcion'] ?? '') ?></textarea>
             </div>
             <div class="form-group">
                 <label>Orden:</label>
