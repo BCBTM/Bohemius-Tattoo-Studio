@@ -23,10 +23,12 @@ include ROOT_PATH . '/includes/header.php';
     <div class="servicio-content">
         <!-- Imagen a la izquierda -->
         <div class="servicio-imagen">
-            <?php if (!empty($servicio['imagen'])): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Promociones">
-            <?php else: ?>
-                <img src="<?= BASE_URL ?>/img/default-promocion.jpg" alt="Promociones">
+            <?php
+            $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
+            $stmt->execute();
+            $img = $stmt->get_result()->fetch_assoc()['imagen'];
+            if ($img): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones">
             <?php endif; ?>
         </div>
 
