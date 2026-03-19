@@ -49,12 +49,6 @@ include ROOT_PATH . '/includes/header.php';
         <a href="perfil.php" class="btn">Editar perfil</a>
     </div>
 
-    <!-- Aquí podríamos poner enlaces rápidos a otras secciones -->
-    <div class="accesos-rapidos">
-        <a href="galeria.php" class="btn">Galería</a>
-        <a href="citas.php" class="btn">Citas</a>
-        <a href="calendario.php" class="btn">Calendario</a>
-    </div>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
