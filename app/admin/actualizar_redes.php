@@ -21,7 +21,7 @@ include ROOT_PATH . '/includes/header.php';
             <input type="url" name="facebook" value="https://www.facebook.com/profile.php?id=100086259794438" required>
         </div>
         <button type="submit" class="btn-guardar">Guardar cambios</button>
-        <a href="<?= BASE_URL ?>/app/admin/" class="btn-volver">Volver</a>
+        <a href="javascript:history.back()" class="btn-volver">Volver</a>
     </form>
 </div>
 
