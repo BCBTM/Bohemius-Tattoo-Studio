@@ -3,7 +3,6 @@
 require_once __DIR__ . '/../../config.php';
 session_start();
 
-// Solo clientes logueados pueden acceder
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
@@ -16,18 +15,27 @@ $residente_pre = null;
 $tipo_pre = null;
 $error = isset($_GET['error']) ? urldecode($_GET['error']) : '';
 
+// Variables para diseño disponible
+$diseno_info = null;
+
 // Si viene de un diseño disponible, obtenemos sus datos
 if ($diseno_id) {
-    $stmt = $conn->prepare("SELECT residente_id, tipo FROM trabajos WHERE id = ? AND tipo = 'disponible'");
+    $stmt = $conn->prepare("SELECT t.*, d.nombre as dificultad_nombre, r.id as residente_id, u.nombre as residente_nombre
+                            FROM trabajos t
+                            LEFT JOIN dificultades_tatuaje d ON t.dificultad_id = d.id
+                            INNER JOIN residentes r ON t.residente_id = r.id
+                            INNER JOIN usuarios u ON r.usuario_id = u.id
+                            WHERE t.id = ? AND t.tipo = 'disponible'");
     $stmt->bind_param("i", $diseno_id);
     $stmt->execute();
     $result = $stmt->get_result();
-    $diseno = $result->fetch_assoc();
-    if ($diseno) {
-        $residente_pre = $diseno['residente_id'];
-        $tipo_pre = 'tatuaje'; // O podríamos determinarlo por la presencia de campos
-    }
+    $diseno_info = $result->fetch_assoc();
     $stmt->close();
+
+    if ($diseno_info) {
+        $residente_pre = $diseno_info['residente_id'];
+        $tipo_pre = 'tatuaje'; // Asumimos que los diseños disponibles son tatuajes
+    }
 }
 
 // Determinar servicio a mostrar (prioridad: GET > diseño preseleccionado)
@@ -41,6 +49,12 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if ($error): ?>
         <div class="alert alert-error"><?= htmlspecialchars($error) ?></div>
+    <?php endif; ?>
+
+    <?php if ($diseno_info): ?>
+        <div class="alert alert-info">
+            Estás solicitando el diseño <strong>"<?= htmlspecialchars($diseno_info['titulo']) ?>"</strong> creado por <strong><?= htmlspecialchars($diseno_info['residente_nombre']) ?></strong>.
+        </div>
     <?php endif; ?>
 
     <?php if (!$diseno_id && !$servicio): ?>
@@ -61,14 +75,12 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php
     // Incluir el formulario correspondiente
-    if ($servicio) {
-        if ($servicio == 'tatuaje') {
-            include 'cita_tatuaje.php';
-        } elseif ($servicio == 'perforacion') {
-            include 'cita_perforacion.php';
-        } elseif ($servicio == 'promocion') {
-            include 'cita_promocion.php';
-        }
+    if ($servicio == 'tatuaje') {
+        include 'cita_tatuaje.php';
+    } elseif ($servicio == 'perforacion') {
+        include 'cita_perforacion.php';
+    } elseif ($servicio == 'promocion') {
+        include 'cita_promocion.php';
     } elseif (!$diseno_id) {
         echo "<p>Selecciona un servicio para continuar.</p>";
     }
