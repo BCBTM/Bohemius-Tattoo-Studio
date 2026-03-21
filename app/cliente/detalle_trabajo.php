@@ -131,7 +131,7 @@ include ROOT_PATH . '/includes/header.php';
         <a href="nueva_cita.php?diseno=<?= $trabajo['id'] ?>" class="btn-solicitar">Solicitar este diseño</a>
     <?php endif; ?>
 
-    <a href="residentes.php" class="btn-volver">← Volver a residentes</a>
+    <a href="javascript:history.back()" class="btn-volver">← Volver</a>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
