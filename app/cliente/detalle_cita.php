@@ -150,7 +150,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php endif; ?>
     </div>
 
-    <p><a href="mis_citas.php">← Volver a mis citas</a></p>
+    <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
