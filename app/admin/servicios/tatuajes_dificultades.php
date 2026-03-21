@@ -71,7 +71,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Grados de Dificultad</h1>
-        <a href="tatuajes.php" class="btn-volver">← Volver a Tatuajes</a>
+        <a href="javascript:history.back()" class="btn-volver">← Volver</a>
     </div>
 
     <?php if (isset($_GET['mensaje'])): ?>
