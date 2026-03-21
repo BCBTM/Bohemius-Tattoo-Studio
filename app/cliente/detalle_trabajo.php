@@ -63,9 +63,9 @@ if ($trabajo['material_perforacion_id']) {
     $material_nombre = $res->fetch_assoc()['nombre'] ?? '';
 }
 
+
 include ROOT_PATH . '/includes/header.php';
 ?>
-
 
 <div class="detalle-trabajo">
     <div class="detalle-header">
@@ -73,10 +73,9 @@ include ROOT_PATH . '/includes/header.php';
         <p class="residente-info">Realizado por: <strong><?= htmlspecialchars($trabajo['residente_nombre']) ?></strong> (<?= htmlspecialchars($trabajo['especialidad']) ?>)</p>
     </div>
 
-<!-- Galería de imágenes -->
 <div class="galeria-imagenes">
     <?php foreach ($imagenes as $img): ?>
-        <a href="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" data-lightbox="trabajo-<?= $trabajo_id ?>" data-title="<?= htmlspecialchars($trabajo['titulo']) ?>">
+        <a href="javascript:void(0)" onclick="abrirModal('<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>')">
             <img src="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" alt="Imagen del trabajo">
         </a>
     <?php endforeach; ?>
@@ -131,6 +130,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <a href="javascript:history.back()" class="btn-volver">← Volver</a>
 </div>
+
 <!-- Modal para ampliar imagen -->
 <div id="imageModal" class="modal">
     <span class="close">&times;</span>
@@ -138,3 +138,24 @@ include ROOT_PATH . '/includes/header.php';
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
+
+<script>
+function abrirModal(url) {
+    var modal = document.getElementById('imageModal');
+    var modalImg = document.getElementById('modalImage');
+    modal.style.display = 'block';
+    modalImg.src = url;
+}
+
+// Cerrar modal al hacer clic en la X
+document.querySelector('.close').addEventListener('click', function() {
+    document.getElementById('imageModal').style.display = 'none';
+});
+
+// Cerrar modal al hacer clic fuera de la imagen
+document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+        this.style.display = 'none';
+    }
+});
+</script>
