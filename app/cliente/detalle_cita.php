@@ -91,7 +91,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if ($archivos->num_rows > 0): ?>
     <div class="archivos-adjuntos">
-        <h3>📎 Archivos de referencia que subiste</h3>
+        <h3>Archivos de referencia que subiste</h3>
         <ul>
             <?php while ($a = $archivos->fetch_assoc()): ?>
                 <li>
@@ -119,41 +119,56 @@ include ROOT_PATH . '/includes/header.php';
         echo "<p class='estado'>$estado_actual</p>";
         ?>
 
-<?php if ($cita['estado'] == 'pendiente_anticipo'): ?>
-    <div class="subir-comprobante">
-        <h3>Subir comprobante de pago</h3>
-        <p>El residente te ha confirmado la cita.</p>
-        <?php if (!empty($cita['precio_estimado'])): ?>
-            <p><strong>Precio estimado total:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
-            <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * 0.5, 2) ?></p>
-            <p>Realiza el anticipo y sube el comprobante aquí.</p>
-        <?php else: ?>
-            <p>El residente aún no ha asignado un precio. Espera su confirmación.</p>
-        <?php endif; ?>
-        <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
-            <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-            <div class="form-group">
-                <label>Selecciona el comprobante (imagen o PDF):</label>
-                <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+        <?php if ($cita['estado'] == 'pendiente_anticipo'): ?>
+            <div class="subir-comprobante">
+                <h3>Subir comprobante de pago</h3>
+                <p>El residente te ha confirmado la cita.</p>
+                <?php if (!empty($cita['precio_estimado'])): ?>
+                    <p><strong>Precio estimado total:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
+                    <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * 0.5, 2) ?></p>
+                    <p>Realiza el anticipo y sube el comprobante aquí.</p>
+                <?php else: ?>
+                    <p>El residente aún no ha asignado un precio. Espera su confirmación.</p>
+                <?php endif; ?>
+                <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
+                    <div class="form-group">
+                        <label>Selecciona el comprobante (imagen o PDF):</label>
+                        <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+                    </div>
+                    <button type="submit" class="btn">Subir comprobante</button>
+                </form>
             </div>
-            <button type="submit" class="btn">Subir comprobante</button>
-        </form>
-    </div>
+
+            <!-- Botón de cancelar también en pendiente_anticipo -->
+            <div class="cancelar-cita">
+                <hr>
+                <p>¿Cambiaste de opinión o el precio no te conviene? Puedes cancelar la cita.</p>
+                <form action="<?= BASE_URL ?>/backend/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Cancelar esta cita? El anticipo no ha sido pagado, no se te cobrará nada.')">
+                    <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
+                    <button type="submit" class="btn-cancelar">Cancelar cita</button>
+                </form>
+            </div>
+
         <?php elseif ($cita['estado'] == 'pendiente_residente'): ?>
             <p>El residente aún no ha respondido a tu solicitud. Puedes cancelarla si lo deseas.</p>
             <form action="<?= BASE_URL ?>/backend/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Cancelar esta cita?')">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <button type="submit" class="btn-cancelar">Cancelar cita</button>
             </form>
+
         <?php elseif ($cita['estado'] == 'confirmada'): ?>
             <p>¡Tu cita está confirmada! Esperamos verte pronto.</p>
-           <?php if ($comprobante): ?>
-            <p>Comprobante subido: <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank">Ver comprobante</a></p>
-        <?php endif; ?>
+            <?php if ($comprobante): ?>
+                <p>Comprobante subido: <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank">Ver comprobante</a></p>
+            <?php endif; ?>
+
         <?php elseif ($cita['estado'] == 'rechazada'): ?>
             <p>Lo sentimos, tu cita fue rechazada. Puedes contactar al residente para más detalles.</p>
+
         <?php elseif ($cita['estado'] == 'completada'): ?>
             <p>Esta cita ya fue realizada. ¡Gracias por confiar en nosotros!</p>
+
         <?php endif; ?>
     </div>
 
