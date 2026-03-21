@@ -25,11 +25,11 @@ if (!defined('ROOT_PATH')) {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-    <!-- Header superior -->
-    <div class="top-header">
-        <h1>Bohemius</h1>
-    </div>
-
+<div class="top-header">
+    <a href="<?= BASE_URL ?>/index.php">
+        <img src="<?= BASE_URL ?>/img/logo.png" alt="Bohemius Tattoo Studio" class="logo-header">
+    </a>
+</div>
     <!-- Navbar principal (se incluye aquí) -->
     <?php include ROOT_PATH . '/includes/navbar.php'; ?>
     
