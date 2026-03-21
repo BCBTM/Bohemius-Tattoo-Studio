@@ -48,7 +48,7 @@ $vision = $info['vision'] ?? '';
             <button type="submit" class="btn">Guardar cambios</button>
         </form>
 
-        <p><a href="index.php">← Volver al panel</a></p>
+        <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
     </div>
 
     <?php include ROOT_PATH . '/includes/footer.php'; ?>
