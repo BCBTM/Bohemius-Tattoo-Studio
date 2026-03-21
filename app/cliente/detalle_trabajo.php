@@ -66,20 +66,23 @@ if ($trabajo['material_perforacion_id']) {
 include ROOT_PATH . '/includes/header.php';
 ?>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
+
 <div class="detalle-trabajo">
     <div class="detalle-header">
         <h1><?= htmlspecialchars($trabajo['titulo']) ?></h1>
         <p class="residente-info">Realizado por: <strong><?= htmlspecialchars($trabajo['residente_nombre']) ?></strong> (<?= htmlspecialchars($trabajo['especialidad']) ?>)</p>
     </div>
 
-    <!-- Galería de imágenes -->
-    <?php if (!empty($imagenes)): ?>
-        <div class="galeria-imagenes">
-            <?php foreach ($imagenes as $img): ?>
-                <img src="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" alt="Imagen del trabajo" class="img-trabajo">
-            <?php endforeach; ?>
-        </div>
-    <?php endif; ?>
+<!-- Galería de imágenes -->
+<div class="galeria-imagenes">
+    <?php foreach ($imagenes as $img): ?>
+        <a href="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" data-lightbox="trabajo-<?= $trabajo_id ?>" data-title="<?= htmlspecialchars($trabajo['titulo']) ?>">
+            <img src="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" alt="Imagen del trabajo">
+        </a>
+    <?php endforeach; ?>
+</div>
 
     <div class="detalle-info">
         <h2>Descripción</h2>

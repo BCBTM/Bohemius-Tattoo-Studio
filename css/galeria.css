@@ -105,3 +105,26 @@
     font-size: 1.1rem;
     margin-top: 5px;
 }
+
+.galeria-imagenes {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.galeria-imagenes a {
+    display: inline-block;
+    max-width: 80%;
+}
+
+.galeria-imagenes img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galeria-imagenes img:hover {
+    transform: scale(1.02);
+}
