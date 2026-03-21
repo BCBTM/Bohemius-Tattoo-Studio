@@ -69,6 +69,7 @@ include ROOT_PATH . '/includes/header.php';
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
 
+
 <div class="detalle-trabajo">
     <div class="detalle-header">
         <h1><?= htmlspecialchars($trabajo['titulo']) ?></h1>
