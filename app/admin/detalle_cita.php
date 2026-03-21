@@ -37,7 +37,7 @@ include ROOT_PATH . '/includes/header.php';
 ?>
 
 <div class="admin-panel">
-    <h1>Detalle de cita #<?= $cita_id ?></h1>
+    <h1>Detalle de cita</h1>
     <p><strong>Cliente:</strong> <?= htmlspecialchars($cita['cliente_nombre']) ?> (<?= htmlspecialchars($cita['cliente_email']) ?>)</p>
     <p><strong>Residente:</strong> <?= htmlspecialchars($cita['residente_nombre'] ?? 'No asignado') ?></p>
     <p><strong>Servicio:</strong> <?= htmlspecialchars($cita['servicio_nombre'] ?? 'N/A') ?></p>
