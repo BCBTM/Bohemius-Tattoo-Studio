@@ -53,10 +53,10 @@ include ROOT_PATH . '/includes/header.php';
         <?php endif; ?>
         <div class="residente-redes">
             <?php if (!empty($residente['instagram'])): ?>
-                <a href="<?= htmlspecialchars($residente['instagram']) ?>" target="_blank">Instagram</a>
+                <a href="<?= htmlspecialchars($residente['instagram']) ?>" target="_blank">Instagram: @<?= basename(parse_url($residente['instagram'], PHP_URL_PATH)) ?></a>
             <?php endif; ?>
             <?php if (!empty($residente['facebook'])): ?>
-                <a href="<?= htmlspecialchars($residente['facebook']) ?>" target="_blank">Facebook</a>
+                <a href="<?= htmlspecialchars($residente['facebook']) ?>" target="_blank">Facebook: @<?= basename(parse_url($residente['facebook'], PHP_URL_PATH)) ?></a>
             <?php endif; ?>
         </div>
         <p class="residente-telefono">Tel: <?= htmlspecialchars($residente['telefono'] ?? '') ?></p>
