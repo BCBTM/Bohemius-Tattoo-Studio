@@ -71,7 +71,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Imagen de Promociones</h1>
-        <a href="promociones.php" class="btn-volver">← Volver a Promociones</a>
+        <a href="javascript:history.back()" class="btn-volver">← Volver</a>
     </div>
 
     <?php if (isset($mensaje)): ?>
