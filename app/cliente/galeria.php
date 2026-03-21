@@ -53,7 +53,7 @@ include ROOT_PATH . '/includes/header.php';
         <div class="galeria-grid">
             <?php foreach ($trabajos as $t): ?>
                 <div class="trabajo-card">
-                    <a href="portafolio_detalle.php?id=<?= $t['id'] ?>" class="trabajo-enlace">
+                    <a href="detalle_trabajo.php?id=<?= $t['id'] ?>" class="trabajo-enlace">
                         <?php if ($t['imagen_principal']): ?>
                             <img src="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($t['imagen_principal']) ?>" alt="<?= htmlspecialchars($t['titulo']) ?>" class="trabajo-imagen">
                         <?php else: ?>

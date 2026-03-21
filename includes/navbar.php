@@ -44,8 +44,7 @@ if ($logueado) {
                 </li>
                 <li><a href="<?= BASE_URL ?>/app/admin/residentes/index.php">Residentes</a></li>
                 <li><a href="<?= BASE_URL ?>/app/admin/cuidados.php">Cuidados</a></li>
-                <li><a href="<?= BASE_URL ?>/app/admin/citas.php">Citas</a></li>
-                <li><a href="<?= BASE_URL ?>/app/admin/calendario.php">Calendario</a></li>
+                <li><a href="<?= BASE_URL ?>/app/admin/calendario.php">Calendario de Citas</a></li>
                 
             <?php elseif ($rol_id == 2): // RESIDENTE ?>
                 <!-- Menú para RESIDENTE -->
