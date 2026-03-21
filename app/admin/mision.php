@@ -58,7 +58,7 @@ $vision_actual = $row['vision'] ?? '';
         
         <div class="form-actions">
             <button type="submit" class="btn-guardar">Guardar cambios</button>
-            <a href="<?= BASE_URL ?>/app/admin/index.php" class="btn-volver">Volver al panel</a>
+            <a href="javascript:history.back()" class="btn-volver">← Volver</a>
         </div>
     </form>
 </div>
