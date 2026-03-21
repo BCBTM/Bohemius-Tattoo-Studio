@@ -2,9 +2,10 @@
 require_once __DIR__ . '/config.php';
 session_start();
 
-// Solo usuarios logueados pueden ver imágenes de trabajos (ajusta si quieres más permisos)
-if (!isset($_SESSION['usuario_id'])) {
-    header('HTTP/1.0 403 Forbidden');
+// No requerimos sesión, es público
+$file = $_GET['file'] ?? '';
+if (empty($file)) {
+    header('HTTP/1.0 400 Bad Request');
     exit;
 }
 
