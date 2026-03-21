@@ -22,10 +22,17 @@ $selected_dificultad = isset($_GET['dificultad_id']) ? intval($_GET['dificultad_
 $fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
 $hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
 $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
+
+// Si hay un diseño disponible, usamos sus valores
+if ($diseno_info) {
+    $selected_residente = $diseno_info['residente_id'];
+    $selected_dificultad = $diseno_info['dificultad_id'];
+    // La dificultad ya viene del diseño, no se puede cambiar
+}
 ?>
 
 <div class="formulario-cita">
-    <h2>Solicitar cita para Tatuaje</h2>
+    <h2>Cita para un tatuaje</h2>
     <form method="POST" action="<?= BASE_URL ?>/backend/procesar_cita.php" enctype="multipart/form-data">
         <input type="hidden" name="servicio" value="tatuaje">
         <input type="hidden" name="diseno_id" value="<?= $diseno_id ?? '' ?>">
@@ -34,14 +41,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <div class="form-group">
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
-                <?php
-                $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
-                $stmt->bind_param("i", $residente_pre);
-                $stmt->execute();
-                $res = $stmt->get_result()->fetch_assoc();
-                $stmt->close();
-                ?>
-                <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
+                <p><strong><?= htmlspecialchars($diseno_info['residente_nombre'] ?? $residente_pre) ?></strong> (preseleccionado)</p>
                 <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
                 <select name="residente_id" required>
@@ -84,14 +84,19 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <!-- Grado de dificultad -->
         <div class="form-group">
             <label>Grado de dificultad:</label>
-            <select name="dificultad_id" required>
-                <option value="">-- Selecciona --</option>
-                <?php while ($d = $dificultades->fetch_assoc()): ?>
-                    <option value="<?= $d['id'] ?>" <?= ($selected_dificultad == $d['id']) ? 'selected' : '' ?>>
-                        Nivel <?= $d['nivel'] ?> - <?= htmlspecialchars($d['nombre']) ?>
-                    </option>
-                <?php endwhile; ?>
-            </select>
+            <?php if ($diseno_info): ?>
+                <p><strong><?= htmlspecialchars($diseno_info['dificultad_nombre']) ?></strong> (fijado por el diseño)</p>
+                <input type="hidden" name="dificultad_id" value="<?= $diseno_info['dificultad_id'] ?>">
+            <?php else: ?>
+                <select name="dificultad_id" required>
+                    <option value="">-- Selecciona --</option>
+                    <?php while ($d = $dificultades->fetch_assoc()): ?>
+                        <option value="<?= $d['id'] ?>" <?= ($selected_dificultad == $d['id']) ? 'selected' : '' ?>>
+                            Nivel <?= $d['nivel'] ?> - <?= htmlspecialchars($d['nombre']) ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            <?php endif; ?>
         </div>
 
         <!-- Fecha deseada -->
@@ -102,7 +107,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
 
         <!-- Hora deseada -->
         <div class="form-group">
-            <label>Hora deseada (opcional):</label>
+            <label>Hora deseada:</label>
             <input type="time" name="hora_deseada" value="<?= $hora_value ?>" required>
         </div>
 
