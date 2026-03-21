@@ -126,7 +126,40 @@ include ROOT_PATH . '/includes/header.php';
         <a href="nueva_cita.php?diseno=<?= $trabajo['id'] ?>" class="btn-solicitar">Solicitar este diseño</a>
     <?php endif; ?>
 
-    <a href="residentes.php" class="btn-volver">← Volver a residentes</a>
+    <a href="javascript:history.back()" class="btn-volver">← Volver</a>
 </div>
+
+<!-- Modal para ampliar imagen -->
+<div id="lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; text-align:center; cursor:pointer;">
+    <span id="close-lightbox" style="position:absolute; top:20px; right:35px; color:#fff; font-size:40px; font-weight:bold; cursor:pointer;">&times;</span>
+    <img id="lightbox-img" style="max-width:90%; max-height:90%; margin:auto; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); border-radius:8px;">
+</div>
+
+<script>
+// Abrir lightbox al hacer clic en cualquier imagen dentro de .galeria-imagenes
+document.querySelectorAll('.galeria-imagenes img').forEach(function(img) {
+    img.style.cursor = 'pointer';
+    img.addEventListener('click', function() {
+        var lightbox = document.getElementById('lightbox');
+        var lightboxImg = document.getElementById('lightbox-img');
+        lightboxImg.src = this.src;
+        lightbox.style.display = 'block';
+    });
+});
+
+// Cerrar lightbox al hacer clic en la X o en el fondo
+var lightbox = document.getElementById('lightbox');
+var closeBtn = document.getElementById('close-lightbox');
+
+closeBtn.addEventListener('click', function() {
+    lightbox.style.display = 'none';
+});
+
+lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) {
+        lightbox.style.display = 'none';
+    }
+});
+</script>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
