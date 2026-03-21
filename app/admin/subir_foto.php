@@ -92,7 +92,7 @@ $stmt->close();
             </div>
             <button type="submit" class="btn">Subir imagen</button>
         </form>
-        <p><a href="index.php">← Volver</a></p>
+        <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
     </div>
     <?php include ROOT_PATH . '/includes/footer.php'; ?>
 </body>
