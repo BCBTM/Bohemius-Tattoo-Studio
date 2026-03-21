@@ -52,7 +52,7 @@ include ROOT_PATH . '/includes/header.php';
 ?>
 
 <div class="detalle-cita-cliente">
-    <h1>Detalle de cita #<?= $cita_id ?></h1>
+    <h1>Detalle de cita</h1>
 
     <div class="info-residente">
         <h2>Residente asignado</h2>
