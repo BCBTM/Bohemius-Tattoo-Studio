@@ -45,7 +45,7 @@ include ROOT_PATH . '/includes/header.php';
     <p><strong>Hora:</strong> <?= $cita['hora_deseada'] ? substr($cita['hora_deseada'], 0, 5) : 'No especificada' ?></p>
     <p><strong>Estado:</strong> <?= $cita['estado'] ?></p>
     <p><strong>Descripción:</strong> <?= nl2br(htmlspecialchars($cita['descripcion'] ?? '')) ?></p>
-    <p><a href="calendario.php">← Volver al calendario</a></p>
+    <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
