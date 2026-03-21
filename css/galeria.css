@@ -128,3 +128,21 @@
 .galeria-imagenes img:hover {
     transform: scale(1.02);
 }
+
+/* Asegurar que el botón de cierre de Lightbox se vea */
+.lb-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background: url('https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/images/close.png') no-repeat center center;
+    background-size: 20px;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    cursor: pointer;
+    z-index: 9999;
+}
+.lb-close:hover {
+    opacity: 1;
+}
