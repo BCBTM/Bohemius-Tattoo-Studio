@@ -119,19 +119,26 @@ include ROOT_PATH . '/includes/header.php';
         echo "<p class='estado'>$estado_actual</p>";
         ?>
 
-        <?php if ($cita['estado'] == 'pendiente_anticipo'): ?>
-            <div class="subir-comprobante">
-                <h3>Subir comprobante de pago</h3>
-                <p>El residente te ha confirmado la cita. Por favor, realiza el anticipo y sube el comprobante aquí.</p>
-                <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
-                        <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                    <div class="form-group">
-                        <label>Selecciona el comprobante (imagen o PDF):</label>
-                        <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
-                    </div>
-                    <button type="submit" class="btn">Subir comprobante</button>
-                </form>
+<?php if ($cita['estado'] == 'pendiente_anticipo'): ?>
+    <div class="subir-comprobante">
+        <h3>Subir comprobante de pago</h3>
+        <p>El residente te ha confirmado la cita.</p>
+        <?php if (!empty($cita['precio_estimado'])): ?>
+            <p><strong>Precio estimado total:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
+            <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * 0.5, 2) ?></p>
+            <p>Realiza el anticipo y sube el comprobante aquí.</p>
+        <?php else: ?>
+            <p>El residente aún no ha asignado un precio. Espera su confirmación.</p>
+        <?php endif; ?>
+        <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
+            <div class="form-group">
+                <label>Selecciona el comprobante (imagen o PDF):</label>
+                <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
             </div>
+            <button type="submit" class="btn">Subir comprobante</button>
+        </form>
+    </div>
         <?php elseif ($cita['estado'] == 'pendiente_residente'): ?>
             <p>El residente aún no ha respondido a tu solicitud. Puedes cancelarla si lo deseas.</p>
             <form action="<?= BASE_URL ?>/backend/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Cancelar esta cita?')">
