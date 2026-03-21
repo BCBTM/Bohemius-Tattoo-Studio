@@ -66,9 +66,6 @@ if ($trabajo['material_perforacion_id']) {
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/css/lightbox.min.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.3/js/lightbox.min.js"></script>
-
 
 <div class="detalle-trabajo">
     <div class="detalle-header">
@@ -133,6 +130,11 @@ include ROOT_PATH . '/includes/header.php';
     <?php endif; ?>
 
     <a href="javascript:history.back()" class="btn-volver">← Volver</a>
+</div>
+<!-- Modal para ampliar imagen -->
+<div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImage">
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
