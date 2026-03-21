@@ -32,7 +32,7 @@ if (!$trabajo) {
 $stmt_img = $conn->prepare("SELECT imagen FROM trabajos_imagenes WHERE trabajo_id = ? ORDER BY id");
 $stmt_img->bind_param("i", $trabajo_id);
 $stmt_img->execute();
-$imagenes = $stmt_img->get_result()->fetch_all(MYSQLI_ASSOC);
+$imagenes = $stmt_img->get_result();
 $stmt_img->close();
 
 // Obtener nombres de los campos relacionados (si aplica)
@@ -63,7 +63,6 @@ if ($trabajo['material_perforacion_id']) {
     $material_nombre = $res->fetch_assoc()['nombre'] ?? '';
 }
 
-
 include ROOT_PATH . '/includes/header.php';
 ?>
 
@@ -73,13 +72,12 @@ include ROOT_PATH . '/includes/header.php';
         <p class="residente-info">Realizado por: <strong><?= htmlspecialchars($trabajo['residente_nombre']) ?></strong> (<?= htmlspecialchars($trabajo['especialidad']) ?>)</p>
     </div>
 
-<div class="galeria-imagenes">
-    <?php foreach ($imagenes as $img): ?>
-        <a href="javascript:void(0)" onclick="abrirModal('<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>')">
+    <!-- Galería de imágenes -->
+    <div class="galeria-imagenes">
+        <?php while ($img = $imagenes->fetch_assoc()): ?>
             <img src="<?= BASE_URL ?>/ver_trabajo.php?file=<?= urlencode($img['imagen']) ?>" alt="Imagen del trabajo">
-        </a>
-    <?php endforeach; ?>
-</div>
+        <?php endwhile; ?>
+    </div>
 
     <div class="detalle-info">
         <h2>Descripción</h2>
@@ -128,34 +126,7 @@ include ROOT_PATH . '/includes/header.php';
         <a href="nueva_cita.php?diseno=<?= $trabajo['id'] ?>" class="btn-solicitar">Solicitar este diseño</a>
     <?php endif; ?>
 
-    <a href="javascript:history.back()" class="btn-volver">← Volver</a>
-</div>
-
-<!-- Modal para ampliar imagen -->
-<div id="imageModal" class="modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modalImage">
+    <a href="residentes.php" class="btn-volver">← Volver a residentes</a>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
-
-<script>
-function abrirModal(url) {
-    var modal = document.getElementById('imageModal');
-    var modalImg = document.getElementById('modalImage');
-    modal.style.display = 'block';
-    modalImg.src = url;
-}
-
-// Cerrar modal al hacer clic en la X
-document.querySelector('.close').addEventListener('click', function() {
-    document.getElementById('imageModal').style.display = 'none';
-});
-
-// Cerrar modal al hacer clic fuera de la imagen
-document.getElementById('imageModal').addEventListener('click', function(e) {
-    if (e.target === this) {
-        this.style.display = 'none';
-    }
-});
-</script>
