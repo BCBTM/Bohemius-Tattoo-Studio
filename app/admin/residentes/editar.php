@@ -39,7 +39,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Editar residente</h1>
-        <a href="index.php" class="btn-volver">← Volver al listado</a>
+        <a href="javascript:history.back()" class="btn-volver">← Volver</a>
     </div>
 
     <form action="guardar.php" method="POST" class="formulario">
