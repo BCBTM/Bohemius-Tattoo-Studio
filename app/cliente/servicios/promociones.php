@@ -9,6 +9,7 @@ $stmt->execute();
 $result = $stmt->get_result();
 $servicio = $result->fetch_assoc();
 $stmt->close();
+$imagen = $servicio['imagen'] ?? null;
 
 // Obtener promociones
 $temporada = $conn->query("SELECT * FROM promociones WHERE tipo = 'temporada' AND activo = 1 ORDER BY fecha_inicio DESC");
@@ -21,7 +22,7 @@ include ROOT_PATH . '/includes/header.php';
     <h1 class="page-title">Promociones</h1>
 
     <div class="servicio-content">
-        <!-- Tablas a la derecha -->
+        <!-- Información a la izquierda -->
         <div class="servicio-info">
             <!-- De Temporada -->
             <div class="info-card">
@@ -66,19 +67,14 @@ include ROOT_PATH . '/includes/header.php';
                 <?php endif; ?>
             </div>
         </div>
-    </div>
 
-    <!-- Imagen a la izquierda -->
-    <div class="servicio-imagen">
-        <?php
-        $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
-        $stmt->execute();
-        $img = $stmt->get_result()->fetch_assoc()['imagen'];
-        if ($img): ?>
-            <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones" class="servicio-imagen">
-        <?php endif; ?>
+        <!-- Imagen a la derecha (dentro del mismo flex) -->
+        <div class="servicio-imagen">
+            <?php if ($imagen): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Promociones" class="servicio-imagen">
+            <?php endif; ?>
+        </div>
     </div>
-
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
