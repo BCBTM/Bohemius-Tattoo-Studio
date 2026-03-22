@@ -294,3 +294,16 @@ footer {
         font-size: 2rem;
     }
 }
+
+/* Página de inicio: eliminar márgenes y paddings del main */
+.home main {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+}
+
+/* Asegurar que el hero-section ocupe todo el ancho sin espacios */
+.home .hero-section {
+    margin: 0;
+    border-radius: 0;
+}
