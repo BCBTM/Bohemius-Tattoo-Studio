@@ -26,8 +26,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="hero-section" style="background-image: url('<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($banner) ?>');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-        <h1>Bohemius Tattoo Studio</h1>
-        <p>Arte sobre la piel con identidad</p>
+        <h1>Inicia tu experiencia con Bohemius Tattoo Studio</h1>
 
         <!-- Llamada a la acción para visitantes -->
         <div class="cta-buttons">
