@@ -19,13 +19,11 @@ $banner = $info['banner_principal'] ?? '';
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-
 <!-- Sección del banner con misión y visión superpuestas -->
-<div class="hero-section" style="background-image: url('<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($banner) ?>');">
+<div class="hero-section" style="background-image: url('<?= BASE_URL ?>/img/fondo_home.png');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
         <h1>Bohemius Tattoo Studio</h1>
-        <p>Arte sobre la piel con identidad</p>
         <div class="row-mision-vision">
             <div class="col-mv">
                 <h2>Nuestra misión</h2>

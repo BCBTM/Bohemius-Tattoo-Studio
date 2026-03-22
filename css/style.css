@@ -24,7 +24,6 @@ body {
     letter-spacing: 2px;
 }
 
-/* Logo dentro del header superior */
 .top-header img {
     max-height: 60px;
     width: auto;
@@ -170,7 +169,7 @@ footer {
 /* ===== HERO SECTION (BANNER CON OVERLAY) ===== */
 .hero-section {
     position: relative;
-    height: 100vh;          /* Ocupa toda la pantalla, ajusta a 500px si prefieres */
+    height: 100vh;          /* Ajusta a 500px si prefieres altura fija */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -182,7 +181,7 @@ footer {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Capa negra al 50% */
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .hero-content {
