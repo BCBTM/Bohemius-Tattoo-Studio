@@ -107,17 +107,6 @@
     align-items: flex-start;
 }
 
-/* Unifica tamaño de imágenes de servicios */
-.servicio-imagen img {
-    width: 100%;
-    max-width: 300px;   /* Ajusta este valor al ancho deseado */
-    height: auto;       /* Mantiene la proporción */
-    display: block;
-    margin: 0 auto;     /* Centra la imagen si es necesario */
-    border-radius: 8px;
-    object-fit: cover;  /* Recorta la imagen para llenar el contenedor sin deformarla */
-}
-
 .servicio-info {
     flex: 2;
 }
@@ -289,15 +278,6 @@
     }
 }
 
------------------ IMAGEN DE TATUAJES ------------------
-.imagen-servicio-prueba {
-    max-width: 300px !important;
-    height: auto !important;
-    display: block;
-    border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
 ------------- TABLAS DE TATUAJES -------------
 
 .servicio-container {
@@ -319,16 +299,6 @@
     align-items: flex-start;
 }
 
-.servicio-imagen {
-    flex: 0 0 300px; /* fijo 300px */
-}
-
-.imagen-servicio {
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-}
 
 .servicio-info {
     flex: 1;
@@ -396,4 +366,13 @@
     .imagen-servicio {
         max-width: 100%;
     }
+}
+
+div.servicio-imagen img {
+    width: 300px;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+    object-fit: cover; /* o contain según prefieras */
 }
