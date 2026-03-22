@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['imagen'])) {
             $stmt = $conn->prepare("UPDATE servicios SET imagen = ? WHERE id = ?");
             $stmt->bind_param("si", $ruta_bd, $servicio_id);
             if ($stmt->execute()) {
-                $mensaje = "✅ Imagen actualizada correctamente.";
+                $mensaje = "Imagen actualizada correctamente.";
                 $imagen_actual = $ruta_bd; // Actualizar variable para mostrar la nueva imagen
             } else {
                 $error = "Error al actualizar la base de datos: " . $conn->error;
@@ -73,7 +73,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Imagen de Tatuajes</h1>
-        <a href="javascript:history.back()" class="btn-volver">← Volver</a>
+        <a href="<?= BASE_URL ?>/app/admin/tatuajes.php" class="btn-volver">← Volver</a>
     </div>
 
     <?php if ($mensaje): ?>
