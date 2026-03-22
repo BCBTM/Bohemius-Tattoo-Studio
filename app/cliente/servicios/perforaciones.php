@@ -61,7 +61,7 @@ include ROOT_PATH . '/includes/header.php';
         <!-- Imagen a la derecha -->
         <div class="servicio-imagen">
             <?php if (!empty($servicio['imagen'])): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Perforaciones">
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Perforaciones" class="servicio-imagen">
             <?php else: ?>
                 <img src="<?= BASE_URL ?>/img/default-perforacion.jpg" alt="Perforaciones">
             <?php endif; ?>
