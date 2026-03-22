@@ -73,7 +73,7 @@ if ($logueado) {
                 
             <?php else: // VISITANTE (no logueado) ?>
                 <!-- Menú PÚBLICO (visitantes) -->
-                <li><a href="<?= BASE_URL ?>/index.php">Home</a></li>
+                <li><a href="<?= BASE_URL ?>/app/cliente/index.php">Home</a></li>
                 <li class="dropdown">
                     <a href="#">Servicios ▼</a>
                     <ul class="dropdown-menu">
