@@ -354,17 +354,29 @@
     border-bottom: 1px dashed #eee;
 }
 
-/* Responsive */
-@media (max-width: 900px) {
+/*------------- RESPONSIVO -------------*/
+
+@media (max-width: 768px) {
     .servicio-content {
         flex-direction: column;
     }
+    .servicio-info,
     .servicio-imagen {
-        flex: auto;
+        width: 100%;
+        order: unset; /* quita el orden para que fluya naturalmente */
+    }
+    .servicio-imagen {
+        margin-bottom: 30px;
         text-align: center;
     }
-    .imagen-servicio {
+    .servicio-imagen img {
         max-width: 100%;
+        height: auto;
+    }
+    .info-block,
+    .info-card {
+        width: 100%;
+        margin-bottom: 20px;
     }
 }
 

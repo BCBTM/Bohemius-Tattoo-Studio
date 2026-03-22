@@ -117,3 +117,23 @@
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
+
+/* Responsive portafolio */
+@media (max-width: 768px) {
+    .portafolio-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .trabajo-card {
+        margin: 0 10px;
+    }
+    .detalle-trabajo {
+        padding: 10px;
+    }
+    .detalle-header h1 {
+        font-size: 1.5rem;
+    }
+    .galeria-imagenes img {
+        max-width: 100%;
+    }
+}
