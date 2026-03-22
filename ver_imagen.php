@@ -2,6 +2,16 @@
 require_once __DIR__ . '/config.php';
 session_start();
 
+// Al inicio, después de session_start()
+$file = $_GET['file'] ?? '';
+// Si es un banner, permitir acceso público
+if (strpos($file, 'banners/') === 0) {
+    // no verificar sesión
+} elseif (!isset($_SESSION['usuario_id'])) {
+    header('HTTP/1.0 403 Forbidden');
+    exit;
+}
+
 // Obtener el nombre del archivo
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
