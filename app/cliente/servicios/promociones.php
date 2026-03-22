@@ -21,17 +21,6 @@ include ROOT_PATH . '/includes/header.php';
     <h1 class="page-title">Promociones</h1>
 
     <div class="servicio-content">
-        <!-- Imagen a la izquierda -->
-        <div class="servicio-imagen">
-            <?php
-            $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
-            $stmt->execute();
-            $img = $stmt->get_result()->fetch_assoc()['imagen'];
-            if ($img): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones" class="servicio-imagen">
-            <?php endif; ?>
-        </div>
-
         <!-- Tablas a la derecha -->
         <div class="servicio-info">
             <!-- De Temporada -->
@@ -78,6 +67,18 @@ include ROOT_PATH . '/includes/header.php';
             </div>
         </div>
     </div>
+
+    <!-- Imagen a la izquierda -->
+    <div class="servicio-imagen">
+        <?php
+        $stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
+        $stmt->execute();
+        $img = $stmt->get_result()->fetch_assoc()['imagen'];
+        if ($img): ?>
+            <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones" class="servicio-imagen">
+        <?php endif; ?>
+    </div>
+
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>

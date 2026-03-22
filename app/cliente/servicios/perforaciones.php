@@ -63,7 +63,7 @@ include ROOT_PATH . '/includes/header.php';
             <?php if (!empty($servicio['imagen'])): ?>
                 <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Perforaciones" class="servicio-imagen">
             <?php else: ?>
-                <img src="<?= BASE_URL ?>/img/default-perforacion.jpg" alt="Perforaciones">
+                <p>No hay imagen disponible.</p>
             <?php endif; ?>
         </div>
     </div>

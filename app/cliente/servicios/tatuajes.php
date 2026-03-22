@@ -29,22 +29,10 @@ $dificultades = $conn->query("SELECT nivel, nombre, descripcion FROM dificultade
 include ROOT_PATH . '/includes/header.php';
 ?>
 
-<!-- Estilos específicos para esta página (si no están en servicios.css) -->
-<link rel="stylesheet" href="<?= BASE_URL ?>/css/servicios.css">
-
 <div class="servicio-container">
     <h1 class="page-title">Tatuajes</h1>
 
     <div class="servicio-content">
-        <!-- Columna izquierda: imagen -->
-        <div class="servicio-imagen">
-            <?php if ($imagen): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Tatuajes" class="servicio-imagen">
-            <?php else: ?>
-                <p>No hay imagen disponible.</p>
-            <?php endif; ?>
-        </div>
-
         <!-- Columna derecha: tablas de información -->
         <div class="servicio-info">
             <!-- MEDIDAS -->
@@ -91,6 +79,16 @@ include ROOT_PATH . '/includes/header.php';
             </div>
         </div>
     </div>
+    
+    <!-- Columna izquierda: imagen -->
+    <div class="servicio-imagen">
+        <?php if (!empty($servicio['imagen'])): ?>
+            <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Tatuajes" class="servicio-imagen">
+        <?php else: ?>
+            <p>No hay imagen disponible.</p>
+        <?php endif; ?>
+    </div>
+
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>

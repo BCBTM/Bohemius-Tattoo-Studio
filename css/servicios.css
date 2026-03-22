@@ -368,11 +368,32 @@
     }
 }
 
-div.servicio-imagen img {
-    width: 300px;
-    height: auto;
-    border-radius: 8px;
+/* Unifica tamaño de imágenes de servicios */
+.servicio-imagen {
+    width: 300px;          /* Ancho fijo */
+    height: 400px;         /* Alto igual al ancho → cuadrado */
+    object-fit: cover;     /* Recorta la imagen para llenar el cuadrado sin deformarla */
     display: block;
     margin: 0 auto;
-    object-fit: cover; /* o contain según prefieras */
+    border-radius: 8px;    /* Si quieres esquinas redondeadas, mantenlo */
+}
+
+/* Hacer que la imagen esté siempre a la derecha en todas las páginas de servicios */
+.servicio-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Información (medidas, zonas, etc.) a la izquierda */
+.servicio-info {
+    order: 1;
+    flex: 2;
+}
+
+/* Imagen a la derecha */
+.servicio-imagen {
+    order: 2;
+    flex: 0 0 auto;  /* Para que no se estire */
 }
