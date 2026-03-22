@@ -24,7 +24,7 @@ if (!defined('ROOT_PATH')) {
     <!-- FontAwesome (iconos) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
-<body>
+<body class="<?= isset($body_class) ? $body_class : '' ?>">
 <div class="top-header">
         <img src="<?= BASE_URL ?>/img/logo.png" alt="Bohemius Tattoo Studio" class="logo-header" style="max-height: 50px; width: auto;">
     </a>
