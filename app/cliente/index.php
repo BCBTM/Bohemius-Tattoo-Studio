@@ -16,6 +16,9 @@ $mision = $info['mision'] ?? '';
 $vision = $info['vision'] ?? '';
 $banner = $info['banner_principal'] ?? '';
 
+// Clase para el body (para estilos específicos de la página de inicio)
+$body_class = 'home';
+
 include ROOT_PATH . '/includes/header.php';
 ?>
 
