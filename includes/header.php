@@ -26,8 +26,7 @@ if (!defined('ROOT_PATH')) {
 </head>
 <body>
 <div class="top-header">
-    <a href="<?= BASE_URL ?>/index.php">
-        <img src="<?= BASE_URL ?>/img/logo.png" alt="Bohemius Tattoo Studio" class="logo-header">
+        <img src="<?= BASE_URL ?>/img/logo.png" alt="Bohemius Tattoo Studio" class="logo-header" style="max-height: 50px; width: auto;">
     </a>
 </div>
     <!-- Navbar principal (se incluye aquí) -->
