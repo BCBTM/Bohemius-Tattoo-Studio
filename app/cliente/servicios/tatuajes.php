@@ -39,7 +39,7 @@ include ROOT_PATH . '/includes/header.php';
         <!-- Columna izquierda: imagen -->
         <div class="servicio-imagen">
             <?php if ($imagen): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Tatuajes" class="imagen-servicio">
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Tatuajes" class="servicio-imagen">
             <?php else: ?>
                 <p>No hay imagen disponible.</p>
             <?php endif; ?>
