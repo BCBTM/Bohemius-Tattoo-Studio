@@ -26,7 +26,6 @@ include ROOT_PATH . '/includes/header.php';
 <div class="hero-section" style="background-image: url('<?= BASE_URL ?>/img/fondo_home.png');">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-        <h1>Bohemius Tattoo Studio</h1>
         <div class="row-mision-vision">
             <div class="col-mv">
                 <h2>Nuestra misión</h2>
