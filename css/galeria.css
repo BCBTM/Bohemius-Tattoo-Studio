@@ -106,16 +106,39 @@
     margin-top: 5px;
 }
 
+/* ===== DETALLE DEL TRABAJO ===== */
+.detalle-trabajo {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Contenedor de la galería de imágenes */
 .galeria-imagenes {
     text-align: center;
     margin: 20px 0;
 }
 
+/* Imagen dentro de la galería: tamaño controlado en escritorio */
 .galeria-imagenes img {
-    max-width: 80%;
+    max-width: 400px;   /* ← Ajusta este valor al tamaño que prefieras */
+    width: 100%;
     height: auto;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.galeria-imagenes img:hover {
+    transform: scale(1.02);
+}
+
+/* Responsive: en móvil puede ocupar más ancho */
+@media (max-width: 768px) {
+    .galeria-imagenes img {
+        max-width: 90%;
+    }
 }
 
 /* Responsive portafolio */
