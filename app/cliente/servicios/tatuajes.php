@@ -33,7 +33,7 @@ include ROOT_PATH . '/includes/header.php';
     <h1 class="page-title">Tatuajes</h1>
 
     <div class="servicio-content">
-        <!-- Columna derecha: tablas de información -->
+        <!-- Columna izquierda: tablas de información -->
         <div class="servicio-info">
             <!-- MEDIDAS -->
             <div class="info-block">
@@ -78,17 +78,16 @@ include ROOT_PATH . '/includes/header.php';
                 <?php endwhile; ?>
             </div>
         </div>
-    </div>
-    
-    <!-- Columna izquierda: imagen -->
-    <div class="servicio-imagen">
-        <?php if (!empty($servicio['imagen'])): ?>
-            <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($servicio['imagen']) ?>" alt="Tatuajes" class="servicio-imagen">
-        <?php else: ?>
-            <p>No hay imagen disponible.</p>
-        <?php endif; ?>
-    </div>
 
+        <!-- Columna derecha: imagen -->
+        <div class="servicio-imagen">
+            <?php if ($imagen): ?>
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Tatuajes" class="servicio-imagen">
+            <?php else: ?>
+                <p>No hay imagen disponible.</p>
+            <?php endif; ?>
+        </div>
+    </div>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
