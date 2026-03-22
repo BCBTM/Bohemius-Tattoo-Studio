@@ -28,7 +28,7 @@ include ROOT_PATH . '/includes/header.php';
             $stmt->execute();
             $img = $stmt->get_result()->fetch_assoc()['imagen'];
             if ($img): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones">
+                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($img) ?>" alt="Promociones" class="servicio-imagen">
             <?php endif; ?>
         </div>
 
