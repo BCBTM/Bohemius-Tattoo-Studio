@@ -77,7 +77,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="admin-panel">
     <div class="panel-header">
         <h1>Gestión de Zonas de Perforación</h1>
-        <a href="javascript:history.back()" class="btn-volver">← Volver</a>
+        <a href="<?= BASE_URL ?>/app/admin/servicios/perforaciones.php" class="btn-volver">← Volver</a>
     </div>
 
     <?php if (isset($_GET['mensaje'])): ?>
