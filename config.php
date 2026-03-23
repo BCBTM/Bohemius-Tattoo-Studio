@@ -1,4 +1,6 @@
 <?php
+ini_set('session.cookie_path', '/');
+session_start();
 // config.php
 define('BASE_URL', 'http://localhost/Bohemius-Tatto-Studio');
 
@@ -14,3 +16,4 @@ if ($_SERVER['SERVER_NAME'] == 'localhost' || $_SERVER['SERVER_ADDR'] == '127.0.
 
 define('UPLOAD_URL', BASE_URL . '/ver_imagen.php?file=');
 ?>
+
