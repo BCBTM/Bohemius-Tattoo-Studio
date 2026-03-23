@@ -7,29 +7,28 @@ if (empty($file)) {
     die("Archivo no especificado");
 }
 
-// Validar formato
+// Validar que la ruta sea segura
 if (!preg_match('#^perfiles/[a-zA-Z0-9_\.-]+$#', $file)) {
-    die("Formato de archivo no válido: " . htmlspecialchars($file));
+    die("Ruta no permitida");
 }
 
 $ruta_completa = UPLOAD_PATH . $file;
 
-// Mostrar información de depuración
-echo "Ruta solicitada: " . htmlspecialchars($file) . "<br>";
-echo "Ruta completa esperada: " . htmlspecialchars($ruta_completa) . "<br>";
-
 if (!file_exists($ruta_completa)) {
-    die("ERROR: El archivo no existe en la ruta esperada.");
+    die("Archivo no encontrado: " . $ruta_completa);
 }
 
-echo "Archivo encontrado. Sirviendo imagen...<br>";
-// Si existe, servimos la imagen
+// Determinar tipo MIME
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $ruta_completa);
 finfo_close($finfo);
 
-header('Content-Type: ' . $mime);
-header('Content-Length: ' . filesize($ruta_completa));
+// Enviar cabeceras
+header("Content-Type: $mime");
+header("Content-Length: " . filesize($ruta_completa));
+header("Content-Disposition: inline; filename=\"" . basename($file) . "\"");
+
+// Leer y enviar el archivo
 readfile($ruta_completa);
 exit;
 ?>
