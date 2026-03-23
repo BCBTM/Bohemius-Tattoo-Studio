@@ -28,7 +28,7 @@ include ROOT_PATH . '/includes/header.php';
             <!-- Foto de perfil (si no tiene, usar predeterminada) -->
             <div class="residente-foto">
                 <?php if (!empty($r['foto_perfil'])): ?>
-                    <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($r['foto_perfil']) ?>" alt="<?= htmlspecialchars($r['nombre']) ?>" style="width: 150px; height: 150px; display: block;">
+                    <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($r['foto_perfil']) ?>" alt="<?= htmlspecialchars($r['nombre']) ?>">
                 <?php else: ?>
                     <img src="<?= BASE_URL ?>/img/default-avatar.png" alt="Avatar">
                 <?php endif; ?>
