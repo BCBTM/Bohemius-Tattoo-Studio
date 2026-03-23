@@ -1,8 +1,7 @@
 <?php
 // Usar ruta del sistema, no URL
+require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/conexion.php';
-session_start();
-
 // Si ya está logueado, redirigir según rol
 if (isset($_SESSION['usuario_id'])) {
     switch ($_SESSION['rol_id']) {
