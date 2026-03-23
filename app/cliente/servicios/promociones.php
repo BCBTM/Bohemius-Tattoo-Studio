@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/../../../config.php';
-session_start();
 require_once ROOT_PATH . '/backend/conexion.php';
 
 // Obtener imagen del servicio promociones (id=3)
