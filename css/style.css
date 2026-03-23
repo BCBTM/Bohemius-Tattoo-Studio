@@ -343,3 +343,16 @@ footer {
     color: #000;
     border-color: #fff;
 }
+
+.btn-cancelar {
+    background-color: #d4af37;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.2s;
+    align-self: flex-start;
+}

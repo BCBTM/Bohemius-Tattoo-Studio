@@ -145,7 +145,7 @@ include ROOT_PATH . '/includes/header.php';
                 <p>¿Cambiaste de opinión o el precio no te conviene? Puedes cancelar la cita.</p>
                 <form action="<?= BASE_URL ?>/backend/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Cancelar esta cita? El anticipo no ha sido pagado, no se te cobrará nada.')">
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                    <button type="submit" class="btn-cancelar">Cancelar cita</button>
+                    <button type="submit" class="btn">Cancelar cita</button>
                 </form>
             </div>
 
