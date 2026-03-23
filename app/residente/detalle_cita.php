@@ -172,7 +172,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php endif; ?>
     </div>
 
-    <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
+    <p><a href="<?= BASE_URL ?>/app/residente/citas.php" class="btn-volver">← Volver</a></p>
 </div>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
