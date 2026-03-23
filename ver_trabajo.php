@@ -1,39 +1,27 @@
 <?php
 require_once __DIR__ . '/config.php';
-session_start();
-
-// No requerimos sesión, es público
-$file = $_GET['file'] ?? '';
-if (empty($file)) {
-    header('HTTP/1.0 400 Bad Request');
-    exit;
-}
 
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
-    header('HTTP/1.0 400 Bad Request');
+    http_response_code(400);
     exit;
 }
 
-// Seguridad: permitir solo archivos dentro de la carpeta trabajos/
-if (strpos($file, '..') !== false || !preg_match('#^trabajos/[a-zA-Z0-9_\.-]+$#', $file)) {
-    header('HTTP/1.0 403 Forbidden');
+// Permitir solo rutas dentro de la carpeta "trabajos/"
+if (!preg_match('#^trabajos/[a-zA-Z0-9_\.-]+$#', $file)) {
+    http_response_code(403);
     exit;
 }
 
-$ruta_completa = UPLOAD_PATH . $file; // UPLOAD_PATH = .../private/uploads/
+$ruta = UPLOAD_PATH . $file;
 
-if (!file_exists($ruta_completa)) {
-    header('HTTP/1.0 404 Not Found');
+if (!file_exists($ruta)) {
+    http_response_code(404);
     exit;
 }
 
-$finfo = finfo_open(FILEINFO_MIME_TYPE);
-$mime = finfo_file($finfo, $ruta_completa);
-finfo_close($finfo);
-
-header('Content-Type: ' . $mime);
-header('Content-Length: ' . filesize($ruta_completa));
-readfile($ruta_completa);
+ob_clean();
+header('Content-Type: ' . mime_content_type($ruta));
+header('Content-Length: ' . filesize($ruta));
+readfile($ruta);
 exit;
-?>
