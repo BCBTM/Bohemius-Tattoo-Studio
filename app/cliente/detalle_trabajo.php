@@ -1,7 +1,6 @@
 <?php
 // /app/cliente/detalle_trabajo.php
 require_once __DIR__ . '/../../config.php';
-session_start();
 
 require_once ROOT_PATH . '/backend/conexion.php';
 
