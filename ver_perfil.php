@@ -3,27 +3,29 @@ require_once __DIR__ . '/config.php';
 
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
-    header('HTTP/1.0 400 Bad Request');
+    http_response_code(400);
     exit;
 }
 
 if (!preg_match('#^perfiles/[a-zA-Z0-9_\.-]+$#', $file)) {
-    header('HTTP/1.0 403 Forbidden');
+    http_response_code(403);
     exit;
 }
 
-$ruta_completa = UPLOAD_PATH . $file;
+$ruta = UPLOAD_PATH . $file;
 
-if (!file_exists($ruta_completa)) {
-    header('HTTP/1.0 404 Not Found');
+if (!file_exists($ruta)) {
+    http_response_code(404);
     exit;
 }
 
-$finfo = finfo_open(FILEINFO_MIME_TYPE);
-$mime = finfo_file($finfo, $ruta_completa);
-finfo_close($finfo);
+// Limpiar cualquier salida previa
+ob_clean();
 
-header('Content-Type: ' . $mime);
-header('Content-Length: ' . filesize($ruta_completa));
-readfile($ruta_completa);
+// Cabeceras correctas
+header('Content-Type: ' . mime_content_type($ruta));
+header('Content-Length: ' . filesize($ruta));
+
+// Enviar el archivo
+readfile($ruta);
 exit;
