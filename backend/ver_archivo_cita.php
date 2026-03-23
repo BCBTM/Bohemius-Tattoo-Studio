@@ -25,4 +25,3 @@ header('Content-Type: ' . mime_content_type($ruta));
 header('Content-Length: ' . filesize($ruta));
 readfile($ruta);
 exit;
-?>
