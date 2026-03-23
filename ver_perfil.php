@@ -1,34 +1,29 @@
 <?php
-// /ver_perfil.php
 require_once __DIR__ . '/config.php';
 
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
-    die("Archivo no especificado");
+    header('HTTP/1.0 400 Bad Request');
+    exit;
 }
 
-// Validar que la ruta sea segura
 if (!preg_match('#^perfiles/[a-zA-Z0-9_\.-]+$#', $file)) {
-    die("Ruta no permitida");
+    header('HTTP/1.0 403 Forbidden');
+    exit;
 }
 
 $ruta_completa = UPLOAD_PATH . $file;
 
 if (!file_exists($ruta_completa)) {
-    die("Archivo no encontrado: " . $ruta_completa);
+    header('HTTP/1.0 404 Not Found');
+    exit;
 }
 
-// Determinar tipo MIME
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $ruta_completa);
 finfo_close($finfo);
 
-// Enviar cabeceras
-header("Content-Type: $mime");
-header("Content-Length: " . filesize($ruta_completa));
-header("Content-Disposition: inline; filename=\"" . basename($file) . "\"");
-
-// Leer y enviar el archivo
+header('Content-Type: ' . $mime);
+header('Content-Length: ' . filesize($ruta_completa));
 readfile($ruta_completa);
 exit;
-?>
