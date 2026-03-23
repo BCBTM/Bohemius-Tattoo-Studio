@@ -4,6 +4,8 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+error_log("Navbar - Usuario ID: " . ($_SESSION['usuario_id'] ?? 'null'));
+
 if (!defined('BASE_URL')) {
     require_once __DIR__ . '/../config.php';
 }
