@@ -2,26 +2,28 @@
 // /ver_perfil.php
 require_once __DIR__ . '/config.php';
 
-// No requerimos sesión, es público
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
-    header('HTTP/1.0 400 Bad Request');
-    exit;
+    die("Archivo no especificado");
 }
 
-// Seguridad: evitar path traversal y solo permitir archivos dentro de perfiles/
-if (strpos($file, '..') !== false || !preg_match('#^perfiles/[a-zA-Z0-9_\.-]+$#', $file)) {
-    header('HTTP/1.0 403 Forbidden');
-    exit;
+// Validar formato
+if (!preg_match('#^perfiles/[a-zA-Z0-9_\.-]+$#', $file)) {
+    die("Formato de archivo no válido: " . htmlspecialchars($file));
 }
 
-$ruta_completa = UPLOAD_PATH . $file; // UPLOAD_PATH debe terminar en 'private/uploads/'
+$ruta_completa = UPLOAD_PATH . $file;
+
+// Mostrar información de depuración
+echo "Ruta solicitada: " . htmlspecialchars($file) . "<br>";
+echo "Ruta completa esperada: " . htmlspecialchars($ruta_completa) . "<br>";
 
 if (!file_exists($ruta_completa)) {
-    header('HTTP/1.0 404 Not Found');
-    exit;
+    die("ERROR: El archivo no existe en la ruta esperada.");
 }
 
+echo "Archivo encontrado. Sirviendo imagen...<br>";
+// Si existe, servimos la imagen
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $ruta_completa);
 finfo_close($finfo);
