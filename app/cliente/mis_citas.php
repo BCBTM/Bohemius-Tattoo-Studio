@@ -33,13 +33,13 @@ include ROOT_PATH . '/includes/header.php';
 <div class="mis-citas">
     <h1>Mis citas</h1>
     <?php if (isset($_GET['mensaje']) && $_GET['mensaje'] == 'ok'): ?>
-        <div class="alert alert-success">✅ Cita solicitada correctamente. Espera la confirmación del residente.</div>
+        <div class="alert alert-success">Cita solicitada correctamente. Espera la confirmación del residente.</div>
     <?php elseif (isset($_GET['mensaje']) && $_GET['mensaje'] == 'comprobante_subido'): ?>
-        <div class="alert alert-success">✅ Comprobante subido correctamente. Espera la confirmación del residente.</div>
+        <div class="alert alert-success">Comprobante subido correctamente. Espera la confirmación del residente.</div>
     <?php elseif (isset($_GET['mensaje']) && $_GET['mensaje'] == 'ya_subido'): ?>
-        <div class="alert alert-warning">⚠️ Ya habías subido un comprobante para esta cita.</div>
+        <div class="alert alert-warning">Ya habías subido un comprobante para esta cita.</div>
     <?php elseif (isset($_GET['error'])): ?>
-        <div class="alert alert-danger">❌ <?= htmlspecialchars($_GET['error']) ?></div>
+        <div class="alert alert-danger">Error. <?= htmlspecialchars($_GET['error']) ?></div>
     <?php endif; ?>
 
     <?php if ($citas->num_rows == 0): ?>
