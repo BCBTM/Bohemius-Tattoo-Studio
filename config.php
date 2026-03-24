@@ -19,9 +19,9 @@ define('UPLOAD_URL', BASE_URL . '/ver_imagen.php?file=');
 // Configuración de email (Gmail)
 define('SMTP_HOST', 'smtp.gmail.com');
 define('SMTP_PORT', 587);
-define('SMTP_USER', 'modoincognitojajajj@gmail.com');       // El correo de Bohemius
-define('SMTP_PASS', 'ayudaquierodormir'); // Si tienes 2FA, usa contraseña de aplicación
-define('SMTP_FROM', 'modoincognitojajajj@gmail.com');
+define('SMTP_USER', 'zelleyn@gmail.com');       // El correo de Bohemius
+define('SMTP_PASS', 'pshc ruao htfm rrme'); // Si tienes 2FA, usa contraseña de aplicación
+define('SMTP_FROM', 'zelleyn@gmail.com');
 define('SMTP_FROM_NAME', 'Bohemius Tattoo Studio');
 ?>
 
