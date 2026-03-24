@@ -115,7 +115,7 @@ if ($accion == 'aceptar') {
     }
 
     // Notificación in-app al cliente
-    $notif_msg = "¡Tu cita #$cita_id ha sido confirmada! Esperamos verte pronto.";
+    $notif_msg = "¡Tu cita ha sido confirmada! Esperamos verte pronto.";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
@@ -137,7 +137,7 @@ if ($accion == 'aceptar') {
     $mensaje = "Cita marcada como completada.";
 
     // Notificación in-app al cliente
-    $notif_msg = "Tu cita #$cita_id ha sido completada. ¡Gracias por confiar en nosotros!";
+    $notif_msg = "Tu cita ha sido completada. ¡Gracias por confiar en nosotros!";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
