@@ -671,3 +671,9 @@
     border-radius: 4px;
     cursor: pointer;
 }
+
+p {
+    margin: 0 0 1em 0;   /* quita los márgenes predeterminados y añade el tuyo */
+    margin-bottom: 15px; 
+    line-height: 1.5;
+}
