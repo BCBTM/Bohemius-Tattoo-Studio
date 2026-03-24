@@ -133,10 +133,8 @@ include ROOT_PATH . '/includes/header.php';
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                         <div class="form-group">
                             <label>Selecciona el comprobante (imagen o PDF):</label>
-                            <div class="custom-file">
-                                <input type="file" name="comprobante" id="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
-                                <label for="comprobante" class="btn btn-file">Seleccionar archivo</label>
-                                <span class="file-name" id="file-name">Ningún archivo seleccionado</span>
+                            <div class="form-group">
+                                <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
                             </div>
                         </div>
                     <button type="submit" class="btn">Subir comprobante</button>
