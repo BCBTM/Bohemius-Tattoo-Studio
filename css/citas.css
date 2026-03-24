@@ -124,3 +124,27 @@
         width: 100%;
     }
 }
+
+.horas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 10px;
+    margin-top: 5px;
+}
+.hora-boton {
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+.hora-boton:hover {
+    background: #e0e0e0;
+}
+.hora-boton.seleccionada {
+    background: #d4af37;
+    color: #000;
+    border-color: #b8960c;
+}
