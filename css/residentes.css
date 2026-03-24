@@ -244,3 +244,7 @@
         font-size: 1.6rem;
     }
 }
+
+.btn-agregar {
+    margin-bottom: 30px;   /* Ajusta el valor que quieras */
+}
