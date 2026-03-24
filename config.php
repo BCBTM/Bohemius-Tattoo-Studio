@@ -1,4 +1,6 @@
 <?php
+ini_set('display_errors', 0);
+error_reporting(E_ALL & ~E_NOTICE & ~E_DEPRECATED & ~E_STRICT);
 ini_set('session.cookie_path', '/');
 session_start();
 // config.php
@@ -24,4 +26,5 @@ define('SMTP_PASS', 'akjm dzsa gnwu vimy'); // Si tienes 2FA, usa contraseña de
 define('SMTP_FROM', 'bohemiustattoostudio@gmail.com');
 define('SMTP_FROM_NAME', 'Bohemius Tattoo Studio');
 ?>
+
 
