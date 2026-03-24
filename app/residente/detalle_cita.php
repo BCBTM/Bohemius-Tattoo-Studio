@@ -24,7 +24,8 @@ $stmt->close();
 // Obtener datos de la cita
 $sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono,
                s.nombre as servicio_nombre, m.nombre as medida, z.nombre as zona, d.nombre as dificultad,
-               zp.nombre as zona_perforacion, mp.nombre as material
+               zp.nombre as zona_perforacion, mp.nombre as material,
+               t.titulo as diseno_titulo
         FROM citas c
         INNER JOIN usuarios u ON c.cliente_id = u.id
         LEFT JOIN servicios s ON c.servicio_id = s.id
@@ -33,6 +34,7 @@ $sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono,
         LEFT JOIN dificultades_tatuaje d ON c.dificultad_tatuaje_id = d.id
         LEFT JOIN zonas_perforacion zp ON c.zona_perforacion_id = zp.id
         LEFT JOIN materiales_perforacion mp ON c.material_perforacion_id = mp.id
+        LEFT JOIN trabajos t ON c.disenio_disponible_id = t.id
         WHERE c.id = ? AND c.residente_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("ii", $cita_id, $residente_id);
@@ -86,9 +88,22 @@ include ROOT_PATH . '/includes/header.php';
             }
             ?>
         <?php endif; ?>
+        <?php if (!empty($cita['diseno_titulo'])): ?>
+            <p><strong>Diseño solicitado:</strong> <?= htmlspecialchars($cita['diseno_titulo']) ?></p>
+        <?php endif; ?>
+        
         <p><strong>Fecha deseada:</strong> <?= date('d/m/Y', strtotime($cita['fecha_deseada'])) ?></p>
         <p><strong>Hora deseada:</strong> <?= $cita['hora_deseada'] ? substr($cita['hora_deseada'], 0, 5) : 'No especificada' ?></p>
-        <p><strong>Descripción:</strong> <?= nl2br(htmlspecialchars($cita['descripcion'] ?? '')) ?></p>
+        <p><strong>Descripción:</strong> 
+            <?php 
+                $desc = trim($cita['descripcion'] ?? '');
+                if (empty($desc)) {
+                    echo "<em>Sin descripción</em>";
+                } else {
+                    echo nl2br(htmlspecialchars($desc));
+                }
+            ?>
+        </p>
     </div>
 
     <?php if ($archivos->num_rows > 0): ?>
