@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt_res->close();
             if ($res_user) {
                 $usuario_residente = $res_user['usuario_id'];
-                $mensaje_notif = "Tienes una nueva solicitud de cita #$cita_id. Revísala para aceptar o rechazar.";
+                $mensaje_notif = "Tienes una nueva solicitud de cita. Revísala para aceptar o rechazar.";
                 $enlace = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
                 $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
                 $stmt_notif->bind_param("iss", $usuario_residente, $mensaje_notif, $enlace);
