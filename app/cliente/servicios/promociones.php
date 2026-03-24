@@ -1,79 +1,125 @@
 <?php
-require_once __DIR__ . '/../../../config.php';
-require_once ROOT_PATH . '/backend/conexion.php';
+// /app/cliente/cita_promocion.php
 
-// Obtener imagen del servicio promociones (id=3)
-$stmt = $conn->prepare("SELECT imagen FROM servicios WHERE id = 3");
-$stmt->execute();
-$result = $stmt->get_result();
-$servicio = $result->fetch_assoc();
-$stmt->close();
-$imagen = $servicio['imagen'] ?? null;
+$promociones = $conn->query("SELECT id, nombre, descripcion_corta, precio FROM promociones WHERE activo = 1 ORDER BY tipo, nombre");
+$residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialidad 
+                            FROM usuarios u 
+                            INNER JOIN residentes r ON u.id = r.usuario_id 
+                            WHERE u.rol_id = 2 AND u.activo = 1
+                            ORDER BY u.nombre");
 
-// Obtener promociones
-$temporada = $conn->query("SELECT * FROM promociones WHERE tipo = 'temporada' AND activo = 1 ORDER BY fecha_inicio DESC");
-$especiales = $conn->query("SELECT * FROM promociones WHERE tipo = 'especial' AND activo = 1");
-
-include ROOT_PATH . '/includes/header.php';
+// Valores desde GET
+$selected_promocion = isset($_GET['promocion_id']) ? intval($_GET['promocion_id']) : 0;
+$selected_residente = isset($_GET['residente_id']) ? intval($_GET['residente_id']) : 0;
+$fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
+$hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
+$descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
 ?>
 
-<div class="servicio-container">
-    <h1 class="page-title">Promociones</h1>
+<div class="formulario-cita">
+    <h2>Solicitar cita con Promoción</h2>
+    <form method="POST" action="<?= BASE_URL ?>/backend/procesar_cita.php">
+        <input type="hidden" name="servicio" value="promocion">
 
-    <div class="servicio-content">
-        <!-- Información a la izquierda -->
-        <div class="servicio-info">
-            <!-- De Temporada -->
-            <div class="info-card">
-                <h2>De Temporada</h2>
-                <?php if ($temporada->num_rows > 0): ?>
-                    <?php while ($p = $temporada->fetch_assoc()): ?>
-                        <div class="promo-item">
-                            <h3><?= htmlspecialchars($p['nombre']) ?></h3>
-                            <?php if (!empty($p['fecha_inicio']) && !empty($p['fecha_fin'])): ?>
-                                <p class="promo-fecha"><?= date('d/m', strtotime($p['fecha_inicio'])) ?> – <?= date('d/m', strtotime($p['fecha_fin'])) ?></p>
-                            <?php endif; ?>
-                            <?php if (!empty($p['descripcion_corta'])): ?>
-                                <p class="promo-desc"><?= nl2br(htmlspecialchars($p['descripcion_corta'])) ?></p>
-                            <?php endif; ?>
-                            <div class="promo-condiciones">
-                                <?= nl2br(htmlspecialchars($p['condiciones'] ?? '')) ?>
-                            </div>
-                        </div>
-                    <?php endwhile; ?>
-                <?php else: ?>
-                    <p>No hay promociones de temporada activas.</p>
-                <?php endif; ?>
-            </div>
-
-            <!-- Especiales -->
-            <div class="info-card">
-                <h2>Especiales</h2>
-                <?php if ($especiales->num_rows > 0): ?>
-                    <?php while ($p = $especiales->fetch_assoc()): ?>
-                        <div class="promo-item">
-                            <h3><?= htmlspecialchars($p['nombre']) ?></h3>
-                            <?php if (!empty($p['descripcion_corta'])): ?>
-                                <p class="promo-desc"><?= nl2br(htmlspecialchars($p['descripcion_corta'])) ?></p>
-                            <?php endif; ?>
-                            <div class="promo-condiciones">
-                                <?= nl2br(htmlspecialchars($p['condiciones'] ?? '')) ?>
-                            </div>
-                        </div>
-                    <?php endwhile; ?>
-                <?php else: ?>
-                    <p>No hay promociones especiales activas.</p>
-                <?php endif; ?>
-            </div>
+        <!-- Promoción -->
+        <div class="form-group">
+            <label>Promoción:</label>
+            <select name="promocion_id" required>
+                <option value="">-- Selecciona una promoción --</option>
+                <?php while ($p = $promociones->fetch_assoc()): ?>
+                    <option value="<?= $p['id'] ?>" <?= ($selected_promocion == $p['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($p['nombre']) ?> - $<?= $p['precio'] ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
         </div>
 
-        <!-- Imagen a la derecha (dentro del mismo flex) -->
-        <div class="servicio-imagen">
-            <?php if ($imagen): ?>
-                <img src="<?= BASE_URL ?>/ver_servicio.php?file=<?= urlencode($imagen) ?>" alt="Promociones" class="servicio-imagen">
-            <?php endif; ?>
+        <!-- Residente (opcional) -->
+        <div class="form-group">
+            <label>Residente (opcional):</label>
+            <select name="residente_id" id="residente_id">
+                <option value="">-- Cualquier residente disponible --</option>
+                <?php while ($r = $residentes->fetch_assoc()): ?>
+                    <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($r['nombre']) ?> (<?= $r['especialidad'] ?>)
+                    </option>
+                <?php endwhile; ?>
+            </select>
         </div>
-    </div>
+
+        <!-- Fecha deseada -->
+        <div class="form-group">
+            <label>Fecha deseada:</label>
+            <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
+        </div>
+
+        <!-- Hora deseada (selector personalizado) -->
+        <div class="form-group">
+            <label>Hora deseada:</label>
+            <div id="horas-container" class="horas-grid"></div>
+            <input type="hidden" name="hora_deseada" id="hora_deseada" required>
+            <div id="horas-loading" style="display:none;">Cargando horarios...</div>
+        </div>
+
+        <!-- Descripción -->
+        <div class="form-group">
+            <label>Comentarios adicionales:</label>
+            <textarea name="descripcion" rows="4"><?= htmlspecialchars($descripcion_value) ?></textarea>
+        </div>
+
+        <button type="submit" class="btn">Solicitar cita</button>
+    </form>
 </div>
 
-<?php include ROOT_PATH . '/includes/footer.php'; ?>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const residenteSelect = document.getElementById('residente_id');
+    const fechaInput = document.getElementById('fecha_deseada');
+    const horasContainer = document.getElementById('horas-container');
+    const horaHidden = document.getElementById('hora_deseada');
+    const loading = document.getElementById('horas-loading');
+
+    function cargarHoras() {
+        const residenteId = residenteSelect ? residenteSelect.value : null;
+        const fecha = fechaInput.value;
+
+        if (!residenteId || !fecha) {
+            horasContainer.innerHTML = '<p>Selecciona residente y fecha para ver horarios.</p>';
+            return;
+        }
+
+        loading.style.display = 'block';
+        fetch(`<?= BASE_URL ?>/backend/obtener_horas_disponibles.php?residente_id=${residenteId}&fecha=${fecha}`)
+            .then(response => response.json())
+            .then(horas => {
+                loading.style.display = 'none';
+                if (horas.length === 0) {
+                    horasContainer.innerHTML = '<p>No hay horarios disponibles para esta fecha.</p>';
+                    return;
+                }
+                horasContainer.innerHTML = '';
+                horas.forEach(hora => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'hora-boton';
+                    btn.textContent = hora;
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.hora-boton').forEach(b => b.classList.remove('seleccionada'));
+                        btn.classList.add('seleccionada');
+                        horaHidden.value = hora;
+                    });
+                    horasContainer.appendChild(btn);
+                });
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                horasContainer.innerHTML = '<p>Error al cargar horarios.</p>';
+                console.error(error);
+            });
+    }
+
+    if (residenteSelect) residenteSelect.addEventListener('change', cargarHoras);
+    fechaInput.addEventListener('change', cargarHoras);
+    cargarHoras();
+});
+</script>
