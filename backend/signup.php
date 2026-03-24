@@ -99,5 +99,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </div>
     </div>
+
+    <script>
+    const togglePassword = document.getElementById('togglePassword');
+    const password = document.getElementById('password');
+    const toggleConfirm = document.getElementById('toggleConfirm');
+    const confirm = document.getElementById('confirmar_password');
+
+    togglePassword.addEventListener('click', function() {
+        const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+        password.setAttribute('type', type);
+        this.classList.toggle('fa-eye-slash');
+    });
+    toggleConfirm.addEventListener('click', function() {
+        const type = confirm.getAttribute('type') === 'password' ? 'text' : 'password';
+        confirm.setAttribute('type', type);
+        this.classList.toggle('fa-eye-slash');
+    });
+    </script>
+
 </body>
 </html>
