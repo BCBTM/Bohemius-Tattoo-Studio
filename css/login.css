@@ -34,7 +34,11 @@
 }
 
 .login-logo {
-    max-width: 250px;
+    max-width: 300px;   /* o el ancho que quieras */
+    width: 100%;
+    height: auto;       /* mantiene la proporción original */
+    display: block;
+    margin: 0 auto 20px;
 }
 
 .login-header h2 {
@@ -105,7 +109,6 @@
 }
 
 .login-footer {
-    text-align: center;
     margin-top: 25px;
     font-size: 1.1rem;
 }
