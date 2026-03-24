@@ -13,7 +13,7 @@ marker.bindPopup("<b>Bohemius Tatto Studio</b><br>¡Ven a visitarnosS!.").openPo
     map.on('click', function(e) {
         L.popup()
             .setLatLng(e.latlng)
-            .setContent("Aquí está la coordenada donde picaste 🔥: " + e.latlng.toString())
+            .setContent("Este sitio tiene las siguientes coordenadas: " + e.latlng.toString())
             .openOn(map);
     });
 });
