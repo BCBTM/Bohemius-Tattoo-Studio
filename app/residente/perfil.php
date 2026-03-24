@@ -71,10 +71,6 @@ include ROOT_PATH . '/includes/header.php';
             <label>Facebook (URL):</label>
             <input type="url" name="facebook" value="<?= htmlspecialchars($residente['facebook'] ?? '') ?>" placeholder="https://facebook.com/usuario">
         </div>
-        <div class="form-group">
-            <label>Twitter (URL):</label>
-            <input type="url" name="twitter" value="<?= htmlspecialchars($residente['twitter'] ?? '') ?>" placeholder="https://twitter.com/usuario">
-        </div>
         <button type="submit" class="btn">Guardar cambios</button>
         <a href="index.php" class="btn-cancel">Cancelar</a>
     </form>
