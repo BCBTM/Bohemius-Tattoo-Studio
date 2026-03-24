@@ -12,8 +12,8 @@ include ROOT_PATH . '/includes/header.php';
             <h3>Visítanos</h3>
             <p><strong>Bohemius Tatto Studio</strong><br>
             Fraccionamiento Reynosa, Calle 20 de Noviembre #514-C</p>
-            <p><strong>Teléfono:</strong> +52 899 467 4499</p>
-            <p><strong>Horario:</strong> Lunes a Viernes 10:00 - 20:00</p>
+            <p><strong>Teléfono:</strong> +52 1 899 467 4499</p>
+            <p><strong>Horario:</strong> Lunes a Viernes 10:00 am - 10:00 pm</p>
         </div>
         <div class="col-md-8">
             <!-- Aquí va el mapa -->
