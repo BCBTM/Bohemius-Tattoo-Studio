@@ -32,7 +32,7 @@ include ROOT_PATH . '/includes/header.php';
 
 <div class="residente-panel">
     <h1>Agregar nuevo trabajo</h1>
-    <a href="javascript:history.back()" class="btn-volver">← Volver</a>
+    <a href="<?= BASE_URL ?>/app/residente/trabajos.php" class="btn-volver">← Volver</a>
 
     <form id="formTrabajo" method="POST" action="procesar_trabajo.php" enctype="multipart/form-data">
         <input type="hidden" name="accion" value="agregar">
