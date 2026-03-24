@@ -71,6 +71,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             error_log("Error al notificar al residente sobre comprobante: " . $stmt_notif->error);
                         }
                         $stmt_notif->close();
+                        // Obtener email del residente
+                        $stmt_res = $conn->prepare("SELECT u.email FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
+                        $stmt_res->bind_param("i", $residente_id);
+                        $stmt_res->execute();
+                        $res = $stmt_res->get_result()->fetch_assoc();
+                        $email_residente = $res['email'];
+                        $stmt_res->close();
+
+                        $asunto = "Nuevo comprobante de pago subido";
+                        $cuerpo = "<p>Un cliente ha subido el comprobante para la cita #$cita_id.</p>
+                                <a href='" . BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id'>Ver comprobante</a>";
+                        send_email($email_residente, $asunto, $cuerpo);
                     }
                     header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=comprobante_subido");
                     exit;
