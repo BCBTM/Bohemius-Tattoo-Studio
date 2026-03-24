@@ -23,6 +23,13 @@
     padding: 25px 20px;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     border: 1px solid #f0f0f0;
+    gap: 30px;;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;   /* ← aquí pones el espacio que quieras */
 }
 
 .card:hover {
