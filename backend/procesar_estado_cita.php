@@ -34,6 +34,15 @@ $cliente_id = $cita['cliente_id'];
 $disenio_id = $cita['disenio_disponible_id'];
 $stmt->close();
 
+// Después de tener $cliente_id, consulta su email y nombre
+$stmt_cli = $conn->prepare("SELECT email, nombre FROM usuarios WHERE id = ?");
+$stmt_cli->bind_param("i", $cliente_id);
+$stmt_cli->execute();
+$cli = $stmt_cli->get_result()->fetch_assoc();
+$email_cliente = $cli['email'];
+$nombre_cliente = $cli['nombre'];
+$stmt_cli->close();
+
 $mensaje = '';
 
 // Ejecutar acción
@@ -50,6 +59,15 @@ if ($accion == 'aceptar') {
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
     $stmt_notif->execute();
     $stmt_notif->close();
+    require_once __DIR__ . '/email_helper.php';
+    $asunto = "Tu cita en Bohemius ha sido aceptada";
+    $cuerpo = "<h2>Hola {$nombre_cliente}</h2>
+            <p>Tu cita del día {$cita['fecha_deseada']} a las {$cita['hora_deseada']} ha sido aceptada por el residente.</p>
+            <p><strong>Precio estimado total:</strong> $" . number_format($precio, 2) . "</p>
+            <p><strong>Anticipo requerido (50%):</strong> $" . number_format($precio * 0.5, 2) . "</p>
+            <p>Realiza el anticipo y sube el comprobante desde tu panel de citas.</p>
+            <a href='" . BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id'>Ver detalles</a>";
+    send_email($email_cliente, $asunto, $cuerpo);
 
 } elseif ($accion == 'rechazar') {
     $stmt = $conn->prepare("UPDATE citas SET estado = 'rechazada' WHERE id = ?");
@@ -86,6 +104,12 @@ if ($accion == 'aceptar') {
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
     $stmt_notif->execute();
     $stmt_notif->close();
+
+    $asunto = "¡Tu cita en Bohemius está confirmada!";
+    $cuerpo = "<h2>Hola {$nombre_cliente}</h2>
+            <p>Tu cita del día {$cita['fecha_deseada']} a las {$cita['hora_deseada']} ha sido confirmada.</p>
+            <p>¡Te esperamos! Si tienes alguna duda, contacta al residente.</p>";
+    send_email($email_cliente, $asunto, $cuerpo);
 
 } elseif ($accion == 'completar') {
     $stmt = $conn->prepare("UPDATE citas SET estado = 'completada' WHERE id = ?");
