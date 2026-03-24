@@ -1,15 +1,18 @@
 <?php
-require 'conexion.php';
-session_start();
+// /backend/signup.php
+require_once __DIR__ . '/../config.php';   // Define BASE_URL y arranca sesión
+require_once __DIR__ . '/conexion.php';    // Conexión a BD
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $nombre = trim($_POST['nombre']);
-    $email = trim($_POST['email']);
-    $telefono = trim($_POST['telefono']);
-    $password = $_POST['password'];
-    $confirmar = $_POST['confirmar_password'];
+$error = '';
+$nombre = $email = $telefono = '';
 
-    // Validaciones básicas
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nombre = trim($_POST['nombre'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $telefono = trim($_POST['telefono'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $confirmar = $_POST['confirmar_password'] ?? '';
+
     if (empty($nombre) || empty($email) || empty($password) || empty($confirmar)) {
         $error = "Todos los campos son obligatorios.";
     } elseif ($password !== $confirmar) {
@@ -22,20 +25,21 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $stmt->bind_param("s", $email);
         $stmt->execute();
         $stmt->store_result();
+
         if ($stmt->num_rows > 0) {
             $error = "El correo electrónico ya está registrado.";
         } else {
-            // Insertar nuevo cliente (rol_id = 3)
             $hashed = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $conn->prepare("INSERT INTO usuarios (rol_id, nombre, email, password, telefono) VALUES (3, ?, ?, ?, ?)");
-            $stmt->bind_param("ssss", $nombre, $email, $hashed, $telefono);
-            if ($stmt->execute()) {
+            $stmt_insert = $conn->prepare("INSERT INTO usuarios (rol_id, nombre, email, password, telefono) VALUES (3, ?, ?, ?, ?)");
+            $stmt_insert->bind_param("ssss", $nombre, $email, $hashed, $telefono);
+            if ($stmt_insert->execute()) {
                 $_SESSION['registro_exitoso'] = "Cuenta creada. Ahora inicia sesión.";
                 header("Location: login.php");
                 exit;
             } else {
                 $error = "Error al crear la cuenta: " . $conn->error;
             }
+            $stmt_insert->close();
         }
         $stmt->close();
     }
