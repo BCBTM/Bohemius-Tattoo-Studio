@@ -131,10 +131,14 @@ include ROOT_PATH . '/includes/header.php';
                 <?php endif; ?>
                 <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                    <div class="form-group">
-                        <label>Selecciona el comprobante (imagen o PDF):</label>
-                        <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
-                    </div>
+                        <div class="form-group">
+                            <label>Selecciona el comprobante (imagen o PDF):</label>
+                            <div class="custom-file">
+                                <input type="file" name="comprobante" id="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+                                <label for="comprobante" class="btn btn-file">Seleccionar archivo</label>
+                                <span class="file-name" id="file-name">Ningún archivo seleccionado</span>
+                            </div>
+                        </div>
                     <button type="submit" class="btn">Subir comprobante</button>
                 </form>
             </div>
@@ -145,7 +149,7 @@ include ROOT_PATH . '/includes/header.php';
                 <p>¿Cambiaste de opinión o el precio no te conviene? Puedes cancelar la cita.</p>
                 <form action="<?= BASE_URL ?>/backend/cancelar_cita.php" method="POST" onsubmit="return confirm('¿Cancelar esta cita? El anticipo no ha sido pagado, no se te cobrará nada.')">
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                    <button type="submit" class="btn">Cancelar cita</button>
+                    <button type="submit" class="btn-cancelar">Cancelar cita</button>
                 </form>
             </div>
 
@@ -173,5 +177,27 @@ include ROOT_PATH . '/includes/header.php';
 
     <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
 </div>
+
+<style>
+
+/* Ocultar el input original */
+.custom-file input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+button.btn-cancelar {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+}
+</style>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
