@@ -57,34 +57,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Iniciar sesión - Bohemius</title>
-    <!-- Ajusta la ruta del CSS según tu estructura; como login.php está en /backend/, subimos un nivel -->
-    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alatsi&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <!-- Si tienes un header.php en includes, puedes incluirlo, pero asegúrate de usar ruta del sistema -->
-    <!-- Por simplicidad, no incluyo header aquí, pero puedes agregarlo después -->
-    <div class="container">
-        <h2>Iniciar sesión</h2>
-        <?php if ($error): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
-        <?php endif; ?>
-        <?php if (isset($_SESSION['registro_exitoso'])): ?>
-            <div class="alert alert-success"><?= $_SESSION['registro_exitoso']; unset($_SESSION['registro_exitoso']); ?></div>
-        <?php endif; ?>
-        <form method="post">
-            <div>
-                <label>Email:</label>
-                <input type="email" name="email" required>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="<?= BASE_URL ?>/img/fondodeinicio.png" alt="Bohemius" class="login-logo">
+                <h2>Bienvenido</h2>
+                <p>Inicia sesión en tu cuenta</p>
             </div>
-            <div>
-                <label>Contraseña:</label>
-                <input type="password" name="password" required>
+
+            <?php if ($error): ?>
+                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
+            <form method="post" class="login-form">
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="email" placeholder="ejemplo@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿No tienes cuenta? <a href="signup.php">Regístrate aquí</a></p>
             </div>
-            <button type="submit">Entrar</button>
-        </form>
-        <p>¿No tienes cuenta? <a href="signup.php">Regístrate</a></p>
+        </div>
     </div>
-    <!-- Si tienes footer.php, puedes incluirlo aquí -->
 </body>
 </html>
