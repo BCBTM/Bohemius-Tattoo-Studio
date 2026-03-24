@@ -8,7 +8,6 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
 }
 
 require_once __DIR__ . '/conexion.php';
-$duracion = 40; // minutos por cita
 $cliente_id = $_SESSION['usuario_id'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -26,37 +25,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithError($servicio, $error, $_POST);
     }
 
-    // Verificar disponibilidad del horario (mismo residente, misma fecha, rango de 40 minutos)
+    // Verificar disponibilidad del horario (mismo residente, misma fecha, misma hora exacta)
     if ($residente_id && $fecha_deseada && $hora_deseada) {
-        // Calcular el inicio y fin del bloque solicitado
-        $inicio_bloque = strtotime("$fecha_deseada $hora_deseada");
-        $fin_bloque = $inicio_bloque + ($duracion * 60); // 40 minutos después
-
-        // Consultar citas que se superpongan con este bloque
-        $sql = "SELECT hora_deseada FROM citas 
-                WHERE residente_id = ? 
-                AND fecha_deseada = ? 
-                AND estado IN ('pendiente_anticipo', 'confirmada')";
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param("is", $residente_id, $fecha_deseada);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $ocupado = false;
-        while ($row = $result->fetch_assoc()) {
-            $hora_existente = $row['hora_deseada'];
-            $inicio_existente = strtotime("$fecha_deseada $hora_existente");
-            $fin_existente = $inicio_existente + ($duracion * 60);
-            // Si hay solapamiento (bloques se tocan)
-            if ($inicio_bloque < $fin_existente && $fin_bloque > $inicio_existente) {
-                $ocupado = true;
-                break;
-            }
-        }
-        $stmt->close();
-        if ($ocupado) {
+        $stmt_check = $conn->prepare("SELECT id FROM citas 
+                                    WHERE residente_id = ? 
+                                    AND fecha_deseada = ? 
+                                    AND hora_deseada = ? 
+                                    AND estado IN ('pendiente_anticipo', 'confirmada')");
+        $stmt_check->bind_param("iss", $residente_id, $fecha_deseada, $hora_deseada);
+        $stmt_check->execute();
+        $stmt_check->store_result();
+        if ($stmt_check->num_rows > 0) {
             $error = "Lo sentimos, ese horario ya está ocupado. Por favor elige otra fecha u hora.";
             redirectWithError($servicio, $error, $_POST);
         }
+        $stmt_check->close();
     }
 
     // Iniciar transacción
