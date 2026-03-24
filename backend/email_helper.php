@@ -9,8 +9,11 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 function send_email($to, $subject, $body) {
+    
     $mail = new PHPMailer(true);
     try {
+        $mail->CharSet = 'UTF-8';
+        $mail->Encoding = 'quoted-printable';
         // Configuración del servidor SMTP
         $mail->isSMTP();
         $mail->Host       = SMTP_HOST;
