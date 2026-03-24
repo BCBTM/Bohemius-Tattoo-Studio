@@ -21,10 +21,15 @@ $residente_id = $residente['id'];
 $stmt->close();
 
 // Obtener citas del residente
-$sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono, s.nombre as servicio_nombre
+$sql = "SELECT c.*, u.nombre as cliente_nombre, 
+               CASE 
+                   WHEN c.disenio_disponible_id IS NOT NULL THEN CONCAT('Diseño: ', t.titulo)
+                   ELSE s.nombre 
+               END as servicio_nombre
         FROM citas c
         INNER JOIN usuarios u ON c.cliente_id = u.id
         LEFT JOIN servicios s ON c.servicio_id = s.id
+        LEFT JOIN trabajos t ON c.disenio_disponible_id = t.id
         WHERE c.residente_id = ?
         ORDER BY c.fecha_solicitud DESC";
 $stmt = $conn->prepare($sql);
@@ -57,7 +62,7 @@ include ROOT_PATH . '/includes/header.php';
                 <?php while ($c = $citas->fetch_assoc()): ?>
                 <tr>
                     <td><?= htmlspecialchars($c['cliente_nombre']) ?></td>
-                    <td><?= htmlspecialchars($c['servicio_nombre'] ?? 'N/A') ?></td>
+                    <td><?= htmlspecialchars($cita['servicio_nombre']) ?></td>
                     <td><?= date('d/m/Y', strtotime($c['fecha_deseada'])) ?></td>
                     <td><?= $c['hora_deseada'] ? substr($c['hora_deseada'], 0, 5) : '--' ?></td>
                     <td>
