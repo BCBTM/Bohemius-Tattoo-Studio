@@ -52,9 +52,23 @@ include ROOT_PATH . '/includes/header.php';
             <label>Confirmar nueva contraseña:</label>
             <input type="password" name="confirm_password">
         </div>
-        <button type="submit" class="btn">Guardar cambios</button>
-        <a href="index.php" class="btn-cancel">Cancelar</a>
+        <div class="form-actions">
+            <button type="submit" class="btn">Guardar cambios</button>
+            <a href="index.php" class="btn-cancel">Cancelar</a>
+        </div>
     </form>
 </div>
+
+<style>
+    .btn-cancel {
+        background-color: #000000;
+        color: #ffffff;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+</style>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
