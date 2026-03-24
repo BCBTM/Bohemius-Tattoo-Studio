@@ -1,7 +1,6 @@
 <?php
 // /app/admin/servicios/tatuajes.php
 require_once __DIR__ . '/../../../config.php';
-session_start();
 
 // Verificar que sea administrador
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
