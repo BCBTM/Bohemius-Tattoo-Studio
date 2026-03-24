@@ -62,7 +62,7 @@ include ROOT_PATH . '/includes/header.php';
                 <?php while ($c = $citas->fetch_assoc()): ?>
                 <tr>
                     <td><?= htmlspecialchars($c['cliente_nombre']) ?></td>
-                    <td><?= htmlspecialchars($cita['servicio_nombre']) ?></td>
+                    <td><?= htmlspecialchars($c['servicio_nombre'] ?? 'N/A') ?></td>
                     <td><?= date('d/m/Y', strtotime($c['fecha_deseada'])) ?></td>
                     <td><?= $c['hora_deseada'] ? substr($c['hora_deseada'], 0, 5) : '--' ?></td>
                     <td>
