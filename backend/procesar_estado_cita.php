@@ -58,7 +58,7 @@ if ($accion == 'aceptar') {
     $mensaje = "Cita aceptada, esperando anticipo.";
 
     // Notificación in-app al cliente
-    $notif_msg = "Tu cita #$cita_id ha sido aceptada. Por favor, sube el comprobante de anticipo.";
+    $notif_msg = "Tu cita ha sido aceptada. Por favor, sube el comprobante de anticipo.";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
