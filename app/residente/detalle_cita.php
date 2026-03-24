@@ -21,7 +21,7 @@ $residente = $result->fetch_assoc();
 $residente_id = $residente['id'];
 $stmt->close();
 
-// Obtener datos de la cita, asegurando que pertenezca a este residente
+// Obtener datos de la cita
 $sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono,
                s.nombre as servicio_nombre, m.nombre as medida, z.nombre as zona, d.nombre as dificultad,
                zp.nombre as zona_perforacion, mp.nombre as material
@@ -44,8 +44,16 @@ if (!$cita) {
     die("Cita no encontrada o no tienes permiso para verla.");
 }
 
-// Obtener archivos adjuntos de la cita
+// Archivos adjuntos
 $archivos = $conn->query("SELECT * FROM archivos_cita WHERE cita_id = $cita_id");
+
+// Comprobante de pago
+$stmt_comp = $conn->prepare("SELECT nombre_archivo FROM comprobantes_pago WHERE cita_id = ?");
+$stmt_comp->bind_param("i", $cita_id);
+$stmt_comp->execute();
+$result_comp = $stmt_comp->get_result();
+$comprobante = $result_comp->fetch_assoc();
+$stmt_comp->close();
 
 include ROOT_PATH . '/includes/header.php';
 ?>
@@ -72,7 +80,6 @@ include ROOT_PATH . '/includes/header.php';
             <p><strong>Material:</strong> <?= htmlspecialchars($cita['material'] ?? 'No especificado') ?></p>
         <?php elseif ($cita['servicio_id'] == 3): // Promoción ?>
             <?php
-            // Si hay promoción, mostrar detalles
             if ($cita['promocion_id']) {
                 $promo = $conn->query("SELECT nombre FROM promociones WHERE id = {$cita['promocion_id']}")->fetch_assoc();
                 echo "<p><strong>Promoción:</strong> " . htmlspecialchars($promo['nombre'] ?? '') . "</p>";
@@ -85,53 +92,28 @@ include ROOT_PATH . '/includes/header.php';
     </div>
 
     <?php if ($archivos->num_rows > 0): ?>
-    <!-- Archivos adjuntos -->
     <div class="archivos-adjuntos">
         <h3>Archivos de referencia subidos por el cliente</h3>
-        <?php
-        // Obtener archivos de esta cita
-        $stmt = $conn->prepare("SELECT nombre_archivo FROM archivos_cita WHERE cita_id = ?");
-        $stmt->bind_param("i", $cita_id);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $archivos = $result->fetch_all(MYSQLI_ASSOC);
-        $stmt->close();
-        ?>
-
-        <?php if (count($archivos) > 0): ?>
-            <ul class="lista-archivos">
-                <?php foreach ($archivos as $a): ?>
-                    <li>
-                        <a href="<?= BASE_URL ?>/backend/ver_archivo_cita.php?file=<?= urlencode($a['nombre_archivo']) ?>" target="_blank">
-                            Referencia: <?= basename($a['nombre_archivo']) ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
-            </ul>
-        <?php else: ?>
-            <p>No se adjuntaron archivos.</p>
-        <?php endif; ?>
+        <ul class="lista-archivos">
+            <?php while ($a = $archivos->fetch_assoc()): ?>
+                <li>
+                    <a href="<?= BASE_URL ?>/backend/ver_archivo_cita.php?file=<?= urlencode($a['nombre_archivo']) ?>" target="_blank">
+                        Referencia: <?= basename($a['nombre_archivo']) ?>
+                    </a>
+                </li>
+            <?php endwhile; ?>
+        </ul>
     </div>
     <?php endif; ?>
 
-    <?php
-    // Verificar si hay comprobante para esta cita
-    $stmt_comp = $conn->prepare("SELECT nombre_archivo FROM comprobantes_pago WHERE cita_id = ?");
-    $stmt_comp->bind_param("i", $cita_id);
-    $stmt_comp->execute();
-    $result_comp = $stmt_comp->get_result();
-    $comprobante = $result_comp->fetch_assoc();
-    $stmt_comp->close();
-    ?>
-
-    <?php if ($comprobante): ?>
+    <!-- Sección del comprobante (solo si estado es pendiente_anticipo y hay comprobante) -->
+    <?php if ($cita['estado'] == 'pendiente_anticipo' && $comprobante): ?>
         <div class="comprobante">
             <h3>Comprobante de pago</h3>
             <p>El cliente ha subido un comprobante:</p>
             <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank" class="btn-ver-comprobante">
                 Ver comprobante
             </a>
-            <!-- Opcional: botón para marcar como verificado -->
             <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST" style="display:inline;">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <button type="submit" name="accion" value="confirmar" class="btn-confirmar">Marcar como confirmada (anticipo recibido)</button>
@@ -152,11 +134,11 @@ include ROOT_PATH . '/includes/header.php';
                 <button type="submit" name="accion" value="rechazar" class="btn-rechazar" onclick="return confirm('¿Estás seguro de rechazar esta cita?')">Rechazar</button>
             </form>
         <?php elseif ($cita['estado'] == 'pendiente_anticipo'): ?>
-            <p>El cliente debe realizar el anticipo. Una vez recibido, marca como confirmada.</p>
-            <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
-                <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                <button type="submit" name="accion" value="confirmar" class="btn-confirmar">Marcar como confirmada (anticipo recibido)</button>
-            </form>
+            <?php if ($comprobante): ?>
+                <p>El cliente ha subido el comprobante. Revisa el comprobante y confirma la cita usando el botón de arriba.</p>
+            <?php else: ?>
+                <p>El cliente aún no ha subido el comprobante de pago. Una vez que lo haga, aparecerá aquí para que lo revises y confirmes la cita.</p>
+            <?php endif; ?>
         <?php elseif ($cita['estado'] == 'confirmada'): ?>
             <p>La cita está confirmada. Después de realizada, puedes marcarla como completada.</p>
             <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
