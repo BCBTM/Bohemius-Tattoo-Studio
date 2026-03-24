@@ -60,15 +60,16 @@ include ROOT_PATH . '/includes/header.php';
 </div>
 
 <style>
-    .btn-cancel {
-        background-color: #000000;
-        color: #ffffff;
-        border: none;
-        padding: 12px 25px;
-        border-radius: 6px;
-        cursor: pointer;
-        font-size: 1rem;
-    }
+.btn-cancel {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-bottom: 30px;
+}
 </style>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
