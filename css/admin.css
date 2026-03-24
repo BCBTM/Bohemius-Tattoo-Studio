@@ -693,6 +693,10 @@ p {
 .form-actions {
     display: flex;
     gap: 15px;
-    justify-content: flex-start; /* o center, según prefieras */
-    margin-top: 20px;
+    justify-content: flex-start;
+    align-items: center;
+}
+.form-actions .btn,
+.form-actions .btn-cancel {
+    flex: 0 0 auto;  /* no se expanden */
 }
