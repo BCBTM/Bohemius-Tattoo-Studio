@@ -32,8 +32,8 @@ function send_email($to, $subject, $body) {
         $mail->send();
         return true;
     } catch (Exception $e) {
-        // Registrar error en log (opcional)
-        error_log("Error al enviar email: " . $mail->ErrorInfo);
+        echo "Error SMTP: " . $mail->ErrorInfo . "<br>";
+        echo "Excepción: " . $e->getMessage() . "<br>";
         return false;
     }
 }
