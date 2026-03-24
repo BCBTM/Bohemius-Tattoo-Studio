@@ -136,6 +136,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
         }
+        // Obtener email del residente
+        $stmt_res = $conn->prepare("SELECT u.email, u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
+        $stmt_res->bind_param("i", $residente_id);
+        $stmt_res->execute();
+        $res = $stmt_res->get_result()->fetch_assoc();
+        $email_residente = $res['email'];
+        $nombre_residente = $res['nombre'];
+        $stmt_res->close();
+
+        require_once __DIR__ . '/email_helper.php';
+        $asunto = "Nueva solicitud de cita";
+        $cuerpo = "<h2>Hola $nombre_residente</h2>
+                <p>Un cliente ha solicitado una cita para el día {$fecha_deseada} a las {$hora_deseada}.</p>
+                <p><a href='" . BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id'>Revisar solicitud</a></p>";
+        send_email($email_residente, $asunto, $cuerpo);
 
         $conn->commit();
         header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=ok");
