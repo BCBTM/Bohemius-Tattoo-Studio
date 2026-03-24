@@ -1,7 +1,6 @@
 <?php
 // /app/residente/trabajo_editar.php
 require_once __DIR__ . '/../../config.php';
-session_start();
 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
     header("Location: " . BASE_URL . "/index.php");
@@ -56,7 +55,7 @@ include ROOT_PATH . '/includes/header.php';
 
 <div class="residente-panel">
     <h1>Editar trabajo</h1>
-    <a href="javascript:history.back()" class="btn-volver">← Volver</a>
+    <a href="<?= BASE_URL ?>/app/residente/trabajos.php" class="btn-volver">← Volver</a>
 
     <form id="formTrabajo" method="POST" action="procesar_trabajo.php" enctype="multipart/form-data">
         <input type="hidden" name="accion" value="editar">
