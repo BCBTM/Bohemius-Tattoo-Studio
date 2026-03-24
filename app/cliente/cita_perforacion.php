@@ -29,17 +29,10 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <div class="form-group">
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
-                <?php
-                $stmt = $conn->prepare("SELECT u.nombre FROM residentes r JOIN usuarios u ON r.usuario_id = u.id WHERE r.id = ?");
-                $stmt->bind_param("i", $residente_pre);
-                $stmt->execute();
-                $res = $stmt->get_result()->fetch_assoc();
-                $stmt->close();
-                ?>
-                <p><strong><?= htmlspecialchars($res['nombre'] ?? '') ?></strong> (preseleccionado)</p>
-                <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
+                <p><strong><?= htmlspecialchars($diseno_info['residente_nombre'] ?? $residente_pre) ?></strong> (preseleccionado)</p>
+                <input type="hidden" name="residente_id" id="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
-                <select name="residente_id" required>
+                <select name="residente_id" id="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
                     <?php while ($r = $residentes_perf->fetch_assoc()): ?>
                         <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
@@ -105,6 +98,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <button type="submit" class="btn">Solicitar cita</button>
     </form>
 </div>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const residenteSelect = document.getElementById('residente_id');
@@ -114,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const loading = document.getElementById('horas-loading');
 
     function cargarHoras() {
-        const residenteId = residenteSelect ? residenteSelect.value : (document.querySelector('input[name="residente_id"]') ? document.querySelector('input[name="residente_id"]').value : null);
+        const residenteId = residenteSelect ? residenteSelect.value : null;
         const fecha = fechaInput.value;
 
         if (!residenteId || !fecha) {
@@ -138,7 +132,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     btn.className = 'hora-boton';
                     btn.textContent = hora;
                     btn.addEventListener('click', () => {
-                        // Remover clase 'seleccionada' de todos
                         document.querySelectorAll('.hora-boton').forEach(b => b.classList.remove('seleccionada'));
                         btn.classList.add('seleccionada');
                         horaHidden.value = hora;
@@ -155,7 +148,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (residenteSelect) residenteSelect.addEventListener('change', cargarHoras);
     fechaInput.addEventListener('change', cargarHoras);
-    // Si hay valores precargados (por error del formulario), cargar también
     cargarHoras();
 });
 </script>
