@@ -81,15 +81,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label>Teléfono (opcional)</label>
                     <input type="text" name="telefono" value="<?= htmlspecialchars($telefono ?? '') ?>">
                 </div>
-                <div class="form-group">
-                    <label>Contraseña</label>
-                    <input type="password" name="password" required>
+                <div style="position: relative;">
+                    <label>Contraseña (mínimo 6 caracteres):</label>
+                    <input type="password" name="password" id="password" required>
+                    <i class="fas fa-eye" id="togglePassword" style="position: absolute; right: 10px; top: 70%; transform: translateY(-50%); cursor: pointer;"></i>
                 </div>
-                <div class="form-group">
-                    <label>Confirmar contraseña</label>
-                    <input type="password" name="confirmar_password" required>
-                </div>
-                <button type="submit" class="btn-login">Registrarse</button>
+                <div style="position: relative;">
+                    <label>Confirmar contraseña:</label>
+                    <input type="password" name="confirmar_password" id="confirmar_password" required>
+                    <i class="fas fa-eye" id="toggleConfirm" style="position: absolute; right: 10px; top: 70%; transform: translateY(-50%); cursor: pointer;"></i>
+                </div>  
+              <button type="submit" class="btn-login">Registrarse</button>
             </form>
 
             <div class="login-footer">
