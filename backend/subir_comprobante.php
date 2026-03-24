@@ -8,6 +8,7 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
 }
 
 require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/email_helper.php';
 
 $cita_id = intval($_POST['cita_id'] ?? 0);
 $cliente_id = $_SESSION['usuario_id'];
