@@ -180,12 +180,6 @@ include ROOT_PATH . '/includes/header.php';
 
 <style>
 
-/* Asegurar que el label tenga el mismo tamaño que los botones */
-.btn-file {
-    margin: 0;
-    white-space: nowrap;
-}
-
 /* Ocultar el input original */
 .custom-file input[type="file"] {
     position: absolute;
@@ -193,19 +187,6 @@ include ROOT_PATH . '/includes/header.php';
     width: 0;
     height: 0;
 }
-
-/* Botón personalizado */
-button.btn-file {
-    background-color: #001aff;
-    color: #ffffff;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 1rem;
-}
-
 
 button.btn-cancelar {
     background-color: #000000;
