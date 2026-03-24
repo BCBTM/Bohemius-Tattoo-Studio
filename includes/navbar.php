@@ -99,6 +99,7 @@ if ($logueado) {
                             <li><a href="<?= BASE_URL ?>/app/admin/perfil.php">Mi Perfil</a></li>
                         <?php elseif ($rol_id == 2): ?>
                         <?php elseif ($rol_id == 3): ?>
+                            <li><a href="<?= BASE_URL ?>/app/cliente/perfil.php">Mi Perfil</a></li>  
                         <?php endif; ?>
                         <li><a href="<?= BASE_URL ?>/backend/logout.php">Cerrar sesión</a></li>
                     </ul>
