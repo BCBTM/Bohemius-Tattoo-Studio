@@ -195,6 +195,7 @@ button.btn-cancelar {
     cursor: pointer;
     font-weight: 600;
     font-size: 1rem;
+    margin-bottom: 20px;
 }
 </style>
 
