@@ -95,6 +95,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cita_id = $stmt->insert_id;
         $stmt->close();
 
+        // Calcular descuento para promoción "Tarjeta de Cliente Frecuente"
+        if ($servicio == 'promocion') {
+            $promo_id = intval($_POST['promocion_id']);
+            // Obtener nombre de la promoción
+            $stmt_promo = $conn->prepare("SELECT nombre FROM promociones WHERE id = ?");
+            $stmt_promo->bind_param("i", $promo_id);
+            $stmt_promo->execute();
+            $promo = $stmt_promo->get_result()->fetch_assoc();
+            $stmt_promo->close();
+
+            if ($promo && $promo['nombre'] == 'Tarjeta de Cliente Frecuente') {
+                // Contar citas completadas o confirmadas del cliente
+                $stmt_count = $conn->prepare("SELECT COUNT(*) as total FROM citas WHERE cliente_id = ? AND estado IN ('completada', 'confirmada')");
+                $stmt_count->bind_param("i", $cliente_id);
+                $stmt_count->execute();
+                $count = $stmt_count->get_result()->fetch_assoc()['total'];
+                $discount = min(floor($count * 10), 50); // 10% por cita, máximo 50%
+                // Guardar el descuento en la cita
+                $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
+                $stmt_update->bind_param("ii", $discount, $cita_id);
+                $stmt_update->execute();
+                $stmt_update->close();
+                $stmt_count->close();
+            }
+        }
+
         // Notificar al residente (si tiene residente asignado)
         if ($residente_id) {
             // Obtener usuario_id del residente
