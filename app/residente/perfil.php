@@ -80,4 +80,19 @@ include ROOT_PATH . '/includes/header.php';
     </form>
 </div>
 
+<style> 
+.btn-cancel {
+    background-color: #000000;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s;
+}
+.btn-cancel:hover {
+    background-color: #000000;
+}
+</style>
+
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
