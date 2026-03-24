@@ -343,3 +343,13 @@ footer {
     color: #000;
     border-color: #fff;
 }
+
+table {
+    margin-top: 20px;
+    width: 100%;
+    background: #ffffff00;
+}
+th, td {
+    padding: 3px;
+    text-align: left;
+}
