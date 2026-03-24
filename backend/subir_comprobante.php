@@ -86,15 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['comprobante'])) {
         $stmt_insert->bind_param("is", $cita_id, $ruta_bd);
         if ($stmt_insert->execute()) {
             // ========== ENVIAR NOTIFICACIONES ==========
-
-            // 1. Notificación in-app al residente
-            $mensaje_notif = "El cliente ha subido un comprobante para la cita #$cita_id. Revísalo para confirmar.";
-            $enlace = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
-            $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
-            $stmt_notif->bind_param("iss", $residente_id, $mensaje_notif, $enlace);
-            $stmt_notif->execute();
-            $stmt_notif->close();
-
+            
             // 2. Obtener fecha y hora de la cita para el email
             $stmt_fecha = $conn->prepare("SELECT fecha_deseada, hora_deseada FROM citas WHERE id = ?");
             $stmt_fecha->bind_param("i", $cita_id);
@@ -106,6 +98,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['comprobante'])) {
             $hora_deseada = $fecha_cita['hora_deseada'];
             $fecha_formateada = date('d/m/Y', strtotime($fecha_deseada));
             $hora_formateada = substr($hora_deseada, 0, 5);
+
+            // 1. Notificación in-app al residente
+            $mensaje_notif = "El cliente ha subido un comprobante para la cita del día $fecha_formateada. Revísalo para confirmar.";
+            $enlace = BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id";
+            $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
+            $stmt_notif->bind_param("iss", $residente_id, $mensaje_notif, $enlace);
+            $stmt_notif->execute();
+            $stmt_notif->close();
 
             // 3. Email al residente
             // Obtener email del residente
