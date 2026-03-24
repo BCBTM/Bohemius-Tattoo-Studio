@@ -81,6 +81,23 @@ if ($accion == 'aceptar') {
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
     $stmt_notif->execute();
     $stmt_notif->close();
+    // === EMAIL AL CLIENTE ===
+    // Obtener email y nombre del cliente
+    $stmt_cli = $conn->prepare("SELECT email, nombre FROM usuarios WHERE id = ?");
+    $stmt_cli->bind_param("i", $cliente_id);
+    $stmt_cli->execute();
+    $cli = $stmt_cli->get_result()->fetch_assoc();
+    $email_cliente = $cli['email'];
+    $nombre_cliente = $cli['nombre'];
+    $stmt_cli->close();
+
+    require_once __DIR__ . '/email_helper.php';
+    $asunto = "Tu cita en Bohemius ha sido rechazada";
+    $cuerpo = "<h2>Hola $nombre_cliente</h2>
+               <p>Lamentamos informarte que tu cita del día {$cita['fecha_deseada']} a las {$cita['hora_deseada']} ha sido rechazada por el residente.</p>
+               <p>Puedes contactar al residente para más detalles o agendar una nueva cita.</p>
+               <a href='" . BASE_URL . "/app/cliente/nueva_cita.php'>Agendar nueva cita</a>";
+    send_email($email_cliente, $asunto, $cuerpo);    
 
 } elseif ($accion == 'confirmar') {
     // Actualizar estado de la cita a confirmada
@@ -123,6 +140,24 @@ if ($accion == 'aceptar') {
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
     $stmt_notif->execute();
     $stmt_notif->close();
+    // === EMAIL AL CLIENTE ===
+    // Obtener email y nombre del cliente
+    $stmt_cli = $conn->prepare("SELECT email, nombre FROM usuarios WHERE id = ?");
+    $stmt_cli->bind_param("i", $cliente_id);
+    $stmt_cli->execute();
+    $cli = $stmt_cli->get_result()->fetch_assoc();
+    $email_cliente = $cli['email'];
+    $nombre_cliente = $cli['nombre'];
+    $stmt_cli->close();
+
+    require_once __DIR__ . '/email_helper.php';
+    $asunto = "¡Tu cita en Bohemius ha sido completada!";
+    $cuerpo = "<h2>Hola $nombre_cliente</h2>
+               <p>Tu cita del día {$cita['fecha_deseada']} a las {$cita['hora_deseada']} ha sido marcada como completada.</p>
+               <p>¡Gracias por elegir Bohemius Tattoo Studio! Esperamos verte pronto para tu próximo trabajo.</p>
+               <a href='" . BASE_URL . "/app/cliente/nueva_cita.php'>Agendar nueva cita</a>";
+    send_email($email_cliente, $asunto, $cuerpo);
+
 }
 
 header("Location: " . BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id&mensaje=" . urlencode($mensaje));
