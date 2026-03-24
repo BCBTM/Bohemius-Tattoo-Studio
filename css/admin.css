@@ -677,3 +677,15 @@ p {
     margin-bottom: 15px; 
     line-height: 1.5;
 }
+
+.panel-header {
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
