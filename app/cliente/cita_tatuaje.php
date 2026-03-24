@@ -104,12 +104,10 @@ if ($diseno_info) {
             <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
-        <!-- Hora deseada (selector personalizado) -->
         <div class="form-group">
-            <label>Hora deseada:</label>
-            <div id="horas-container" class="horas-grid"></div>
-            <input type="hidden" name="hora_deseada" id="hora_deseada" required>
-            <div id="horas-loading" style="display:none;">Cargando horarios...</div>
+            <label>Hora deseada (10:00 a 22:00):</label>
+            <input type="time" name="hora_deseada" id="hora_deseada" 
+                min="10:00" max="22:00" step="600" required>
         </div>
 
         <!-- Descripción -->
@@ -128,57 +126,3 @@ if ($diseno_info) {
         <button type="submit" class="btn">Solicitar cita</button>
     </form>
 </div>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const residenteSelect = document.getElementById('residente_id');
-    const fechaInput = document.getElementById('fecha_deseada');
-    const horasContainer = document.getElementById('horas-container');
-    const horaHidden = document.getElementById('hora_deseada');
-    const loading = document.getElementById('horas-loading');
-
-    function cargarHoras() {
-        const residenteId = residenteSelect ? residenteSelect.value : (document.querySelector('input[name="residente_id"]') ? document.querySelector('input[name="residente_id"]').value : null);
-        const fecha = fechaInput.value;
-
-        if (!residenteId || !fecha) {
-            horasContainer.innerHTML = '<p>Selecciona residente y fecha para ver horarios.</p>';
-            return;
-        }
-
-        loading.style.display = 'block';
-        fetch(`<?= BASE_URL ?>/backend/obtener_horas_disponibles.php?residente_id=${residenteId}&fecha=${fecha}`)
-            .then(response => response.json())
-            .then(horas => {
-                loading.style.display = 'none';
-                if (horas.length === 0) {
-                    horasContainer.innerHTML = '<p>No hay horarios disponibles para esta fecha.</p>';
-                    return;
-                }
-                horasContainer.innerHTML = '';
-                horas.forEach(hora => {
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'hora-boton';
-                    btn.textContent = hora;
-                    btn.addEventListener('click', () => {
-                        // Remover clase 'seleccionada' de todos
-                        document.querySelectorAll('.hora-boton').forEach(b => b.classList.remove('seleccionada'));
-                        btn.classList.add('seleccionada');
-                        horaHidden.value = hora;
-                    });
-                    horasContainer.appendChild(btn);
-                });
-            })
-            .catch(error => {
-                loading.style.display = 'none';
-                horasContainer.innerHTML = '<p>Error al cargar horarios.</p>';
-                console.error(error);
-            });
-    }
-
-    if (residenteSelect) residenteSelect.addEventListener('change', cargarHoras);
-    fechaInput.addEventListener('change', cargarHoras);
-    // Si hay valores precargados (por error del formulario), cargar también
-    cargarHoras();
-});
-</script>
