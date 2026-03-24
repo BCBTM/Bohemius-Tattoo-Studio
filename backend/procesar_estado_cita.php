@@ -22,8 +22,8 @@ $residente = $stmt->get_result()->fetch_assoc();
 $residente_id = $residente['id'];
 $stmt->close();
 
-// Obtener la cita para verificar propiedad y obtener cliente_id
-$stmt = $conn->prepare("SELECT id, cliente_id FROM citas WHERE id = ? AND residente_id = ?");
+// Obtener la cita y su cliente_id, residente_id y disenio_disponible_id
+$stmt = $conn->prepare("SELECT id, cliente_id, disenio_disponible_id FROM citas WHERE id = ? AND residente_id = ?");
 $stmt->bind_param("ii", $cita_id, $residente_id);
 $stmt->execute();
 $cita = $stmt->get_result()->fetch_assoc();
@@ -31,6 +31,7 @@ if (!$cita) {
     die("No tienes permiso para modificar esta cita.");
 }
 $cliente_id = $cita['cliente_id'];
+$disenio_id = $cita['disenio_disponible_id'];
 $stmt->close();
 
 $mensaje = '';
@@ -43,8 +44,7 @@ if ($accion == 'aceptar') {
     $stmt->execute();
     $mensaje = "Cita aceptada, esperando anticipo.";
 
-    // Crear notificación para el cliente
-    $notif_msg = "Tu cita #$cita_id ha sido aceptada. Por favor, sube el comprobante de anticipo.";
+    $notif_msg = "Tu cita ha sido aceptada. Por favor, sube el comprobante de anticipo.";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
@@ -57,7 +57,7 @@ if ($accion == 'aceptar') {
     $stmt->execute();
     $mensaje = "Cita rechazada.";
 
-    $notif_msg = "Tu cita #$cita_id ha sido rechazada. Puedes contactar al residente para más detalles.";
+    $notif_msg = "Tu cita ha sido rechazada. Puedes contactar al residente para más detalles.";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
@@ -65,12 +65,22 @@ if ($accion == 'aceptar') {
     $stmt_notif->close();
 
 } elseif ($accion == 'confirmar') {
+    // Actualizar estado de la cita a confirmada
     $stmt = $conn->prepare("UPDATE citas SET estado = 'confirmada' WHERE id = ?");
     $stmt->bind_param("i", $cita_id);
     $stmt->execute();
+    $stmt->close();
     $mensaje = "Cita confirmada (anticipo recibido).";
 
-    $notif_msg = "¡Tu cita #$cita_id ha sido confirmada! Esperamos verte pronto.";
+    // Si la cita está asociada a un diseño disponible, marcarlo como inactivo
+    if ($disenio_id) {
+        $stmt_up = $conn->prepare("UPDATE trabajos SET activo = 0 WHERE id = ?");
+        $stmt_up->bind_param("i", $disenio_id);
+        $stmt_up->execute();
+        $stmt_up->close();
+    }
+
+    $notif_msg = "¡Tu cita ha sido confirmada! Esperamos verte pronto.";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
@@ -83,7 +93,7 @@ if ($accion == 'aceptar') {
     $stmt->execute();
     $mensaje = "Cita marcada como completada.";
 
-    $notif_msg = "Tu cita #$cita_id ha sido completada. ¡Gracias por confiar en nosotros!";
+    $notif_msg = "Tu cita ha sido completada. ¡Gracias por confiar en nosotros!";
     $enlace = BASE_URL . "/app/cliente/detalle_cita.php?id=$cita_id";
     $stmt_notif = $conn->prepare("INSERT INTO notificaciones (usuario_id, mensaje, enlace) VALUES (?, ?, ?)");
     $stmt_notif->bind_param("iss", $cliente_id, $notif_msg, $enlace);
