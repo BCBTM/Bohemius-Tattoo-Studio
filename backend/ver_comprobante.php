@@ -2,8 +2,6 @@
 // /backend/ver_comprobante.php
 require_once __DIR__ . '/../config.php';
 
-// Verificar que el usuario esté logueado
-session_start();
 if (!isset($_SESSION['usuario_id'])) {
     http_response_code(403);
     exit;
