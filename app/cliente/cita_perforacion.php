@@ -77,10 +77,9 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
 
         <!-- Hora deseada (selector personalizado) -->
         <div class="form-group">
-            <label>Hora deseada:</label>
-            <div id="horas-container" class="horas-grid"></div>
-            <input type="hidden" name="hora_deseada" id="hora_deseada" required>
-            <div id="horas-loading" style="display:none;">Cargando horarios...</div>
+            <label>Hora deseada (10:00 a 22:00):</label>
+            <input type="time" name="hora_deseada" id="hora_deseada" 
+                min="10:00" max="22:00" required>
         </div>
 
         <!-- Descripción -->
