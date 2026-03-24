@@ -37,7 +37,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <!-- Residente (opcional) -->
         <div class="form-group">
             <label>Residente (opcional):</label>
-            <select name="residente_id">
+            <select name="residente_id" id="residente_id">
                 <option value="">-- Cualquier residente disponible --</option>
                 <?php while ($r = $residentes->fetch_assoc()): ?>
                     <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
@@ -50,13 +50,15 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
-            <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
+            <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
-        <!-- Hora deseada -->
+        <!-- Hora deseada (selector personalizado) -->
         <div class="form-group">
-            <label>Hora deseada (opcional):</label>
-            <input type="time" name="hora_deseada" value="<?= $hora_value ?>" required>
+            <label>Hora deseada:</label>
+            <div id="horas-container" class="horas-grid"></div>
+            <input type="hidden" name="hora_deseada" id="hora_deseada" required>
+            <div id="horas-loading" style="display:none;">Cargando horarios...</div>
         </div>
 
         <!-- Descripción -->
@@ -68,3 +70,56 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <button type="submit" class="btn">Solicitar cita</button>
     </form>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const residenteSelect = document.getElementById('residente_id');
+    const fechaInput = document.getElementById('fecha_deseada');
+    const horasContainer = document.getElementById('horas-container');
+    const horaHidden = document.getElementById('hora_deseada');
+    const loading = document.getElementById('horas-loading');
+
+    function cargarHoras() {
+        const residenteId = residenteSelect ? residenteSelect.value : null;
+        const fecha = fechaInput.value;
+
+        if (!residenteId || !fecha) {
+            horasContainer.innerHTML = '<p>Selecciona residente y fecha para ver horarios.</p>';
+            return;
+        }
+
+        loading.style.display = 'block';
+        fetch(`<?= BASE_URL ?>/backend/obtener_horas_disponibles.php?residente_id=${residenteId}&fecha=${fecha}`)
+            .then(response => response.json())
+            .then(horas => {
+                loading.style.display = 'none';
+                if (horas.length === 0) {
+                    horasContainer.innerHTML = '<p>No hay horarios disponibles para esta fecha.</p>';
+                    return;
+                }
+                horasContainer.innerHTML = '';
+                horas.forEach(hora => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'hora-boton';
+                    btn.textContent = hora;
+                    btn.addEventListener('click', () => {
+                        document.querySelectorAll('.hora-boton').forEach(b => b.classList.remove('seleccionada'));
+                        btn.classList.add('seleccionada');
+                        horaHidden.value = hora;
+                    });
+                    horasContainer.appendChild(btn);
+                });
+            })
+            .catch(error => {
+                loading.style.display = 'none';
+                horasContainer.innerHTML = '<p>Error al cargar horarios.</p>';
+                console.error(error);
+            });
+    }
+
+    if (residenteSelect) residenteSelect.addEventListener('change', cargarHoras);
+    fechaInput.addEventListener('change', cargarHoras);
+    cargarHoras();
+});
+</script>
