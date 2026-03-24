@@ -57,7 +57,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <div class="form-group">
             <label>Hora deseada (10:00 a 22:00):</label>
             <input type="time" name="hora_deseada" id="hora_deseada" 
-                min="10:00" max="22:00" required>
+                min="10:00" max="22:00" step="1800" required>
         </div>
 
         <!-- Descripción -->
