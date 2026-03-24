@@ -103,7 +103,8 @@ if ($diseno_info) {
             <label>Fecha deseada:</label>
             <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
-
+        
+        <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (10:00 a 22:00):</label>
             <input type="time" name="hora_deseada" id="hora_deseada" 
