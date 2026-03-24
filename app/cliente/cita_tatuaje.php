@@ -37,14 +37,14 @@ if ($diseno_info) {
         <input type="hidden" name="servicio" value="tatuaje">
         <input type="hidden" name="diseno_id" value="<?= $diseno_id ?? '' ?>">
 
-        <!-- Residente -->
+        <!-- Residente (select) -->
         <div class="form-group">
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
                 <p><strong><?= htmlspecialchars($diseno_info['residente_nombre'] ?? $residente_pre) ?></strong> (preseleccionado)</p>
-                <input type="hidden" name="residente_id" value="<?= $residente_pre ?>">
+                <input type="hidden" name="residente_id" id="residente_id" value="<?= $residente_pre ?>">
             <?php else: ?>
-                <select name="residente_id" required>
+                <select name="residente_id" id="residente_id" required>
                     <option value="">-- Selecciona un residente --</option>
                     <?php while ($r = $residentes->fetch_assoc()): ?>
                         <option value="<?= $r['residente_id'] ?>" <?= ($selected_residente == $r['residente_id']) ? 'selected' : '' ?>>
@@ -54,7 +54,6 @@ if ($diseno_info) {
                 </select>
             <?php endif; ?>
         </div>
-
         <!-- Medida -->
         <div class="form-group">
             <label>Medida:</label>
@@ -102,13 +101,15 @@ if ($diseno_info) {
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
-            <input type="date" name="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
+            <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
-        <!-- Hora deseada -->
+        <!-- Hora deseada (selector personalizado) -->
         <div class="form-group">
             <label>Hora deseada:</label>
-            <input type="time" name="hora_deseada" value="<?= $hora_value ?>" required>
+            <div id="horas-container" class="horas-grid"></div>
+            <input type="hidden" name="hora_deseada" id="hora_deseada" required>
+            <div id="horas-loading" style="display:none;">Cargando horarios...</div>
         </div>
 
         <!-- Descripción -->
