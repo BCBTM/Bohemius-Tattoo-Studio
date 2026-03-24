@@ -45,9 +45,12 @@ include ROOT_PATH . '/includes/header.php';
         <p><strong>Twitter:</strong> <?= !empty($residente['twitter']) ? '<a href="'.htmlspecialchars($residente['twitter']).'" target="_blank">'.htmlspecialchars($residente['twitter']).'</a>' : 'No configurado' ?></p>
         <p><strong>Fecha de registro:</strong> <?= date('d/m/Y', strtotime($residente['fecha_registro'])) ?></p>
         
+    <div style="margin-bottom: 30px; margin-top: 30px;">
         <a href="perfil.php" class="btn">Editar perfil</a>
     </div>
 
 </div>
+
+
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>

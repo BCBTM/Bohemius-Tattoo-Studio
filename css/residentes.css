@@ -244,3 +244,9 @@
         font-size: 1.6rem;
     }
 }
+.foto-perfil {
+    max-width: 250px;   /* o el tamaño que prefieras */
+    height: auto;       /* mantiene la proporción */
+    display: block;
+    margin: 0 20px 15px 0; /* margen inferior y derecho, sin centrado */
+}

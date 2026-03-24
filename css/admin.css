@@ -397,18 +397,6 @@
     font-size: 1rem;
 }
 
-.btn {
-    background-color: #d4af37;
-    color: #000;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s;
-    align-self: flex-start;
-}
-
 .btn:hover {
     background-color: #b8960c;
 }
@@ -648,11 +636,13 @@
     background-color: #d4af37;
     color: #000;
     border: none;
-    padding: 12px 25px;
+    padding: 12px 20px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
-    font-size: 1rem;
+    transition: background 0.2s;
+    align-self: flex-start;
+    margin-bottom: 30px;  /* Ajusta este valor */
 }
 
 .btn:hover {
