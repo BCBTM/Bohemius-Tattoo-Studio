@@ -75,7 +75,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
             <input type="date" name="fecha_deseada" id="fecha_deseada" min="<?= date('Y-m-d') ?>" value="<?= $fecha_value ?>" required>
         </div>
 
-        <!-- Hora deseada (selector personalizado) -->
+        <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (10:00 a 22:00):</label>
             <input type="time" name="hora_deseada" id="hora_deseada" 
