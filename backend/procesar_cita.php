@@ -25,6 +25,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithError($servicio, $error, $_POST);
     }
 
+    // Validar que la hora esté entre 10:00 y 22:00
+    if ($hora_deseada) {
+        $hora_int = intval(substr($hora_deseada, 0, 2));
+        if ($hora_int < 10 || $hora_int >= 22) {
+            $error = "El horario de atención es de 10:00 a 22:00. Por favor elige una hora válida.";
+            redirectWithError($servicio, $error, $_POST);
+        }
+    }
+
     // Verificar disponibilidad del horario (mismo residente, misma fecha, misma hora exacta)
     if ($residente_id && $fecha_deseada && $hora_deseada) {
         $stmt_check = $conn->prepare("SELECT id FROM citas 
