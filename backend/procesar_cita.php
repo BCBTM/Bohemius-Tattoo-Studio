@@ -1,7 +1,6 @@
 <?php
 // /backend/procesar_cita.php
 require_once __DIR__ . '/../config.php';
-session_start();
 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
     header("Location: " . BASE_URL . "/index.php");
