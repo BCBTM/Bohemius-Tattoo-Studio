@@ -42,26 +42,54 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - Bohemius</title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/css/login.css">
 </head>
-<body>
-    <h2>Crear cuenta</h2>
-    <?php if (isset($error)) echo "<p style='color:red'>$error</p>"; ?>
-    <form method="post" action="">
-        <label>Nombre completo:</label><br>
-        <input type="text" name="nombre" required><br>
-        <label>Email:</label><br>
-        <input type="email" name="email" required><br>
-        <label>Teléfono (opcional):</label><br>
-        <input type="text" name="telefono"><br>
-        <label>Contraseña (mínimo 6 caracteres):</label><br>
-        <input type="password" name="password" required><br>
-        <label>Confirmar contraseña:</label><br>
-        <input type="password" name="confirmar_password" required><br>
-        <button type="submit">Registrarse</button>
-    </form>
-    <p>¿Ya tienes cuenta? <a href="login.php">Inicia sesión</a></p>
+<body class="login-body">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <img src="<?= BASE_URL ?>/img/fondodeinicio.png" alt="Bohemius" class="login-logo">
+                <h2>Crear cuenta</h2>
+                <p>Regístrate para solicitar tu cita</p>
+            </div>
+
+            <?php if ($error): ?>
+                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+            <?php endif; ?>
+
+            <form method="post" class="login-form">
+                <div class="form-group">
+                    <label>Nombre completo</label>
+                    <input type="text" name="nombre" value="<?= htmlspecialchars($nombre ?? '') ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo electrónico</label>
+                    <input type="email" name="email" value="<?= htmlspecialchars($email ?? '') ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono (opcional)</label>
+                    <input type="text" name="telefono" value="<?= htmlspecialchars($telefono ?? '') ?>">
+                </div>
+                <div class="form-group">
+                    <label>Contraseña</label>
+                    <input type="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirmar contraseña</label>
+                    <input type="password" name="confirmar_password" required>
+                </div>
+                <button type="submit" class="btn-login">Registrarse</button>
+            </form>
+
+            <div class="login-footer">
+                <p>¿Ya tienes cuenta? <a href="login.php">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
