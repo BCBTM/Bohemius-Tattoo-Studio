@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="login-container">
         <div class="login-card">
             <div class="login-header">
-                <img src="<?= BASE_URL ?>/img/fondodeinicio.png" alt="Bohemius" class="login-logo">
+                <img src="<?= BASE_URL ?>/img/logocompleto.png" alt="Bohemius" class="login-logo">
                 <h2>Crear cuenta</h2>
                 <p>Regístrate para solicitar tu cita</p>
             </div>
