@@ -1,13 +1,14 @@
 <?php
-require_once 'config.php';
-require_once 'backend/email_helper.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/backend/email_helper.php';
 
-$to = 'modoincognitojajajj@gmail.com'; // pon tu correo personal para probar
-$subject = 'Prueba de correo desde Bohemius';
-$body = '<h1>Hola!</h1><p>Este es un correo de prueba desde tu sistema.</p>';
-if (send_email($to, $subject, $body)) {
-    echo "Correo enviado correctamente.";
+$email = 'modoincognitojajajj@gmail.com'; // Pon aquí un correo al que tengas acceso
+$asunto = 'Prueba de correo desde Bohemius';
+$cuerpo = '<h1>Prueba exitosa</h1><p>Este es un correo de prueba enviado desde el sistema de Bohemius Tattoo Studio.</p>';
+
+if (send_email($email, $asunto, $cuerpo)) {
+    echo "Correo enviado correctamente a $email";
 } else {
-    echo "Error al enviar correo. Revisa la configuración SMTP y los logs.";
+    echo "Error al enviar el correo.";
 }
 ?>
