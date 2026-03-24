@@ -145,9 +145,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt_res->close();
 
         require_once __DIR__ . '/email_helper.php';
+        $fecha_formateada = date('d/m/Y', strtotime($fecha_deseada));
+        $hora_formateada = substr($hora_deseada, 0, 5); // solo HH:MM
         $asunto = "Nueva solicitud de cita";
         $cuerpo = "<h2>Hola $nombre_residente</h2>
-                <p>Un cliente ha solicitado una cita para el día {$fecha_deseada} a las {$hora_deseada}.</p>
+                <p>Un cliente ha solicitado una cita para el día $fecha_formateada a las $hora_formateada.</p>
                 <p><a href='" . BASE_URL . "/app/residente/detalle_cita.php?id=$cita_id'>Revisar solicitud</a></p>";
         send_email($email_residente, $asunto, $cuerpo);
 
