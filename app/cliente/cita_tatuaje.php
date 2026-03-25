@@ -1,6 +1,6 @@
 <?php
 // /app/cliente/cita_tatuaje.php
-// Este archivo se incluye desde nueva_cita.php, ya tenemos la sesión y conexión.
+// Este archivo se incluye desde nueva_cita.php, ya tiene la sesión y conexión.
 
 // Obtener residentes (tatuadores o ambos)
 $residentes = $conn->query("SELECT r.id as residente_id, u.nombre, r.especialidad 
@@ -19,25 +19,28 @@ $selected_residente = isset($_GET['residente_id']) ? intval($_GET['residente_id'
 $selected_medida = isset($_GET['medida_id']) ? intval($_GET['medida_id']) : 0;
 $selected_zona = isset($_GET['zona_id']) ? intval($_GET['zona_id']) : 0;
 $selected_dificultad = isset($_GET['dificultad_id']) ? intval($_GET['dificultad_id']) : 0;
+$selected_promocion = isset($_GET['promocion_id']) ? intval($_GET['promocion_id']) : 0;
 $fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
 $hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
 $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
 
-// Si hay un diseño disponible, usamos sus valores
+// Si hay un diseño disponible, usar sus valores
 if ($diseno_info) {
     $selected_residente = $diseno_info['residente_id'];
     $selected_dificultad = $diseno_info['dificultad_id'];
-    // La dificultad ya viene del diseño, no se puede cambiar
 }
+
+// Obtener promociones activas
+$promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1 ORDER BY tipo");
 ?>
 
 <div class="formulario-cita">
-    <h2>Cita para un tatuaje</h2>
+    <h2>Solicitar cita para Tatuaje</h2>
     <form method="POST" action="<?= BASE_URL ?>/backend/procesar_cita.php" enctype="multipart/form-data">
         <input type="hidden" name="servicio" value="tatuaje">
         <input type="hidden" name="diseno_id" value="<?= $diseno_id ?? '' ?>">
 
-        <!-- Residente (select) -->
+        <!-- Residente -->
         <div class="form-group">
             <label>Residente:</label>
             <?php if ($residente_pre): ?>
@@ -54,6 +57,7 @@ if ($diseno_info) {
                 </select>
             <?php endif; ?>
         </div>
+
         <!-- Medida -->
         <div class="form-group">
             <label>Medida:</label>
@@ -98,6 +102,19 @@ if ($diseno_info) {
             <?php endif; ?>
         </div>
 
+        <!-- Promociones (opcional) -->
+        <div class="form-group">
+            <label>¿Tienes una promoción?</label>
+            <select name="promocion_id">
+                <option value="">-- Ninguna --</option>
+                <?php while ($p = $promociones->fetch_assoc()): ?>
+                    <option value="<?= $p['id'] ?>" <?= ($selected_promocion == $p['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($p['nombre']) ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
@@ -107,8 +124,7 @@ if ($diseno_info) {
         <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (10:00 a 22:00):</label>
-            <input type="time" name="hora_deseada" id="hora_deseada" 
-                min="10:00" max="22:00" step="1800" required>
+            <input type="time" name="hora_deseada" id="hora_deseada" min="10:00" max="22:00" value="<?= $hora_value ?>" required>
         </div>
 
         <!-- Descripción -->
