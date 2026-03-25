@@ -1,0 +1,14 @@
+Iniciando cálculo de descuento para cita ID 54, promocion_id: 2
+Iniciando cálculo de descuento para cita ID 55, promocion_id: 2
+=== Inicio descuento para cita #55, promocion_id=2 ===
+Promoción ID recibido: 2
+Nombre de promoción obtenido: Tarjeta Frecuente
+Promoción no es 'Tarjeta de Cliente Frecuente' o no existe.
+Iniciando cálculo de descuento para cita ID 56, promocion_id: 2
+=== Inicio descuento para cita #56, promocion_id=2 ===
+Promoción ID recibido: 2
+Nombre de promoción obtenido: Tarjeta Frecuente
+Promoción válida, contando citas previas del cliente 4
+Citas previas completadas/confirmadas: 4
+Descuento calculado: 40
+✅ Descuento 40 guardado para cita 56

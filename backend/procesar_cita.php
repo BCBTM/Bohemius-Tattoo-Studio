@@ -91,30 +91,44 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         file_put_contents(__DIR__ . '/debug.log', "Iniciando cálculo de descuento para cita ID $cita_id, promocion_id: $promocion_id\n", FILE_APPEND);
 
         // ========== CALCULAR DESCUENTO ==========
+        file_put_contents(__DIR__ . '/debug.log', "=== Inicio descuento para cita #$cita_id, promocion_id=$promocion_id ===\n", FILE_APPEND);
+
         if ($promocion_id) {
+            file_put_contents(__DIR__ . '/debug.log', "Promoción ID recibido: $promocion_id\n", FILE_APPEND);
             $stmt_promo = $conn->prepare("SELECT nombre FROM promociones WHERE id = ?");
             $stmt_promo->bind_param("i", $promocion_id);
             $stmt_promo->execute();
             $promo = $stmt_promo->get_result()->fetch_assoc();
             $stmt_promo->close();
+            file_put_contents(__DIR__ . '/debug.log', "Nombre de promoción obtenido: " . ($promo['nombre'] ?? 'NULL') . "\n", FILE_APPEND);
 
-            if ($promo && $promo['nombre'] == 'Tarjeta de Cliente Frecuente') {
-                // Contar citas completadas o confirmadas del cliente (sin incluir esta)
+            if ($promo && $promo['nombre'] == 'Tarjeta Frecuente') {
+                file_put_contents(__DIR__ . '/debug.log', "Promoción válida, contando citas previas del cliente $cliente_id\n", FILE_APPEND);
                 $stmt_count = $conn->prepare("SELECT COUNT(*) as total FROM citas WHERE cliente_id = ? AND estado IN ('completada', 'confirmada')");
                 $stmt_count->bind_param("i", $cliente_id);
                 $stmt_count->execute();
                 $count = $stmt_count->get_result()->fetch_assoc()['total'];
+                file_put_contents(__DIR__ . '/debug.log', "Citas previas completadas/confirmadas: $count\n", FILE_APPEND);
                 $discount = min(floor($count * 10), 50);
-                file_put_contents(__DIR__ . '/debug.log', "Cliente $cliente_id tiene $count citas previas, descuento calculado: $discount\n", FILE_APPEND);
+                file_put_contents(__DIR__ . '/debug.log', "Descuento calculado: $discount\n", FILE_APPEND);
                 if ($discount > 0) {
                     $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
                     $stmt_update->bind_param("ii", $discount, $cita_id);
-                    $stmt_update->execute();
+                    if ($stmt_update->execute()) {
+                        file_put_contents(__DIR__ . '/debug.log', "✅ Descuento $discount guardado para cita $cita_id\n", FILE_APPEND);
+                    } else {
+                        file_put_contents(__DIR__ . '/debug.log', "❌ Error al guardar descuento: " . $stmt_update->error . "\n", FILE_APPEND);
+                    }
                     $stmt_update->close();
+                } else {
+                    file_put_contents(__DIR__ . '/debug.log', "Descuento es 0, no se guarda.\n", FILE_APPEND);
                 }
-                file_put_contents(__DIR__ . '/debug.log', "Descuento guardado en cita $cita_id: $discount\n", FILE_APPEND);
                 $stmt_count->close();
+            } else {
+                file_put_contents(__DIR__ . '/debug.log', "Promoción no es 'Tarjeta de Cliente Frecuente' o no existe.\n", FILE_APPEND);
             }
+        } else {
+            file_put_contents(__DIR__ . '/debug.log', "No hay promocion_id, descuento no aplica.\n", FILE_APPEND);
         }
 
         // Procesar archivos adjuntos
