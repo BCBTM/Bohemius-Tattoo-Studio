@@ -143,5 +143,28 @@ $promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1
         </div>
 
         <button type="submit" class="btn">Solicitar cita</button>
+        <script>
+        document.getElementById('promocion_id').addEventListener('change', function() {
+            const promoId = this.value;
+            const descuentoDiv = document.getElementById('info-descuento');
+            if (promoId) {
+                fetch(`<?= BASE_URL ?>/backend/obtener_descuento.php?promocion_id=${promoId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.descuento > 0) {
+                            descuentoDiv.innerHTML = `🎉 ¡Tienes un descuento del ${data.descuento}% por tus citas anteriores!`;
+                        } else {
+                            descuentoDiv.innerHTML = '';
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error al obtener descuento', error);
+                        descuentoDiv.innerHTML = '';
+                    });
+            } else {
+                descuentoDiv.innerHTML = '';
+            }
+        });
+        </script>
     </form>
 </div>
