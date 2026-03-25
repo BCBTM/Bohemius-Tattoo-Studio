@@ -41,6 +41,7 @@ if ($logueado) {
                     <ul class="dropdown-menu">
                         <li><a href="<?= BASE_URL ?>/app/admin/servicios/tatuajes.php">Tatuajes</a></li>
                         <li><a href="<?= BASE_URL ?>/app/admin/servicios/perforaciones.php">Perforaciones</a></li>
+                        <li><a href="<?= BASE_URL ?>/app/admin/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
                 <li><a href="<?= BASE_URL ?>/app/admin/residentes/index.php">Residentes</a></li>
@@ -62,6 +63,7 @@ if ($logueado) {
                     <ul class="dropdown-menu">
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/tatuajes.php">Tatuajes</a></li>
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/perforaciones.php">Perforaciones</a></li>
+                        <li><a href="<?= BASE_URL ?>/app/cliente/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
@@ -79,6 +81,7 @@ if ($logueado) {
                     <ul class="dropdown-menu">
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/tatuajes.php">Tatuajes</a></li>
                         <li><a href="<?= BASE_URL ?>/app/cliente/servicios/perforaciones.php">Perforaciones</a></li>
+                        <li><a href="<?= BASE_URL ?>/app/cliente/servicios/promociones.php">Promociones</a></li>
                     </ul>
                 </li>
                 <li><a href="<?= BASE_URL ?>/app/cliente/residentes.php">Residentes</a></li>
