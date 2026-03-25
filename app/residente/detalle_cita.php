@@ -1,6 +1,7 @@
 <?php
 // /app/residente/detalle_cita.php
 require_once __DIR__ . '/../../config.php';
+session_start();
 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
     header("Location: " . BASE_URL . "/index.php");
@@ -24,8 +25,7 @@ $stmt->close();
 // Obtener datos de la cita
 $sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono,
                s.nombre as servicio_nombre, m.nombre as medida, z.nombre as zona, d.nombre as dificultad,
-               zp.nombre as zona_perforacion, mp.nombre as material,
-               t.titulo as diseno_titulo
+               zp.nombre as zona_perforacion, mp.nombre as material
         FROM citas c
         INNER JOIN usuarios u ON c.cliente_id = u.id
         LEFT JOIN servicios s ON c.servicio_id = s.id
@@ -34,7 +34,6 @@ $sql = "SELECT c.*, u.nombre as cliente_nombre, u.email, u.telefono,
         LEFT JOIN dificultades_tatuaje d ON c.dificultad_tatuaje_id = d.id
         LEFT JOIN zonas_perforacion zp ON c.zona_perforacion_id = zp.id
         LEFT JOIN materiales_perforacion mp ON c.material_perforacion_id = mp.id
-        LEFT JOIN trabajos t ON c.disenio_disponible_id = t.id
         WHERE c.id = ? AND c.residente_id = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("ii", $cita_id, $residente_id);
@@ -88,22 +87,9 @@ include ROOT_PATH . '/includes/header.php';
             }
             ?>
         <?php endif; ?>
-        <?php if (!empty($cita['diseno_titulo'])): ?>
-            <p><strong>Diseño solicitado:</strong> <?= htmlspecialchars($cita['diseno_titulo']) ?></p>
-        <?php endif; ?>
-        
         <p><strong>Fecha deseada:</strong> <?= date('d/m/Y', strtotime($cita['fecha_deseada'])) ?></p>
         <p><strong>Hora deseada:</strong> <?= $cita['hora_deseada'] ? substr($cita['hora_deseada'], 0, 5) : 'No especificada' ?></p>
-        <p><strong>Descripción:</strong> 
-            <?php 
-                $desc = trim($cita['descripcion'] ?? '');
-                if (empty($desc)) {
-                    echo "<em>Sin descripción</em>";
-                } else {
-                    echo nl2br(htmlspecialchars($desc));
-                }
-            ?>
-        </p>
+        <p><strong>Descripción:</strong> <?= nl2br(htmlspecialchars($cita['descripcion'] ?? '')) ?></p>
     </div>
 
     <?php if ($archivos->num_rows > 0): ?>
@@ -156,6 +142,9 @@ include ROOT_PATH . '/includes/header.php';
             <?php endif; ?>
         <?php elseif ($cita['estado'] == 'confirmada'): ?>
             <p>La cita está confirmada. Después de realizada, puedes marcarla como completada.</p>
+            <?php if ($cita['descuento'] > 0): ?>
+                <p><small>Se aplicó un descuento del <?= $cita['descuento'] ?>% en el precio final.</small></p>
+            <?php endif; ?>
             <form action="<?= BASE_URL ?>/backend/procesar_estado_cita.php" method="POST">
                 <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                 <button type="submit" name="accion" value="completar" class="btn-completar">Marcar como completada</button>
@@ -171,6 +160,5 @@ include ROOT_PATH . '/includes/header.php';
 
     <p><a href="<?= BASE_URL ?>/app/residente/citas.php" class="btn-volver">← Volver</a></p>
 </div>
-
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
