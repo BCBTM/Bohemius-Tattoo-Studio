@@ -77,10 +77,6 @@ include ROOT_PATH . '/includes/header.php';
         include 'cita_tatuaje.php';
     } elseif ($servicio == 'perforacion') {
         include 'cita_perforacion.php';
-    } elseif ($servicio == 'promocion') {
-        include 'cita_promocion.php';
-    } elseif (!$diseno_id) {
-        echo "<p>Selecciona un servicio para continuar.</p>";
     }
     ?>
 </div>
