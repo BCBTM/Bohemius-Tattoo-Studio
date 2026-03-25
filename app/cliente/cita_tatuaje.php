@@ -105,7 +105,7 @@ $promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1
         <!-- Promociones (opcional) -->
         <div class="form-group">
             <label>¿Tienes una promoción?</label>
-            <select name="promocion_id">
+            <select name="promocion_id" id="promocion_id">
                 <option value="">-- Ninguna --</option>
                 <?php while ($p = $promociones->fetch_assoc()): ?>
                     <option value="<?= $p['id'] ?>" <?= ($selected_promocion == $p['id']) ? 'selected' : '' ?>>
@@ -114,6 +114,8 @@ $promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1
                 <?php endwhile; ?>
             </select>
         </div>
+
+        <div id="info-descuento" style="margin-top: 10px; color: #d4af37; font-weight: bold;"></div>
 
         <!-- Fecha deseada -->
         <div class="form-group">
