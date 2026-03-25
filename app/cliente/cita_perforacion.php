@@ -14,9 +14,13 @@ $materiales = $conn->query("SELECT id, nombre FROM materiales_perforacion ORDER 
 $selected_residente = isset($_GET['residente_id']) ? intval($_GET['residente_id']) : ($residente_pre ?? 0);
 $selected_zona_perf = isset($_GET['zona_perforacion_id']) ? intval($_GET['zona_perforacion_id']) : 0;
 $selected_material = isset($_GET['material_id']) ? intval($_GET['material_id']) : 0;
+$selected_promocion = isset($_GET['promocion_id']) ? intval($_GET['promocion_id']) : 0;
 $fecha_value = isset($_GET['fecha_deseada']) ? $_GET['fecha_deseada'] : '';
 $hora_value = isset($_GET['hora_deseada']) ? $_GET['hora_deseada'] : '';
 $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion']) : '';
+
+// Obtener promociones activas
+$promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1 ORDER BY tipo");
 ?>
 
 <div class="formulario-cita">
@@ -69,6 +73,19 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
             </select>
         </div>
 
+        <!-- Promociones (opcional) -->
+        <div class="form-group">
+            <label>¿Tienes una promoción?</label>
+            <select name="promocion_id">
+                <option value="">-- Ninguna --</option>
+                <?php while ($p = $promociones->fetch_assoc()): ?>
+                    <option value="<?= $p['id'] ?>" <?= ($selected_promocion == $p['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($p['nombre']) ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
         <!-- Fecha deseada -->
         <div class="form-group">
             <label>Fecha deseada:</label>
@@ -78,8 +95,7 @@ $descripcion_value = isset($_GET['descripcion']) ? urldecode($_GET['descripcion'
         <!-- Hora deseada -->
         <div class="form-group">
             <label>Hora deseada (10:00 a 22:00):</label>
-            <input type="time" name="hora_deseada" id="hora_deseada" 
-                min="10:00" max="22:00" step="1800" required>
+            <input type="time" name="hora_deseada" id="hora_deseada" min="10:00" max="22:00" value="<?= $hora_value ?>" required>
         </div>
 
         <!-- Descripción -->
