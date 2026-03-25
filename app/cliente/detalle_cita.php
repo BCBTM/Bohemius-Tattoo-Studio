@@ -1,6 +1,7 @@
 <?php
 // /app/cliente/detalle_cita.php
 require_once __DIR__ . '/../../config.php';
+session_start();
 
 // Solo clientes logueados
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
@@ -13,7 +14,7 @@ require_once ROOT_PATH . '/backend/conexion.php';
 $cita_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 $cliente_id = $_SESSION['usuario_id'];
 
-// Obtener datos de la cita, asegurando que pertenezca a este cliente
+// Obtener datos de la cita
 $sql = "SELECT c.*, 
                u.nombre as residente_nombre, u.email as residente_email, u.telefono as residente_telefono,
                r.instagram, r.facebook, r.twitter,
@@ -42,11 +43,12 @@ if (!$cita) {
     die("Cita no encontrada o no tienes permiso para verla.");
 }
 
-// Obtener archivos adjuntos (referencias)
+// Archivos adjuntos (referencias)
 $archivos = $conn->query("SELECT * FROM archivos_cita WHERE cita_id = $cita_id");
 
-// Obtener comprobante de pago si existe
+// Comprobante de pago
 $comprobante = $conn->query("SELECT * FROM comprobantes_pago WHERE cita_id = $cita_id ORDER BY fecha_subida DESC LIMIT 1")->fetch_assoc();
+
 include ROOT_PATH . '/includes/header.php';
 ?>
 
@@ -90,7 +92,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if ($archivos->num_rows > 0): ?>
     <div class="archivos-adjuntos">
-        <h3>Archivos de referencia que subiste</h3>
+        <h3>📎 Archivos de referencia que subiste</h3>
         <ul>
             <?php while ($a = $archivos->fetch_assoc()): ?>
                 <li>
@@ -127,7 +129,7 @@ include ROOT_PATH . '/includes/header.php';
                         <p><strong>Precio original:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
                         <p><strong>Descuento (<?= $cita['descuento'] ?>%):</strong> -$<?= number_format($cita['precio_estimado'] * $cita['descuento'] / 100, 2) ?></p>
                         <p><strong>Total a pagar:</strong> $<?= number_format($cita['precio_estimado'] * (100 - $cita['descuento']) / 100, 2) ?></p>
-                        <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * (100 - $cita['descuento']) / 100 * 0.5, 2) ?></p>
+                        <p><strong>Anticipo requerido (50% del total):</strong> $<?= number_format($cita['precio_estimado'] * (100 - $cita['descuento']) / 100 * 0.5, 2) ?></p>
                     <?php else: ?>
                         <p><strong>Precio estimado total:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
                         <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * 0.5, 2) ?></p>
@@ -137,12 +139,10 @@ include ROOT_PATH . '/includes/header.php';
                 <?php endif; ?>
                 <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
-                        <div class="form-group">
-                            <label>Selecciona el comprobante (imagen o PDF):</label>
-                            <div class="form-group">
-                                <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
-                            </div>
-                        </div>
+                    <div class="form-group">
+                        <label>Selecciona el comprobante (imagen o PDF):</label>
+                        <input type="file" name="comprobante" accept=".jpg,.jpeg,.png,.pdf" required>
+                    </div>
                     <button type="submit" class="btn">Subir comprobante</button>
                 </form>
             </div>
@@ -169,6 +169,9 @@ include ROOT_PATH . '/includes/header.php';
             <?php if ($comprobante): ?>
                 <p>Comprobante subido: <a href="<?= BASE_URL ?>/backend/ver_comprobante.php?file=<?= urlencode($comprobante['nombre_archivo']) ?>" target="_blank">Ver comprobante</a></p>
             <?php endif; ?>
+            <?php if ($cita['descuento'] > 0): ?>
+                <p><small>Se aplicó un descuento del <?= $cita['descuento'] ?>% en el precio final.</small></p>
+            <?php endif; ?>
 
         <?php elseif ($cita['estado'] == 'rechazada'): ?>
             <p>Lo sentimos, tu cita fue rechazada. Puedes contactar al residente para más detalles.</p>
@@ -179,30 +182,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php endif; ?>
     </div>
 
-    <p><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php" class="btn-volver">← Volver</a></p>
+    <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
 </div>
-
-<style>
-
-/* Ocultar el input original */
-.custom-file input[type="file"] {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-button.btn-cancelar {
-    background-color: #000000;
-    color: #ffffff;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 20px;
-}
-</style>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
