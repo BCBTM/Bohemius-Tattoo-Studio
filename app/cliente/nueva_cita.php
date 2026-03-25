@@ -63,9 +63,8 @@ include ROOT_PATH . '/includes/header.php';
         <form method="GET" action="" id="serviceForm">
             <select name="servicio" id="servicio" required onchange="this.form.submit()">
                 <option value="">-- Elige un servicio --</option>
-                <option value="tatuaje">Tatuaje</option>
-                <option value="perforacion">Perforación</option>
-                <option value="promocion">Promoción</option>
+                <option value="tatuaje" <?= (isset($_GET['servicio']) && $_GET['servicio'] == 'tatuaje') ? 'selected' : '' ?>>Tatuaje</option>
+                <option value="perforacion" <?= (isset($_GET['servicio']) && $_GET['servicio'] == 'perforacion') ? 'selected' : '' ?>>Perforación</option>
             </select>
             <noscript><button type="submit">Ir</button></noscript>
         </form>
