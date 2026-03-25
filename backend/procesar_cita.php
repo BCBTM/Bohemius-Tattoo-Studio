@@ -114,6 +114,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        if ($discount > 0) {
+            $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
+            $stmt_update->bind_param("ii", $discount, $cita_id);
+            $stmt_update->execute();
+            echo "Descuento actualizado a $discount para cita $cita_id<br>";
+        } else {
+            echo "No se aplicó descuento para cita $cita_id<br>";
+        }
+        exit;
+
         // Procesar archivos adjuntos
         if (!empty($_FILES['archivos']['name'][0])) {
             $archivos = $_FILES['archivos'];
