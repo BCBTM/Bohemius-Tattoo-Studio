@@ -27,8 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithError($servicio, $error, $_POST);
     }
 
-    // Verificar disponibilidad del horario (mismo residente, misma fecha, misma hora exacta)
-    // Nota: en tu versión actual solo comparas hora exacta, no usas duración de 40 min.
+    // Verificar disponibilidad (hora exacta)
     if ($residente_id && $fecha_deseada && $hora_deseada) {
         $stmt_check = $conn->prepare("SELECT id FROM citas 
                                        WHERE residente_id = ? 
@@ -88,8 +87,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $cita_id = $stmt->insert_id;
         $stmt->close();
+        // LOG para depurar
+        file_put_contents(__DIR__ . '/debug.log', "Iniciando cálculo de descuento para cita ID $cita_id, promocion_id: $promocion_id\n", FILE_APPEND);
 
-        // ========== CALCULAR DESCUENTO (si se eligió promoción) ==========
+        // ========== CALCULAR DESCUENTO ==========
         if ($promocion_id) {
             $stmt_promo = $conn->prepare("SELECT nombre FROM promociones WHERE id = ?");
             $stmt_promo->bind_param("i", $promocion_id);
@@ -98,31 +99,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt_promo->close();
 
             if ($promo && $promo['nombre'] == 'Tarjeta de Cliente Frecuente') {
-                // Contar citas completadas o confirmadas del cliente (no incluye la actual)
+                // Contar citas completadas o confirmadas del cliente (sin incluir esta)
                 $stmt_count = $conn->prepare("SELECT COUNT(*) as total FROM citas WHERE cliente_id = ? AND estado IN ('completada', 'confirmada')");
                 $stmt_count->bind_param("i", $cliente_id);
                 $stmt_count->execute();
                 $count = $stmt_count->get_result()->fetch_assoc()['total'];
                 $discount = min(floor($count * 10), 50);
+                file_put_contents(__DIR__ . '/debug.log', "Cliente $cliente_id tiene $count citas previas, descuento calculado: $discount\n", FILE_APPEND);
                 if ($discount > 0) {
                     $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
                     $stmt_update->bind_param("ii", $discount, $cita_id);
                     $stmt_update->execute();
                     $stmt_update->close();
                 }
+                file_put_contents(__DIR__ . '/debug.log', "Descuento guardado en cita $cita_id: $discount\n", FILE_APPEND);
                 $stmt_count->close();
             }
         }
-
-        if ($discount > 0) {
-            $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
-            $stmt_update->bind_param("ii", $discount, $cita_id);
-            $stmt_update->execute();
-            echo "Descuento actualizado a $discount para cita $cita_id<br>";
-        } else {
-            echo "No se aplicó descuento para cita $cita_id<br>";
-        }
-        exit;
 
         // Procesar archivos adjuntos
         if (!empty($_FILES['archivos']['name'][0])) {
@@ -151,8 +144,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $conn->commit();
 
-        // Notificar al residente (opcional – ya lo tienes en otra parte, pero si quieres mantenerlo)
-        // Si no lo tienes, puedes añadir aquí la notificación in-app y email.
+        // Notificación al residente (opcional, puedes mantener la que ya tenías)
+        // Aquí puedes llamar a tu función de notificación in-app y email si lo deseas.
 
         header("Location: " . BASE_URL . "/app/cliente/mis_citas.php?mensaje=ok");
         exit;
@@ -167,10 +160,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// Función para redirigir con error y datos del formulario
 function redirectWithError($servicio, $error, $postData) {
     $url = BASE_URL . "/app/cliente/nueva_cita.php?servicio=" . $servicio . "&error=" . urlencode($error);
-    // Pasar todos los campos necesarios para rellenar el formulario
     foreach ($postData as $key => $value) {
         if ($key != 'accion' && $key != 'servicio') {
             $url .= "&" . $key . "=" . urlencode($value);
