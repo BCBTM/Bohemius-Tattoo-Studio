@@ -80,12 +80,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         elseif ($servicio == 'promocion') {
             $promocion_id = intval($_POST['promocion_id']);
+            $servicio_detalle = $_POST['servicio_detalle']; // 'tatuaje' o 'perforacion'
 
+            // Campos comunes de la cita
             $stmt = $conn->prepare("INSERT INTO citas 
                 (cliente_id, residente_id, servicio_id, promocion_id, fecha_deseada, hora_deseada, descripcion, estado)
                 VALUES (?, ?, ?, ?, ?, ?, ?, 'pendiente_residente')");
-            $servicio_id = 3;
+            $servicio_id = 3; // ID de servicios para promociones
             $stmt->bind_param("iiiisss", $cliente_id, $residente_id, $servicio_id, $promocion_id, $fecha_deseada, $hora_deseada, $descripcion);
+            $stmt->execute();
+            $cita_id = $stmt->insert_id;
+            $stmt->close();
+
+            // Si se eligió tatuaje, guardar los campos correspondientes
+            if ($servicio_detalle == 'tatuaje') {
+                $medida_id = intval($_POST['medida_id'] ?? 0);
+                $zona_id = intval($_POST['zona_id'] ?? 0);
+                $dificultad_id = intval($_POST['dificultad_id'] ?? 0);
+                if ($medida_id && $zona_id && $dificultad_id) {
+                    $stmt_up = $conn->prepare("UPDATE citas SET medida_tatuaje_id = ?, zona_tatuaje_id = ?, dificultad_tatuaje_id = ? WHERE id = ?");
+                    $stmt_up->bind_param("iiii", $medida_id, $zona_id, $dificultad_id, $cita_id);
+                    $stmt_up->execute();
+                    $stmt_up->close();
+                }
+            }
+            elseif ($servicio_detalle == 'perforacion') {
+                $zona_perf_id = intval($_POST['zona_perforacion_id'] ?? 0);
+                $material_id = intval($_POST['material_id'] ?? 0);
+                if ($zona_perf_id && $material_id) {
+                    $stmt_up = $conn->prepare("UPDATE citas SET zona_perforacion_id = ?, material_perforacion_id = ? WHERE id = ?");
+                    $stmt_up->bind_param("iii", $zona_perf_id, $material_id, $cita_id);
+                    $stmt_up->execute();
+                    $stmt_up->close();
+                }
+            }
+
+            // Calcular descuento para Tarjeta de Cliente Frecuente
+            $stmt_promo = $conn->prepare("SELECT nombre FROM promociones WHERE id = ?");
+            $stmt_promo->bind_param("i", $promocion_id);
+            $stmt_promo->execute();
+            $promo = $stmt_promo->get_result()->fetch_assoc();
+            $stmt_promo->close();
+            if ($promo && $promo['nombre'] == 'Tarjeta de Cliente Frecuente') {
+                $stmt_count = $conn->prepare("SELECT COUNT(*) as total FROM citas WHERE cliente_id = ? AND estado IN ('completada', 'confirmada')");
+                $stmt_count->bind_param("i", $cliente_id);
+                $stmt_count->execute();
+                $count = $stmt_count->get_result()->fetch_assoc()['total'];
+                $discount = min(floor($count * 10), 50);
+                $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
+                $stmt_update->bind_param("ii", $discount, $cita_id);
+                $stmt_update->execute();
+                $stmt_update->close();
+            }
         }
 
         if (!$stmt->execute()) {
