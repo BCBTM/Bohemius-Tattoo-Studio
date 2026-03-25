@@ -122,10 +122,14 @@ include ROOT_PATH . '/includes/header.php';
             <div class="subir-comprobante">
                 <h3>Subir comprobante de pago</h3>
                 <p>El residente te ha confirmado la cita.</p>
-                <?php if (!empty($cita['precio_estimado'])): ?>
-                    <p><strong>Precio estimado total:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
-                    <p><strong>Anticipo requerido (50%):</strong> $<?= number_format($cita['precio_estimado'] * 0.5, 2) ?></p>
-                    <p>Realiza el anticipo y sube el comprobante aquí.</p>
+                <?php if ($cita['precio_estimado']): ?>
+                    <?php if ($cita['descuento'] > 0): ?>
+                        <p><strong>Precio original:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
+                        <p><strong>Descuento (<?= $cita['descuento'] ?>%):</strong> -$<?= number_format($cita['precio_estimado'] * $cita['descuento'] / 100, 2) ?></p>
+                        <p><strong>Total a pagar:</strong> $<?= number_format($cita['precio_estimado'] * (100 - $cita['descuento']) / 100, 2) ?></p>
+                    <?php else: ?>
+                        <p><strong>Precio estimado:</strong> $<?= number_format($cita['precio_estimado'], 2) ?></p>
+                    <?php endif; ?>
                 <?php else: ?>
                     <p>El residente aún no ha asignado un precio. Espera su confirmación.</p>
                 <?php endif; ?>
