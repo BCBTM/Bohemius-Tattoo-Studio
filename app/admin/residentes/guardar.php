@@ -2,6 +2,7 @@
 // /app/admin/residentes/guardar.php
 require_once __DIR__ . '/../../../config.php';
 
+
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
@@ -9,44 +10,29 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 1) {
 
 require_once ROOT_PATH . '/backend/conexion.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['accion'] === 'agregar') {
-    $nombre = trim($_POST['nombre']);
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
-    $telefono = trim($_POST['telefono'] ?? '');
-    $especialidad = $_POST['especialidad'];
-    $descripcion = trim($_POST['descripcion'] ?? '');
-    $instagram = trim($_POST['instagram'] ?? '');
-    $facebook = trim($_POST['facebook'] ?? '');
-    $twitter = trim($_POST['twitter'] ?? '');
+$id = intval($_POST['id']);
+$nombre = trim($_POST['nombre']);
+$email = trim($_POST['email']);
+$telefono = trim($_POST['telefono']);
+$especialidad = $_POST['especialidad'];
+$descripcion = trim($_POST['descripcion']);
+$instagram = trim($_POST['instagram']);
+$facebook = trim($_POST['facebook']);
+$twitter = trim($_POST['twitter']);
+$cuenta_pago = trim($_POST['cuenta_pago']);
 
-    // Validar que no esté vacío
-    if (empty($nombre) || empty($email) || empty($password)) {
-        die("Faltan campos obligatorios.");
-    }
+// Actualizar usuarios
+$stmt = $conn->prepare("UPDATE usuarios SET nombre = ?, email = ?, telefono = ? WHERE id = ?");
+$stmt->bind_param("sssi", $nombre, $email, $telefono, $id);
+$stmt->execute();
+$stmt->close();
 
-    // Hashear contraseña
-    $password_hashed = password_hash($password, PASSWORD_DEFAULT);
+// Actualizar residentes (incluyendo cuenta_pago)
+$stmt = $conn->prepare("UPDATE residentes SET especialidad = ?, descripcion = ?, instagram = ?, facebook = ?, twitter = ?, cuenta_pago = ? WHERE usuario_id = ?");
+$stmt->bind_param("ssssssi", $especialidad, $descripcion, $instagram, $facebook, $twitter, $cuenta_pago, $id);
+$stmt->execute();
+$stmt->close();
 
-    // Insertar en usuarios
-    $stmt = $conn->prepare("INSERT INTO usuarios (rol_id, nombre, email, password, telefono) VALUES (2, ?, ?, ?, ?)");
-    $stmt->bind_param("ssss", $nombre, $email, $password_hashed, $telefono);
-    $stmt->execute();
-    $usuario_id = $stmt->insert_id;
-    $stmt->close();
-
-    // Insertar en residentes
-    $stmt = $conn->prepare("INSERT INTO residentes (usuario_id, especialidad, descripcion, instagram, facebook, twitter, fecha_inicio) VALUES (?, ?, ?, ?, ?, ?, CURDATE())");
-    $stmt->bind_param("isssss", $usuario_id, $especialidad, $descripcion, $instagram, $facebook, $twitter);
-    $stmt->execute();
-    $stmt->close();
-
-    // Redirigir al listado con mensaje de éxito
-    header("Location: index.php?success=agregado");
-    exit;
-} else {
-    // Si no es POST o no es la acción correcta, redirigir al listado
-    header("Location: index.php");
-    exit;
-}
+header("Location: index.php?mensaje=ok");
+exit;
 ?>
