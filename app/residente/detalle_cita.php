@@ -161,4 +161,5 @@ include ROOT_PATH . '/includes/header.php';
     <p><a href="<?= BASE_URL ?>/app/residente/citas.php" class="btn-volver">← Volver</a></p>
 </div>
 
+
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
