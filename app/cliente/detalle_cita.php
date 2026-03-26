@@ -61,8 +61,7 @@ include ROOT_PATH . '/includes/header.php';
             <p><strong>Email:</strong> <?= htmlspecialchars($cita['residente_email'] ?? 'No disponible') ?></p>
             <p><strong>Teléfono:</strong> <?= htmlspecialchars($cita['residente_telefono'] ?? 'No disponible') ?></p>
             <?php if (!empty($cita['instagram'])): ?>
-                <p><strong>Instagram:</strong> <a href="<?= htmlspecialchars($cita['instagram']) ?>" target="_blank"><?= htmlspecialchars($cita['instagram']) ?></a></p>
-            <?php endif; ?>
+                <a href="<?= htmlspecialchars($cita['instagram']) ?>" target="_blank">Instagram: @<?= basename(parse_url($cita['instagram'], PHP_URL_PATH)) ?></a>            <?php endif; ?>
         <?php else: ?>
             <p>Residente no asignado aún.</p>
         <?php endif; ?>
