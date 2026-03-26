@@ -129,3 +129,13 @@
 .btn-cancel:hover {
     background-color: #000000;
 }
+.social-link {
+    color: #000;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: #d4af37;
+    text-decoration: underline;
+}
