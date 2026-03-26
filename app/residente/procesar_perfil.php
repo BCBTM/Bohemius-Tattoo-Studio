@@ -3,7 +3,6 @@
 require_once __DIR__ . '/../../config.php';
 session_start();
 
-// Verificar que sea residente
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
@@ -11,69 +10,74 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
 
 require_once ROOT_PATH . '/backend/conexion.php';
 
-$residente_id = $_SESSION['usuario_id']; // O el id del residente en la tabla residentes
+$usuario_id = $_SESSION['usuario_id'];
 
-// Recoger datos del formulario
-$nombre = trim($_POST['nombre'] ?? '');
-$email = trim($_POST['email'] ?? '');
-$telefono = trim($_POST['telefono'] ?? '');
-$especialidad = $_POST['especialidad'] ?? '';
-$descripcion = trim($_POST['descripcion'] ?? '');
-$instagram = trim($_POST['instagram'] ?? '');
-$facebook = trim($_POST['facebook'] ?? '');
-$twitter = trim($_POST['twitter'] ?? '');
+$nombre = trim($_POST['nombre']);
+$email = trim($_POST['email']);
+$telefono = trim($_POST['telefono']);
+$especialidad = $_POST['especialidad'];
+$descripcion = trim($_POST['descripcion']);
+$instagram = trim($_POST['instagram']);
+$facebook = trim($_POST['facebook']);
+$twitter = trim($_POST['twitter']);
+$cuenta_pago = trim($_POST['cuenta_pago']);
 
 // Actualizar tabla usuarios
 $stmt = $conn->prepare("UPDATE usuarios SET nombre = ?, email = ?, telefono = ? WHERE id = ?");
-$stmt->bind_param("sssi", $nombre, $email, $telefono, $residente_id);
+$stmt->bind_param("sssi", $nombre, $email, $telefono, $usuario_id);
 $stmt->execute();
 $stmt->close();
 
-// Actualizar tabla residentes
-$stmt = $conn->prepare("UPDATE residentes SET especialidad = ?, descripcion = ?, instagram = ?, facebook = ?, twitter = ? WHERE usuario_id = ?");
-$stmt->bind_param("sssssi", $especialidad, $descripcion, $instagram, $facebook, $twitter, $residente_id);
-$stmt->execute();
-$stmt->close();
-
-// ---- PROCESAR SUBIDA DE FOTO DE PERFIL ----
-if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
+// Manejo de foto de perfil
+$foto_perfil = null;
+if (!empty($_FILES['foto']['name'])) {
     $archivo = $_FILES['foto'];
-    $nombre_original = $archivo['name'];
     $tipo = $archivo['type'];
     $tmp_name = $archivo['tmp_name'];
     $error = $archivo['error'];
     $size = $archivo['size'];
 
-    // Validaciones
     $permitidos = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    $max_size = 5 * 1024 * 1024; // 5MB
+    $max_size = 5 * 1024 * 1024;
 
-    if (!in_array($tipo, $permitidos)) {
-        die("Tipo de archivo no permitido. Solo JPG, PNG, GIF o WEBP.");
-    }
-    if ($size > $max_size) {
-        die("El archivo excede el tamaño máximo de 5MB.");
-    }
+    if ($error === UPLOAD_ERR_OK && in_array($tipo, $permitidos) && $size <= $max_size) {
+        $extension = pathinfo($archivo['name'], PATHINFO_EXTENSION);
+        $nombre_unico = 'residente_' . $usuario_id . '_' . time() . '.' . $extension;
+        $ruta_destino = UPLOAD_PATH . 'perfiles/' . $nombre_unico;
+        $ruta_bd = 'perfiles/' . $nombre_unico;
 
-    // Generar nombre único
-    $extension = pathinfo($nombre_original, PATHINFO_EXTENSION);
-    $nombre_unico = 'residente_' . $residente_id . '_' . time() . '.' . $extension;
-    $ruta_destino = UPLOAD_PATH . 'perfiles/' . $nombre_unico;
-    $ruta_bd = 'perfiles/' . $nombre_unico;
-
-    // Mover archivo
-    if (move_uploaded_file($tmp_name, $ruta_destino)) {
-        // Actualizar la BD con la nueva ruta
-        $stmt = $conn->prepare("UPDATE residentes SET foto_perfil = ? WHERE usuario_id = ?");
-        $stmt->bind_param("si", $ruta_bd, $residente_id);
-        $stmt->execute();
-        $stmt->close();
-    } else {
-        die("Error al mover el archivo subido.");
+        if (move_uploaded_file($tmp_name, $ruta_destino)) {
+            $foto_perfil = $ruta_bd;
+        }
     }
 }
 
-// Redirigir de vuelta al perfil con mensaje de éxito
-header("Location: perfil.php?success=1");
+// Actualizar residentes (incluyendo cuenta_pago)
+$sql = "UPDATE residentes SET especialidad = ?, descripcion = ?, instagram = ?, facebook = ?, twitter = ?";
+$params = [$especialidad, $descripcion, $instagram, $facebook, $twitter];
+$types = "sssss";
+
+if ($foto_perfil !== null) {
+    $sql .= ", foto_perfil = ?";
+    $params[] = $foto_perfil;
+    $types .= "s";
+}
+$sql .= ", cuenta_pago = ?";
+$params[] = $cuenta_pago;
+$types .= "s";
+
+$sql .= " WHERE usuario_id = ?";
+$params[] = $usuario_id;
+$types .= "i";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param($types, ...$params);
+$stmt->execute();
+$stmt->close();
+
+// Actualizar nombre en sesión
+$_SESSION['nombre'] = $nombre;
+
+header("Location: perfil.php?mensaje=ok");
 exit;
 ?>
