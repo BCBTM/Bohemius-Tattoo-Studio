@@ -1,7 +1,6 @@
 <?php
 // /app/cliente/detalle_cita.php
 require_once __DIR__ . '/../../config.php';
-session_start();
 
 // Solo clientes logueados
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
@@ -17,7 +16,7 @@ $cliente_id = $_SESSION['usuario_id'];
 // Obtener datos de la cita
 $sql = "SELECT c.*, 
                u.nombre as residente_nombre, u.email as residente_email, u.telefono as residente_telefono,
-               r.instagram, r.facebook, r.twitter,
+               r.instagram, r.facebook, r.twitter, r.cuenta_pago,
                s.nombre as servicio_nombre,
                m.nombre as medida, z.nombre as zona, d.nombre as dificultad,
                zp.nombre as zona_perforacion, mp.nombre as material,
@@ -92,7 +91,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if ($archivos->num_rows > 0): ?>
     <div class="archivos-adjuntos">
-        <h3>Archivos de referencia que subiste</h3>
+        <h3>📎 Archivos de referencia que subiste</h3>
         <ul>
             <?php while ($a = $archivos->fetch_assoc()): ?>
                 <li>
@@ -137,6 +136,14 @@ include ROOT_PATH . '/includes/header.php';
                 <?php else: ?>
                     <p>El residente aún no ha asignado un precio. Espera su confirmación.</p>
                 <?php endif; ?>
+
+                <?php if (!empty($cita['cuenta_pago'])): ?>
+                    <div class="datos-pago">
+                        <h4>Datos para realizar el anticipo</h4>
+                        <p><?= nl2br(htmlspecialchars($cita['cuenta_pago'])) ?></p>
+                    </div>
+                <?php endif; ?>
+
                 <form action="<?= BASE_URL ?>/backend/subir_comprobante.php" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="cita_id" value="<?= $cita_id ?>">
                     <div class="form-group">
@@ -147,7 +154,6 @@ include ROOT_PATH . '/includes/header.php';
                 </form>
             </div>
 
-            <!-- Botón de cancelar también en pendiente_anticipo -->
             <div class="cancelar-cita">
                 <hr>
                 <p>¿Cambiaste de opinión o el precio no te conviene? Puedes cancelar la cita.</p>
@@ -160,7 +166,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php elseif ($cita['estado'] == 'pendiente_residente'): ?>
             <?php if (!empty($cita['promocion_id'])): ?>
                 <div class="alert alert-info">
-                    <strong>Promoción seleccionada:</strong> Se aplicará un descuento al precio final una vez que el residente confirme la cita.
+                    🎉 <strong>Promoción seleccionada:</strong> Se aplicará un descuento al precio final una vez que el residente confirme la cita.
                 </div>
             <?php endif; ?>
             <p>El residente aún no ha respondido a tu solicitud. Puedes cancelarla si lo deseas.</p>
