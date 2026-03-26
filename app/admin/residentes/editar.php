@@ -17,7 +17,7 @@ if (!$id) {
 
 // Obtener datos del residente
 $stmt = $conn->prepare("SELECT u.id, u.nombre, u.email, u.telefono,
-                               r.especialidad, r.descripcion, r.instagram, r.facebook, r.twitter, r.cuenta_pago
+                               r.especialidad, r.descripcion, r.instagram, r.facebook, r.cuenta_pago
                         FROM usuarios u
                         INNER JOIN residentes r ON u.id = r.usuario_id
                         WHERE u.id = ? AND u.rol_id = 2");
