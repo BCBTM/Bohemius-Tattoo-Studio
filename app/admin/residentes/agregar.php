@@ -55,6 +55,12 @@ include ROOT_PATH . '/includes/header.php';
         </div>
 
         <div class="form-group">
+            <label>Cuenta para pagos (datos bancarios):</label>
+            <textarea name="cuenta_pago" rows="3" placeholder="Ej: Banco X, cuenta: 123456789, CLABE: ..."></textarea>
+            <small>Esta información se mostrará al cliente cuando deba realizar el anticipo.</small>
+        </div>
+
+        <div class="form-group">
             <label>Instagram (opcional):</label>
             <input type="url" name="instagram" placeholder="https://instagram.com/usuario">
         </div>
@@ -63,12 +69,6 @@ include ROOT_PATH . '/includes/header.php';
             <label>Facebook (opcional):</label>
             <input type="url" name="facebook" placeholder="https://facebook.com/usuario">
         </div>
-
-        <div class="form-group">
-            <label>Twitter (opcional):</label>
-            <input type="url" name="twitter" placeholder="https://twitter.com/usuario">
-        </div>
-
         <button type="submit" class="btn">Confirmar</button>
     </form>
 </div>
