@@ -193,7 +193,19 @@ include ROOT_PATH . '/includes/header.php';
         <?php endif; ?>
     </div>
 
-    <p><a href="javascript:history.back()" class="btn-volver">← Volver</a></p>
+    <p><a href="<?= BASE_URL ?>/app/cliente/mis_citas.php" class="btn-volver">← Volver</a></p>
 </div>
+<style>
+.btn-cancelar{
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    font-family: 'Alatsi', sans-serif;
+}
+</style>
 
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
