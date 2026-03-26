@@ -1,6 +1,7 @@
 <?php
 // /app/residente/perfil.php
 require_once __DIR__ . '/../../config.php';
+session_start();
 
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
     header("Location: " . BASE_URL . "/index.php");
@@ -14,7 +15,7 @@ $usuario_id = $_SESSION['usuario_id'];
 // Obtener datos actuales
 $stmt = $conn->prepare("SELECT u.nombre, u.email, u.telefono,
                                r.especialidad, r.descripcion, r.foto_perfil,
-                               r.instagram, r.facebook, r.twitter
+                               r.instagram, r.facebook, r.twitter, r.cuenta_pago
                         FROM usuarios u
                         INNER JOIN residentes r ON u.id = r.usuario_id
                         WHERE u.id = ?");
@@ -30,7 +31,7 @@ include ROOT_PATH . '/includes/header.php';
 <div class="residente-panel">
     <h1>Editar Perfil</h1>
     <form action="procesar_perfil.php" method="POST" enctype="multipart/form-data">
-            <div class="form-group">
+        <div class="form-group">
             <label>Nombre completo:</label>
             <input type="text" name="nombre" value="<?= htmlspecialchars($residente['nombre']) ?>" required>
         </div>
@@ -55,6 +56,11 @@ include ROOT_PATH . '/includes/header.php';
             <textarea name="descripcion" rows="5"><?= htmlspecialchars($residente['descripcion'] ?? '') ?></textarea>
         </div>
         <div class="form-group">
+            <label>Cuenta para pagos (datos bancarios):</label>
+            <textarea name="cuenta_pago" rows="3" placeholder="Ej: Banco X, cuenta: 123456789, CLABE: ..."><?= htmlspecialchars($residente['cuenta_pago'] ?? '') ?></textarea>
+            <small>Esta información se mostrará al cliente cuando deba realizar el anticipo.</small>
+        </div>
+        <div class="form-group">
             <?php if (!empty($residente['foto_perfil'])): ?>
                 <img src="<?= BASE_URL ?>/ver_perfil.php?file=<?= urlencode($residente['foto_perfil']) ?>" alt="Foto de perfil" width="150">
             <?php else: ?>
@@ -75,7 +81,6 @@ include ROOT_PATH . '/includes/header.php';
         <a href="index.php" class="btn-cancel">Cancelar</a>
     </form>
 </div>
-
 <style> 
 .btn-cancel {
     background-color: #000000;
@@ -89,8 +94,5 @@ include ROOT_PATH . '/includes/header.php';
 .btn-cancel:hover {
     background-color: #000000;
 }
-
-
 </style>
-
 <?php include ROOT_PATH . '/includes/footer.php'; ?>
