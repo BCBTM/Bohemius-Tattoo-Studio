@@ -42,7 +42,6 @@ include ROOT_PATH . '/includes/header.php';
         <p><strong>Descripción:</strong> <?= nl2br(htmlspecialchars($residente['descripcion'] ?? '')) ?></p>
         <p><strong>Instagram:</strong> <?= !empty($residente['instagram']) ? '<a href="'.htmlspecialchars($residente['instagram']).'" target="_blank">'.htmlspecialchars($residente['instagram']).'</a>' : 'No configurado' ?></p>
         <p><strong>Facebook:</strong> <?= !empty($residente['facebook']) ? '<a href="'.htmlspecialchars($residente['facebook']).'" target="_blank">'.htmlspecialchars($residente['facebook']).'</a>' : 'No configurado' ?></p>
-        <p><strong>Twitter:</strong> <?= !empty($residente['twitter']) ? '<a href="'.htmlspecialchars($residente['twitter']).'" target="_blank">'.htmlspecialchars($residente['twitter']).'</a>' : 'No configurado' ?></p>
         <p><strong>Fecha de registro:</strong> <?= date('d/m/Y', strtotime($residente['fecha_registro'])) ?></p>
         
     <div style="margin-bottom: 30px; margin-top: 30px;">
