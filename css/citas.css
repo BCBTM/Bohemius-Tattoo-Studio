@@ -148,3 +148,24 @@
     color: #000;
     border-color: #b8960c;
 }
+.btn-aceptar {
+    background-color: #d4af37;
+    color: #000;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    font-family: 'Alatsi', sans-serif;
+}
+.btn-rechazar {
+    background-color: #000000;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    font-family: 'Alatsi', sans-serif;
+
+}
