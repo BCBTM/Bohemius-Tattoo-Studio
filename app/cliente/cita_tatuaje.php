@@ -152,7 +152,7 @@ $promociones = $conn->query("SELECT id, nombre FROM promociones WHERE activo = 1
                     .then(response => response.json())
                     .then(data => {
                         if (data.descuento > 0) {
-                            descuentoDiv.innerHTML = `🎉 ¡Tienes un descuento del ${data.descuento}% por tus citas anteriores!`;
+                            descuentoDiv.innerHTML = `¡Tienes un descuento del ${data.descuento}% por tus citas anteriores!`;
                         } else {
                             descuentoDiv.innerHTML = '';
                         }
