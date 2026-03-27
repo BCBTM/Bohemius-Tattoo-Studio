@@ -7,6 +7,16 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 2) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
 }
+// Verificar si el usuario está activo
+$stmt = $conn->prepare("SELECT activo FROM usuarios WHERE id = ?");
+$stmt->bind_param("i", $_SESSION['usuario_id']);
+$stmt->execute();
+$activo = $stmt->get_result()->fetch_assoc()['activo'];
+if (!$activo) {
+    session_destroy();
+    header("Location: " . BASE_URL . "/backend/login.php?error=tu_cuenta_ha_sido_desactivada");
+    exit;
+}
 
 require_once ROOT_PATH . '/backend/conexion.php';
 
