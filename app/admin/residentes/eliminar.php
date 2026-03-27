@@ -11,18 +11,21 @@ require_once ROOT_PATH . '/backend/conexion.php';
 
 $id = intval($_GET['id'] ?? 0);
 if ($id <= 0) {
-    header("Location: index.php");
+    header("Location: index.php?error=ID inválido");
     exit;
 }
 
-// Eliminar residente (la tabla residentes tiene ON DELETE CASCADE desde usuario_id)
+// Eliminar usuario (cascada eliminará el residente)
 $stmt = $conn->prepare("DELETE FROM usuarios WHERE id = ? AND rol_id = 2");
 $stmt->bind_param("i", $id);
 if ($stmt->execute()) {
-    header("Location: index.php?mensaje=Residente eliminado correctamente");
+    $mensaje = "Residente eliminado correctamente";
+    header("Location: index.php?mensaje=" . urlencode($mensaje));
 } else {
-    header("Location: index.php?error=No se pudo eliminar: " . $conn->error);
+    $error = "No se pudo eliminar. Verifica que el residente exista.";
+    header("Location: index.php?error=" . urlencode($error));
 }
 $stmt->close();
 $conn->close();
 exit;
+?>
