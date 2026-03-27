@@ -13,12 +13,12 @@ $buscar = $_GET['buscar'] ?? '';
 $buscar = trim($buscar);
 
 // Consulta única con todos los campos necesarios
-$sql = "SELECT u.id, u.nombre, u.email, u.telefono, u.fecha_registro,
-               r.especialidad, r.descripcion, r.instagram, r.facebook, r.twitter, 
-               r.activo, r.fecha_inicio
+$sql = "SELECT u.id, u.nombre, u.email, u.telefono, u.fecha_registro, u.activo,
+               r.especialidad, r.descripcion, r.instagram, r.facebook, r.fecha_inicio
         FROM usuarios u
         INNER JOIN residentes r ON u.id = r.usuario_id
-        WHERE u.rol_id = 2";
+        WHERE u.rol_id = 2
+        ORDER BY u.fecha_registro DESC";
 
 // Aplicar filtro de búsqueda si existe
 if (!empty($buscar)) {
@@ -61,6 +61,7 @@ include ROOT_PATH . '/includes/header.php';
                 <th>Nombre</th>
                 <th>Rol</th>
                 <th>Fecha de Inicio</th>
+                <th>Estado</th>
                 <th>Acciones</th>
             </tr>
         </thead>
@@ -73,8 +74,19 @@ include ROOT_PATH . '/includes/header.php';
                     <?= !empty($r['fecha_inicio']) ? date('d/m/Y', strtotime($r['fecha_inicio'])) : 'No registrada' ?>
                 </td>
                 <td>
+                    <?php if ($r['activo']): ?>
+                        <span class="badge badge-success">Activo</span>
+                    <?php else: ?>
+                        <span class="badge badge-danger">Inactivo</span>
+                    <?php endif; ?>
+                </td>                
+                <td>
                     <a href="editar.php?id=<?= $r['id'] ?>" class="btn-small">Editar</a>
-                    <a href="desactivar.php?id=<?= $r['id'] ?>" class="btn-small" onclick="return confirm('¿Desactivar este residente? Solo podrá hacerlo si todas sus citas están completadas o rechazadas.')">Desactivar</a>
+                    <?php if ($r['activo']): ?>
+                        <a href="cambiar_estado.php?id=<?= $r['id'] ?>&accion=desactivar" class="btn-small btn-warning" onclick="return confirm('¿Desactivar este residente? Solo si no tiene citas pendientes.')">Desactivar</a>
+                    <?php else: ?>
+                        <a href="cambiar_estado.php?id=<?= $r['id'] ?>&accion=activar" class="btn-small btn-success">Activar</a>
+                    <?php endif; ?>
                 </td>
             </tr>
             <?php endforeach; ?>
