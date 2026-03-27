@@ -73,8 +73,8 @@ include ROOT_PATH . '/includes/header.php';
                     <?= !empty($r['fecha_inicio']) ? date('d/m/Y', strtotime($r['fecha_inicio'])) : 'No registrada' ?>
                 </td>
                 <td>
-                    <a href="editar.php?id=<?= $r['id'] ?>" class="btn-small">✏️ Editar</a>
-                    <a href="desactivar.php?id=<?= $r['id'] ?>" class="btn-small" onclick="return confirm('¿Desactivar este residente? Solo podrá hacerlo si todas sus citas están completadas o rechazadas.')">🗑️ Desactivar</a>
+                    <a href="editar.php?id=<?= $r['id'] ?>" class="btn-small">Editar</a>
+                    <a href="desactivar.php?id=<?= $r['id'] ?>" class="btn-small" onclick="return confirm('¿Desactivar este residente? Solo podrá hacerlo si todas sus citas están completadas o rechazadas.')">Desactivar</a>
                 </td>
             </tr>
             <?php endforeach; ?>
