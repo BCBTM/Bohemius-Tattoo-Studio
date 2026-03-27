@@ -14,7 +14,7 @@ $sql = "SELECT t.id, t.titulo, t.descripcion, t.tipo, t.precio, t.duracion,
         FROM trabajos t
         INNER JOIN residentes r ON t.residente_id = r.id
         INNER JOIN usuarios u ON r.usuario_id = u.id
-        WHERE t.activo = 1";
+        WHERE t.activo = 1 AND u.activo = 1";
 
 if ($tipo_filtro != 'todos') {
     $sql .= " AND t.tipo = ?";
