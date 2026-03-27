@@ -15,7 +15,7 @@ if (!$residente_id) {
 $stmt = $conn->prepare("SELECT u.id, u.nombre, u.telefono, r.especialidad, r.descripcion, r.instagram, r.facebook
                         FROM usuarios u
                         INNER JOIN residentes r ON u.id = r.usuario_id
-                        WHERE u.id = ? AND u.rol_id = 2");
+                        WHERE u.id = ? AND u.rol_id = 2 AND u.activo = 1");
 $stmt->bind_param("i", $residente_id);
 $stmt->execute();
 $result = $stmt->get_result();
