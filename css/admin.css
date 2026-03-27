@@ -701,3 +701,26 @@ p {
 .form-actions .btn-cancel {
     flex: 0 0 auto;  /* no se expanden */
 }
+
+.badge-success {
+    background-color: #28a745;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+.badge-danger {
+    background-color: #dc3545;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+.btn-success {
+    background-color: #28a745;
+    color: white;
+}
