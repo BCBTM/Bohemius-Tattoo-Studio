@@ -1,27 +1,35 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 require_once __DIR__ . '/../config.php';
+
+if (!isset($_SESSION['usuario_id'])) {
+    die("No autorizado: inicia sesión.");
+}
 
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
-    http_response_code(400);
-    exit;
+    die("No se especificó archivo.");
 }
 
-// Permitir solo rutas dentro de la carpeta "citas/"
+echo "Archivo solicitado: " . htmlspecialchars($file) . "<br>";
+
+// Validar que esté dentro de citas/
 if (!preg_match('#^citas/[a-zA-Z0-9_\.-]+$#', $file)) {
-    http_response_code(403);
-    exit;
+    die("Ruta no permitida.");
 }
 
-$ruta = UPLOAD_PATH . $file;
+$ruta_completa = UPLOAD_PATH . $file;
+echo "Ruta completa esperada: " . $ruta_completa . "<br>";
 
-if (!file_exists($ruta)) {
-    http_response_code(404);
-    exit;
+if (!file_exists($ruta_completa)) {
+    die("El archivo no existe en el servidor.");
 }
 
-ob_clean();
-header('Content-Type: ' . mime_content_type($ruta));
-header('Content-Length: ' . filesize($ruta));
-readfile($ruta);
+// Si llega hasta aquí, mostrar la imagen
+header('Content-Type: ' . mime_content_type($ruta_completa));
+header('Content-Length: ' . filesize($ruta_completa));
+readfile($ruta_completa);
 exit;
+?>
