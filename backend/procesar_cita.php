@@ -3,6 +3,9 @@
 require_once __DIR__ . '/../config.php';
 session_start();
 
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 if (!isset($_SESSION['usuario_id']) || $_SESSION['rol_id'] != 3) {
     header("Location: " . BASE_URL . "/index.php");
     exit;
@@ -115,9 +118,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt_update = $conn->prepare("UPDATE citas SET descuento = ? WHERE id = ?");
                     $stmt_update->bind_param("ii", $discount, $cita_id);
                     if ($stmt_update->execute()) {
-                        file_put_contents(__DIR__ . '/debug.log', "✅ Descuento $discount guardado para cita $cita_id\n", FILE_APPEND);
+                        file_put_contents(__DIR__ . '/debug.log', "Descuento $discount guardado para cita $cita_id\n", FILE_APPEND);
                     } else {
-                        file_put_contents(__DIR__ . '/debug.log', "❌ Error al guardar descuento: " . $stmt_update->error . "\n", FILE_APPEND);
+                        file_put_contents(__DIR__ . '/debug.log', "Error al guardar descuento: " . $stmt_update->error . "\n", FILE_APPEND);
                     }
                     $stmt_update->close();
                 } else {
@@ -143,9 +146,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nombre_unico = 'cita_' . $cita_id . '_' . time() . '_' . $i . '.' . $extension;
                     $ruta_destino = UPLOAD_PATH . 'citas/' . $nombre_unico;
                     $ruta_bd = 'citas/' . $nombre_unico;
+
+                    if (move_uploaded_file($archivos['tmp_name'][$i], $ruta_destino)) {
+                        $stmt_img = $conn->prepare("INSERT INTO archivos_cita (cita_id, nombre_archivo, tipo_archivo) VALUES (?, ?, ?)");
+                        $tipo = $archivos['type'][$i];
+                        $stmt_img->bind_param("iss", $cita_id, $ruta_bd, $tipo);
+                        $stmt_img->execute();
+                        $stmt_img->close();
+                        $contador++;
+                    }
                 }
             }
-            exit; // Para ver la salida antes de redirigir
         }
 
         $conn->commit();
