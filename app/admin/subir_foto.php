@@ -46,7 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['banner'])) {
     if (move_uploaded_file($archivo['tmp_name'], $ruta_destino)) {
         // Guardar solo el nombre en la BD
         $stmt = $conn->prepare("UPDATE info_estudio SET banner_principal = ? WHERE id = 1");
-        $stmt->bind_param("s", $nombre_unico);
+        $ruta_bd = 'banners/' . $nombre_unico;
+        $stmt->bind_param("s", $ruta_bd);
         if ($stmt->execute()) {
             header("Location: index.php?success=banner");
             exit;
