@@ -54,7 +54,7 @@ include ROOT_PATH . '/includes/header.php';
         <h2>Banner Principal</h2>
         <?php if (!empty($info['banner_principal'])): ?>
             <div class="current-banner">
-                <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode('banners/' . $banner_actual) ?>" style="max-width:300px;">
+                <img src="<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($info['banner_principal']) ?>" alt="Banner" style="max-width: 300px;">
             </div>
         <?php else: ?>
             <p>No hay banner actualmente.</p>
