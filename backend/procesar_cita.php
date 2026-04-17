@@ -143,20 +143,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $nombre_unico = 'cita_' . $cita_id . '_' . time() . '_' . $i . '.' . $extension;
                     $ruta_destino = UPLOAD_PATH . 'citas/' . $nombre_unico;
                     $ruta_bd = 'citas/' . $nombre_unico;
-
-                    // Depuración
-                    echo "Intentando guardar en: " . $ruta_destino . "<br>";
-                    echo "Tmp name: " . $archivos['tmp_name'][$i] . "<br>";
-
-                    if (move_uploaded_file($archivos['tmp_name'][$i], $ruta_destino)) {
-                        echo "Archivo movido correctamente.<br>";
-                        $stmt_img = $conn->prepare("INSERT INTO archivos_cita (cita_id, nombre_archivo, tipo_archivo) VALUES (?, ?, ?)");
-                        $tipo = $archivos['type'][$i];
-                        $stmt_img->bind_param("iss", $cita_id, $ruta_bd, $tipo);
-                        $stmt_img->execute();
-                        $stmt_img->close();
-                        $contador++;
-                    }
                 }
             }
             exit; // Para ver la salida antes de redirigir
