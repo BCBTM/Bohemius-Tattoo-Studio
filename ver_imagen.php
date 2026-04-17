@@ -1,6 +1,14 @@
 <?php
 require_once __DIR__ . '/config.php';
 
+// Permitir acceso público a banners
+if (strpos($file, 'banners/') === 0) {
+    // acceso libre
+} elseif (!isset($_SESSION['usuario_id'])) {
+    header('HTTP/1.0 403 Forbidden');
+    exit;
+}
+
 $file = $_GET['file'] ?? '';
 if (empty($file)) {
     http_response_code(400);
