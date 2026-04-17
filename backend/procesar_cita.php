@@ -156,8 +156,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $stmt_img->execute();
                         $stmt_img->close();
                         $contador++;
-                    } else {
-                        echo "Error al mover archivo: " . $archivos['error'][$i] . "<br>";
                     }
                 }
             }

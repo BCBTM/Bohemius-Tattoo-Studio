@@ -90,7 +90,7 @@ include ROOT_PATH . '/includes/header.php';
 
     <?php if ($archivos->num_rows > 0): ?>
     <div class="archivos-adjuntos">
-        <h3>📎 Archivos de referencia que subiste</h3>
+        <h3>Archivos de referencia que subiste</h3>
         <ul>
             <?php while ($a = $archivos->fetch_assoc()): ?>
                 <li>
@@ -165,7 +165,7 @@ include ROOT_PATH . '/includes/header.php';
         <?php elseif ($cita['estado'] == 'pendiente_residente'): ?>
             <?php if (!empty($cita['promocion_id'])): ?>
                 <div class="alert alert-info">
-                    🎉 <strong>Promoción seleccionada:</strong> Se aplicará un descuento al precio final una vez que el residente confirme la cita.
+                    <strong>Promoción seleccionada:</strong> Se aplicará un descuento al precio final una vez que el residente confirme la cita.
                 </div>
             <?php endif; ?>
             <p>El residente aún no ha respondido a tu solicitud. Puedes cancelarla si lo deseas.</p>
