@@ -20,7 +20,7 @@ $body_class = 'home';
 
 include ROOT_PATH . '/includes/header.php';
 ?>
-
+<?php var_dump($banner); exit; ?>
 <!-- Sección del banner con misión y visión superpuestas -->
 <div class="hero-section" style="background-image: url('<?= BASE_URL ?>/ver_imagen.php?file=<?= urlencode($banner) ?>');">
     <div class="hero-overlay"></div>
